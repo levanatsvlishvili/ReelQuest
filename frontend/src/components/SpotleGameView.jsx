@@ -11,7 +11,6 @@ import {
   Check,
   X,
   Share2,
-  Clock,
   Lightbulb,
   Lock,
   User,
@@ -20,13 +19,15 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { SPOTLE_MOVIES, getSpotleMovieForDate, compareSpotleMovies } from '../data/spotleMovies';
-import { saveDetailedMatch } from '../api/matchHistory';
+import { saveDetailedMatch, getStoredMatchHistory } from '../api/matchHistory';
 import { recordLeaderboardScore } from '../api/leaderboardService';
 import { useAuth } from '../context/AuthContext';
 import { getTmdbImageUrl } from '../api/client';
 import { SpotleArchiveModal } from './SpotleArchiveModal';
 import { DailyDateNavigator } from './DailyDateNavigator';
 import { NextDailyGameBar } from './NextDailyGameBar';
+import { getScopedGameKey, isAuthenticatedUserId } from '../utils/sessionStorageScope';
+import { notifyDailyProgressChanged } from '../utils/dailyProgress';
 import {
   playClick,
   playNodeConnect,
@@ -42,7 +43,7 @@ function CastMemberChip({ actor, isMatch }) {
 
   return (
     <div
-      className="relative w-full max-w-[96px]"
+      className="relative w-full max-w-[104px]"
       onMouseEnter={() => setShowTooltip(true)}
       onMouseLeave={() => setShowTooltip(false)}
       onClick={() => setShowTooltip((prev) => !prev)}
@@ -91,13 +92,13 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
   const [targetMovie, setTargetMovie] = useState(() => getSpotleMovieForDate(todayStr));
   const [isArchiveModalOpen, setIsArchiveModalOpen] = useState(false);
   const [showLegend, setShowLegend] = useState(false);
-  const [showHintsTray, setShowHintsTray] = useState(false);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const [guesses, setGuesses] = useState([]);
+  const [animatingGuessNum, setAnimatingGuessNum] = useState(null);
   const [gameStatus, setGameStatus] = useState('PLAYING');
   const [gaveUp, setGaveUp] = useState(false);
   const [showResultModal, setShowResultModal] = useState(false);
@@ -106,6 +107,7 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
   const [timerSeconds, setTimerSeconds] = useState(0);
 
   const searchInputRef = useRef(null);
+  const dropdownListRef = useRef(null);
   const timerRef = useRef(null);
   const winModalTimeoutRef = useRef(null);
 
@@ -120,6 +122,7 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
     setTargetMovie(movie);
     setSearchQuery('');
     setDropdownOpen(false);
+    setAnimatingGuessNum(null);
     setShowResultModal(false);
     setCopiedShare(false);
     setGaveUp(false);
@@ -127,21 +130,61 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
     setTimerSeconds(0);
 
     try {
-      const raw = localStorage.getItem(`reelquest_spotle_${activeDate}`);
+      const storageKey = getScopedGameKey('reelquest_spotle', activeDate, user?.id);
+      const raw = localStorage.getItem(storageKey);
       if (raw) {
         const parsed = JSON.parse(raw);
         setGuesses(parsed.guesses || []);
         setGameStatus(parsed.status || 'PLAYING');
         setGaveUp(Boolean(parsed.gaveUp));
         setTimerSeconds(parsed.timerSeconds || 0);
+        if (parsed.revealedClues) {
+          setRevealedClues({
+            tagline: Boolean(parsed.revealedClues.tagline),
+            cast: Boolean(parsed.revealedClues.cast)
+          });
+        }
         if (parsed.status === 'WON' || parsed.status === 'LOST') {
           setShowResultModal(true);
         }
-      } else {
-        setGuesses([]);
-        setGameStatus('PLAYING');
+        return () => {
+          if (winModalTimeoutRef.current) clearTimeout(winModalTimeoutRef.current);
+        };
       }
-    } catch (e) {
+
+      if (isAuthenticatedUserId(user?.id)) {
+        const remoteMatch = getStoredMatchHistory(user.id).find(
+          (m) => m.gameMode === 'spotle' && String(m.date || '').replace(/^daily-/, '') === activeDate
+        );
+        if (remoteMatch) {
+          const rebuiltGuesses = [];
+          if (Array.isArray(remoteMatch.guesses) && remoteMatch.guesses.length > 0) {
+            for (const gTitle of remoteMatch.guesses) {
+              const found = SPOTLE_MOVIES.find(
+                (sm) => sm.title.toLowerCase().trim() === String(gTitle || '').toLowerCase().trim()
+              );
+              if (found) {
+                rebuiltGuesses.push(compareSpotleMovies(found, movie));
+              }
+            }
+          }
+          if (rebuiltGuesses.length === 0 && remoteMatch.won) {
+            rebuiltGuesses.push(compareSpotleMovies(movie, movie));
+          }
+          setGuesses(rebuiltGuesses);
+          setGameStatus(remoteMatch.won ? 'WON' : 'LOST');
+          setGaveUp(Boolean(remoteMatch.forfeited));
+          setTimerSeconds(remoteMatch.durationSeconds || 0);
+          setShowResultModal(true);
+          return () => {
+            if (winModalTimeoutRef.current) clearTimeout(winModalTimeoutRef.current);
+          };
+        }
+      }
+
+      setGuesses([]);
+      setGameStatus('PLAYING');
+    } catch {
       setGuesses([]);
       setGameStatus('PLAYING');
     }
@@ -151,7 +194,7 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
         clearTimeout(winModalTimeoutRef.current);
       }
     };
-  }, [activeDate]);
+  }, [activeDate, user?.id]);
 
   useEffect(() => {
     if (gameStatus === 'PLAYING') {
@@ -165,6 +208,14 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
       if (timerRef.current) clearInterval(timerRef.current);
     };
   }, [gameStatus]);
+
+  useEffect(() => {
+    if (!dropdownOpen || !dropdownListRef.current) return;
+    const activeEl = dropdownListRef.current.querySelector('[data-active="true"]');
+    if (activeEl) {
+      activeEl.scrollIntoView({ block: 'nearest' });
+    }
+  }, [selectedIndex, dropdownOpen]);
 
   const suggestions = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
@@ -182,8 +233,16 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
       if (a.startsWith !== b.startsWith) return a.startsWith ? -1 : 1;
       return (b.movie.rating || 0) - (a.movie.rating || 0);
     });
-    return matched.slice(0, 8).map((item) => item.movie);
+    return matched.slice(0, 20).map((item) => item.movie);
   }, [searchQuery]);
+
+  const saveSpotleSession = (payload) => {
+    try {
+      const storageKey = getScopedGameKey('reelquest_spotle', activeDate, user?.id);
+      localStorage.setItem(storageKey, JSON.stringify(payload));
+      notifyDailyProgressChanged();
+    } catch {}
+  };
 
   const handleSelectMovieGuess = (movie) => {
     if (gameStatus !== 'PLAYING') return;
@@ -201,21 +260,18 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
     const nextStatus = isWin ? 'WON' : isLoss ? 'LOST' : 'PLAYING';
 
     setGuesses(newGuesses);
+    setAnimatingGuessNum(newGuesses.length);
     setGameStatus(nextStatus);
     setSearchQuery('');
     setDropdownOpen(false);
 
-    try {
-      localStorage.setItem(
-        `reelquest_spotle_${activeDate}`,
-        JSON.stringify({
-          date: activeDate,
-          guesses: newGuesses,
-          status: nextStatus,
-          timerSeconds
-        })
-      );
-    } catch (e) {}
+    saveSpotleSession({
+      date: activeDate,
+      guesses: newGuesses,
+      status: nextStatus,
+      timerSeconds,
+      revealedClues
+    });
 
     if (isWin) {
       playNodeConnect();
@@ -264,9 +320,9 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
           origin: { y: 0.6 }
         });
         setShowResultModal(true);
-      }, 1450);
+      }, 2400);
     } else if (isLoss) {
-      playDefeat();
+      playNodeConnect();
       saveDetailedMatch(user?.id, {
         id: `spotle_${activeDate}_${user?.id || 'guest'}`,
         gameMode: 'spotle',
@@ -286,8 +342,9 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
         guesses: newGuesses.map((g) => g.guessedMovie.title)
       });
       winModalTimeoutRef.current = setTimeout(() => {
+        playDefeat();
         setShowResultModal(true);
-      }, 1100);
+      }, 2250);
     } else {
       playNodeConnect();
     }
@@ -301,18 +358,14 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
     setShowResultModal(true);
     playDefeat();
 
-    try {
-      localStorage.setItem(
-        `reelquest_spotle_${activeDate}`,
-        JSON.stringify({
-          date: activeDate,
-          guesses,
-          status: 'LOST',
-          gaveUp: true,
-          timerSeconds
-        })
-      );
-    } catch (e) {}
+    saveSpotleSession({
+      date: activeDate,
+      guesses,
+      status: 'LOST',
+      gaveUp: true,
+      timerSeconds,
+      revealedClues
+    });
 
     saveDetailedMatch(user?.id, {
       id: `spotle_${activeDate}_${user?.id || 'guest'}`,
@@ -320,6 +373,7 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
       subMode: isToday ? 'daily' : 'archive',
       date: activeDate,
       won: false,
+      forfeited: true,
       hops: MAX_GUESSES,
       optimalHops: 1,
       durationSeconds: timerSeconds,
@@ -380,9 +434,8 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
       const gBox = a.genres.status === 'EXACT' ? '🟩' : a.genres.status === 'PARTIAL' ? '🟨' : '⬛';
       const cBox = a.cast.status === 'EXACT' ? '🟩' : a.cast.status === 'PARTIAL' ? '🟨' : '⬛';
       const sBox = a.rating.status === 'EXACT' ? '🟩' : a.rating.status === 'CLOSE' ? '🟨' : '⬛';
-      const rBox = a.runtime.status === 'EXACT' ? '🟩' : a.runtime.status === 'CLOSE' ? '🟨' : '⬛';
       const mBox = g.isExactWin ? '🟩' : '⬛';
-      lines.push(`${dBox}${yBox}${gBox}${cBox}${sBox}${rBox}${mBox}`);
+      lines.push(`${dBox}${yBox}${gBox}${cBox}${sBox}${mBox}`);
     });
 
     lines.push('');
@@ -400,11 +453,26 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
 
   const canUnlockTagline = isPro || guesses.length >= 3;
   const canUnlockCast = isPro || guesses.length >= 6;
-  const availableHintsCount = (canUnlockTagline && !revealedClues.tagline ? 1 : 0) + (canUnlockCast && !revealedClues.cast ? 1 : 0);
 
-  const handleUnlockClue = (type) => {
-    playHintWhisper();
-    setRevealedClues((prev) => ({ ...prev, [type]: true }));
+  const handleToggleClue = (type) => {
+    const canUnlock = type === 'tagline' ? canUnlockTagline : canUnlockCast;
+    if (!canUnlock) return;
+    const willReveal = !revealedClues[type];
+    if (willReveal) {
+      playHintWhisper();
+    } else {
+      playClick();
+    }
+    const nextClues = { ...revealedClues, [type]: willReveal };
+    setRevealedClues(nextClues);
+    saveSpotleSession({
+      date: activeDate,
+      guesses,
+      status: gameStatus,
+      gaveUp,
+      timerSeconds,
+      revealedClues: nextClues
+    });
   };
 
   return (
@@ -427,23 +495,61 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
         }}
         onOpenHowToPlay={() => setShowLegend((prev) => !prev)}
         rightExtra={
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 flex-wrap justify-end">
             {gameStatus === 'PLAYING' && (
               <>
                 <button
                   type="button"
-                  onClick={() => {
-                    playClick();
-                    setShowHintsTray((prev) => !prev);
-                  }}
+                  disabled={!canUnlockTagline}
+                  onClick={() => handleToggleClue('tagline')}
+                  title={
+                    canUnlockTagline
+                      ? 'Reveal or hide Tagline hint'
+                      : `Tagline hint unlocks in ${3 - guesses.length} more guesses`
+                  }
                   className={`flex h-7 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition ${
-                    showHintsTray || availableHintsCount > 0
-                      ? 'border-gold/40 bg-gold/10 text-gold hover:bg-gold/20'
-                      : 'border-white/[0.08] text-cinema-muted hover:border-white/20 hover:text-white'
+                    revealedClues.tagline
+                      ? 'border-gold bg-gold text-cinema-black font-extrabold'
+                      : canUnlockTagline
+                        ? 'border-gold/45 bg-gold/10 text-gold hover:bg-gold/20'
+                        : 'border-white/[0.08] bg-cinema-black/40 text-cinema-muted opacity-70 cursor-not-allowed'
                   }`}
                 >
-                  <Lightbulb className="h-3.5 w-3.5" />
-                  <span>Hints{availableHintsCount > 0 ? ` (${availableHintsCount})` : ''}</span>
+                  {canUnlockTagline ? (
+                    <Lightbulb className="h-3.5 w-3.5" />
+                  ) : (
+                    <Lock className="h-3 w-3 text-slate-500" />
+                  )}
+                  <span>
+                    {canUnlockTagline ? 'Tagline' : `Tagline (${3 - guesses.length})`}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={!canUnlockCast}
+                  onClick={() => handleToggleClue('cast')}
+                  title={
+                    canUnlockCast
+                      ? 'Reveal or hide Lead Cast hint'
+                      : `Lead Cast hint unlocks in ${6 - guesses.length} more guesses`
+                  }
+                  className={`flex h-7 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition ${
+                    revealedClues.cast
+                      ? 'border-gold bg-gold text-cinema-black font-extrabold'
+                      : canUnlockCast
+                        ? 'border-gold/45 bg-gold/10 text-gold hover:bg-gold/20'
+                        : 'border-white/[0.08] bg-cinema-black/40 text-cinema-muted opacity-70 cursor-not-allowed'
+                  }`}
+                >
+                  {canUnlockCast ? (
+                    <Sparkles className="h-3.5 w-3.5" />
+                  ) : (
+                    <Lock className="h-3 w-3 text-slate-500" />
+                  )}
+                  <span>
+                    {canUnlockCast ? 'Lead Cast' : `Lead Cast (${6 - guesses.length})`}
+                  </span>
                 </button>
 
                 <button
@@ -493,7 +599,7 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
             </div>
             <div className="flex items-center gap-2">
               <span className="h-4 w-4 rounded bg-amber-600 shrink-0" />
-              <span><strong>Orange:</strong> Close (Year ±3y, Runtime ±15m, partial)</span>
+              <span><strong>Orange:</strong> Close (Year ±3y, Score ±0.8, partial)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="h-4 w-4 rounded bg-[#212534] border border-white/10 shrink-0" />
@@ -501,14 +607,14 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
             </div>
           </div>
           <p className="text-[11px] text-cinema-muted">
-            Arrows (<strong>↑ Newer / Higher / Longer</strong> or <strong>↓ Older / Lower / Shorter</strong>) guide your next guess.
+            Arrows (<strong>↑ Newer / Higher</strong> or <strong>↓ Older / Lower</strong>) guide your next guess.
           </p>
         </div>
       )}
 
-      {(showHintsTray || revealedClues.tagline || revealedClues.cast) && gameStatus === 'PLAYING' && (
+      {(revealedClues.tagline || revealedClues.cast) && gameStatus === 'PLAYING' && (
         <div className="flex flex-wrap items-center gap-2 animate-fade-in">
-          {revealedClues.tagline ? (
+          {revealedClues.tagline && (
             <div className="inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-gold/[0.07] px-3 py-1.5 text-xs">
               <Lightbulb className="h-3.5 w-3.5 text-gold shrink-0" />
               <span className="font-bold text-gold">Tagline:</span>
@@ -516,45 +622,17 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
                 &ldquo;{targetMovie.tagline || (targetMovie.overview ? targetMovie.overview.slice(0, 90) + '...' : targetMovie.title)}&rdquo;
               </span>
             </div>
-          ) : canUnlockTagline ? (
-            <button
-              type="button"
-              onClick={() => handleUnlockClue('tagline')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-gold/40 bg-gold/10 px-3 py-1.5 text-xs font-bold text-gold hover:bg-gold hover:text-cinema-black transition"
-            >
-              <Lightbulb className="h-3.5 w-3.5" />
-              <span>Reveal Tagline Clue</span>
-            </button>
-          ) : showHintsTray ? (
-            <div className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.07] bg-cinema-surface px-3 py-1.5 text-xs text-cinema-muted">
-              <Lock className="h-3 w-3 text-slate-500" />
-              <span>Tagline unlocks in {3 - guesses.length} guesses</span>
-            </div>
-          ) : null}
+          )}
 
-          {revealedClues.cast ? (
+          {revealedClues.cast && (
             <div className="inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-gold/[0.07] px-3 py-1.5 text-xs">
               <User className="h-3.5 w-3.5 text-gold shrink-0" />
-              <span className="font-bold text-gold">Cast:</span>
+              <span className="font-bold text-gold">Lead Cast:</span>
               <span className="text-slate-100 font-semibold">
                 {targetMovie.cast[0]} &amp; {targetMovie.cast[1]}
               </span>
             </div>
-          ) : canUnlockCast ? (
-            <button
-              type="button"
-              onClick={() => handleUnlockClue('cast')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-gold/40 bg-gold/10 px-3 py-1.5 text-xs font-bold text-gold hover:bg-gold hover:text-cinema-black transition"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Reveal Lead Cast Clue</span>
-            </button>
-          ) : showHintsTray ? (
-            <div className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.07] bg-cinema-surface px-3 py-1.5 text-xs text-cinema-muted">
-              <Lock className="h-3 w-3 text-slate-500" />
-              <span>Lead Cast unlocks in {6 - guesses.length} guesses</span>
-            </div>
-          ) : null}
+          )}
         </div>
       )}
 
@@ -604,7 +682,10 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
             </div>
 
             {dropdownOpen && suggestions.length > 0 && (
-              <div className="absolute left-0 right-0 top-full mt-1.5 overflow-hidden rounded-xl border border-white/15 bg-cinema-card/98 backdrop-blur-xl shadow-2xl divide-y divide-white/[0.06] animate-fade-in max-h-72 overflow-y-auto z-40">
+              <div
+                ref={dropdownListRef}
+                className="absolute left-0 right-0 top-full mt-1.5 overflow-hidden rounded-xl border border-white/15 bg-[#161922] shadow-[0_24px_60px_rgba(0,0,0,0.92)] divide-y divide-white/[0.06] animate-fade-in max-h-72 overflow-y-auto z-40"
+              >
                 {suggestions.map((movie, idx) => {
                   const isSelected = idx === selectedIndex;
                   const alreadyGuessed = guesses.some(
@@ -614,6 +695,8 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
                   return (
                     <div
                       key={movie.id}
+                      data-active={isSelected ? 'true' : 'false'}
+                      onMouseEnter={() => setSelectedIndex(idx)}
                       onClick={() => !alreadyGuessed && handleSelectMovieGuess(movie)}
                       className={`flex items-center justify-between p-2.5 transition cursor-pointer ${
                         alreadyGuessed
@@ -667,15 +750,14 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
       )}
 
       <div className="w-full overflow-x-auto pb-4 scrollbar-none perspective-1000">
-        <div className="min-w-[760px] max-w-4xl mx-auto space-y-2">
-          <div className="grid grid-cols-7 gap-2 text-center select-none">
+        <div className="min-w-[650px] max-w-4xl mx-auto space-y-2">
+          <div className="grid grid-cols-6 gap-2 text-center select-none">
             {[
               { label: 'Director', icon: User },
               { label: 'Year', icon: Calendar },
               { label: 'Genres', icon: Sparkles },
               { label: 'Top Cast', icon: Star },
               { label: 'Score', icon: Trophy },
-              { label: 'Runtime', icon: Clock },
               { label: 'Movie', icon: Film }
             ].map((col, cIdx) => (
               <div
@@ -691,26 +773,30 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
           </div>
 
           {[...guesses]
-            .map((g, idx) => ({ ...g, attemptNum: idx + 1, isLatest: idx === guesses.length - 1 }))
+            .map((g, idx) => ({
+              ...g,
+              attemptNum: idx + 1,
+              shouldAnimate: animatingGuessNum === idx + 1
+            }))
             .reverse()
             .map((g) => {
               const a = g.attributes;
-              const { attemptNum, isLatest } = g;
+              const { attemptNum, shouldAnimate } = g;
 
               return (
                 <div
-                  key={g.guessedMovie.id || attemptNum}
-                  className="grid grid-cols-7 gap-2 animate-fade-in"
+                  key={`${g.guessedMovie.id || g.guessedMovie.title}_${attemptNum}`}
+                  className="grid grid-cols-6 gap-2"
                 >
                   <div
-                    className={`h-[88px] rounded-xl border p-2 flex flex-col items-center justify-center text-center transition-all shadow-md overflow-hidden ${
-                      isLatest ? 'animate-tile-flip' : ''
+                    className={`h-[88px] rounded-xl border p-2 flex flex-col items-center justify-center text-center transition-colors shadow-md overflow-hidden ${
+                      shouldAnimate ? 'animate-tile-flip' : ''
                     } ${
                       a.director.status === 'EXACT'
                         ? 'bg-emerald-600/90 border-emerald-400 text-white shadow-emerald-500/30'
                         : 'bg-[#212534] border-cinema-border/80 text-slate-200'
                     }`}
-                    style={{ animationDelay: isLatest ? '0ms' : undefined }}
+                    style={{ animationDelay: shouldAnimate ? '0ms' : undefined }}
                   >
                     <span className="text-xs font-black leading-snug line-clamp-2 px-1">
                       {a.director.value}
@@ -723,8 +809,8 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
                   </div>
 
                   <div
-                    className={`h-[88px] rounded-xl border p-2 flex flex-col items-center justify-center text-center transition-all shadow-md overflow-hidden ${
-                      isLatest ? 'animate-tile-flip' : ''
+                    className={`h-[88px] rounded-xl border p-2 flex flex-col items-center justify-center text-center transition-colors shadow-md overflow-hidden ${
+                      shouldAnimate ? 'animate-tile-flip' : ''
                     } ${
                       a.year.status === 'EXACT'
                         ? 'bg-emerald-600/90 border-emerald-400 text-white shadow-emerald-500/30'
@@ -732,7 +818,7 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
                           ? 'bg-amber-600/90 border-amber-400 text-white shadow-amber-500/30'
                           : 'bg-[#212534] border-cinema-border/80 text-slate-200'
                     }`}
-                    style={{ animationDelay: isLatest ? '130ms' : undefined }}
+                    style={{ animationDelay: shouldAnimate ? '280ms' : undefined }}
                   >
                     <span className="text-base font-black font-mono leading-tight">
                       {a.year.value}
@@ -757,8 +843,8 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
                   </div>
 
                   <div
-                    className={`h-[88px] rounded-xl border p-1.5 flex flex-col items-center justify-center text-center transition-all shadow-md overflow-hidden ${
-                      isLatest ? 'animate-tile-flip' : ''
+                    className={`h-[88px] rounded-xl border p-1.5 flex flex-col items-center justify-center text-center transition-colors shadow-md overflow-hidden ${
+                      shouldAnimate ? 'animate-tile-flip' : ''
                     } ${
                       a.genres.status === 'EXACT'
                         ? 'bg-emerald-600/90 border-emerald-400 text-white shadow-emerald-500/30'
@@ -766,7 +852,7 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
                           ? 'bg-amber-600/90 border-amber-400 text-white shadow-amber-500/30'
                           : 'bg-[#212534] border-cinema-border/80 text-slate-200'
                     }`}
-                    style={{ animationDelay: isLatest ? '260ms' : undefined }}
+                    style={{ animationDelay: shouldAnimate ? '560ms' : undefined }}
                   >
                     <div className="flex flex-wrap items-center justify-center gap-1 max-w-full">
                       {a.genres.value.slice(0, 3).map((genre, gIdx) => {
@@ -774,7 +860,7 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
                         return (
                           <span
                             key={gIdx}
-                            className={`rounded px-1.5 py-0.5 text-[11px] font-black truncate max-w-[92px] ${
+                            className={`rounded px-1.5 py-0.5 text-[11px] font-black truncate max-w-[96px] ${
                               isMatch
                                 ? 'bg-black/50 text-emerald-300 border border-emerald-300/40 shadow-sm'
                                 : 'bg-black/25 text-slate-300 border border-white/5'
@@ -788,8 +874,8 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
                   </div>
 
                   <div
-                    className={`h-[88px] rounded-xl border p-1.5 flex flex-col items-center justify-center text-center transition-all shadow-md overflow-hidden ${
-                      isLatest ? 'animate-tile-flip' : ''
+                    className={`h-[88px] rounded-xl border p-1.5 flex flex-col items-center justify-center text-center transition-colors shadow-md overflow-hidden ${
+                      shouldAnimate ? 'animate-tile-flip' : ''
                     } ${
                       a.cast.status === 'EXACT'
                         ? 'bg-emerald-600/90 border-emerald-400 text-white shadow-emerald-500/30'
@@ -797,7 +883,7 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
                           ? 'bg-amber-600/90 border-amber-400 text-white shadow-amber-500/30'
                           : 'bg-[#212534] border-cinema-border/80 text-slate-200'
                     }`}
-                    style={{ animationDelay: isLatest ? '390ms' : undefined }}
+                    style={{ animationDelay: shouldAnimate ? '840ms' : undefined }}
                   >
                     <div className="flex flex-col items-center justify-center gap-1 w-full max-h-full">
                       {a.cast.value.slice(0, 3).map((actor, actIdx) => {
@@ -814,8 +900,8 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
                   </div>
 
                   <div
-                    className={`h-[88px] rounded-xl border p-2 flex flex-col items-center justify-center text-center transition-all shadow-md overflow-hidden ${
-                      isLatest ? 'animate-tile-flip' : ''
+                    className={`h-[88px] rounded-xl border p-2 flex flex-col items-center justify-center text-center transition-colors shadow-md overflow-hidden ${
+                      shouldAnimate ? 'animate-tile-flip' : ''
                     } ${
                       a.rating.status === 'EXACT'
                         ? 'bg-emerald-600/90 border-emerald-400 text-white shadow-emerald-500/30'
@@ -823,7 +909,7 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
                           ? 'bg-amber-600/90 border-amber-400 text-white shadow-amber-500/30'
                           : 'bg-[#212534] border-cinema-border/80 text-slate-200'
                     }`}
-                    style={{ animationDelay: isLatest ? '520ms' : undefined }}
+                    style={{ animationDelay: shouldAnimate ? '1120ms' : undefined }}
                   >
                     <div className="flex items-center gap-1 text-base font-black font-mono leading-tight">
                       <Star className="h-3.5 w-3.5 text-gold fill-gold" />
@@ -849,48 +935,14 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
                   </div>
 
                   <div
-                    className={`h-[88px] rounded-xl border p-2 flex flex-col items-center justify-center text-center transition-all shadow-md overflow-hidden ${
-                      isLatest ? 'animate-tile-flip' : ''
-                    } ${
-                      a.runtime.status === 'EXACT'
-                        ? 'bg-emerald-600/90 border-emerald-400 text-white shadow-emerald-500/30'
-                        : a.runtime.status === 'CLOSE'
-                          ? 'bg-amber-600/90 border-amber-400 text-white shadow-amber-500/30'
-                          : 'bg-[#212534] border-cinema-border/80 text-slate-200'
-                    }`}
-                    style={{ animationDelay: isLatest ? '650ms' : undefined }}
-                  >
-                    <span className="text-base font-black font-mono leading-tight">
-                      {a.runtime.value}
-                    </span>
-                    <div className="flex items-center gap-1 mt-1 font-black text-xs">
-                      {a.runtime.direction === 'HIGHER' && (
-                        <span className="flex items-center gap-0.5 text-gold bg-black/35 px-2 py-0.5 rounded-full text-[11px]">
-                          <ArrowUp className="h-3 w-3" /> Longer
-                        </span>
-                      )}
-                      {a.runtime.direction === 'LOWER' && (
-                        <span className="flex items-center gap-0.5 text-gold bg-black/35 px-2 py-0.5 rounded-full text-[11px]">
-                          <ArrowDown className="h-3 w-3" /> Shorter
-                        </span>
-                      )}
-                      {a.runtime.direction === 'EQUAL' && (
-                        <span className="flex items-center gap-0.5 text-emerald-200 bg-black/30 px-2 py-0.5 rounded-full text-[11px]">
-                          <Check className="h-3 w-3" /> Match
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div
-                    className={`h-[88px] rounded-xl border p-1.5 flex items-center gap-2 transition-all shadow-md overflow-hidden ${
-                      isLatest ? 'animate-tile-flip' : ''
+                    className={`h-[88px] rounded-xl border p-1.5 flex items-center gap-2 transition-colors shadow-md overflow-hidden ${
+                      shouldAnimate ? 'animate-tile-flip' : ''
                     } ${
                       g.isExactWin
                         ? 'bg-emerald-600/90 border-emerald-400 text-white shadow-emerald-500/30'
                         : 'bg-cinema-card/95 border-cinema-border/80 text-white'
                     }`}
-                    style={{ animationDelay: isLatest ? '780ms' : undefined }}
+                    style={{ animationDelay: shouldAnimate ? '1400ms' : undefined }}
                   >
                     <div className="h-16 w-11 shrink-0 overflow-hidden rounded border border-white/20 bg-black/40">
                       {g.guessedMovie.posterPath ? (
@@ -964,7 +1016,7 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
                 {targetMovie.title} ({targetMovie.year})
               </h2>
               <p className="text-xs text-cinema-muted mt-1">
-                Directed by <strong className="text-gold">{targetMovie.director}</strong> • {targetMovie.runtime} min • Rating: {targetMovie.rating}/10
+                Directed by <strong className="text-gold">{targetMovie.director}</strong> • Rating: {targetMovie.rating}/10
               </p>
             </div>
 

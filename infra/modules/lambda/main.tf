@@ -68,6 +68,16 @@ resource "aws_iam_role_policy" "game_service_dynamodb" {
           var.dynamodb_table_arn,
           "${var.dynamodb_table_arn}/index/*"
         ]
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "cognito-idp:AdminSetUserPassword",
+          "cognito-idp:AdminResetUserPassword",
+          "cognito-idp:AdminGetUser",
+          "cognito-idp:ListUsers"
+        ]
+        Resource = var.cognito_user_pool_arn != "" ? var.cognito_user_pool_arn : "*"
       }
     ]
   })
@@ -92,7 +102,8 @@ resource "aws_lambda_function" "game_service" {
 
   environment {
     variables = {
-      DYNAMODB_TABLE = var.dynamodb_table_name
+      DYNAMODB_TABLE       = var.dynamodb_table_name
+      COGNITO_USER_POOL_ID = var.cognito_user_pool_id
     }
   }
 

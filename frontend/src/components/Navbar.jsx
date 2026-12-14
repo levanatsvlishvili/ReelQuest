@@ -234,7 +234,7 @@ export function Navbar({
               </button>
 
               {menuOpen && (
-                <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-white/10 bg-cinema-card/98 backdrop-blur-xl p-1.5 shadow-2xl z-50 animate-fade-in">
+                <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-white/15 bg-[#161922] p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.92)] z-50 animate-fade-in">
                   <div className="px-3 py-2 border-b border-white/[0.07] mb-1">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-extrabold text-white truncate">{user.username}</span>

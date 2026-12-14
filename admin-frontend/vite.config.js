@@ -6,6 +6,9 @@ export default defineConfig({
   base: './',
   server: {
     port: 5174,
-    host: true
+    host: true,
+    fs: {
+      allow: ['..']
+    }
   }
 });

@@ -1,4 +1,5 @@
 import { getStoredMatchHistory } from '../api/matchHistory';
+import { getScopedGameKey } from './sessionStorageScope';
 
 export const DAILY_GAMES = [
   {
@@ -6,7 +7,7 @@ export const DAILY_GAMES = [
     path: '/beat-otara',
     name: 'Beat Otara',
     shortName: 'Beat Otara',
-    tagline: 'Connect two Hollywood stars in the fewest film hops.'
+    tagline: 'Connect two mystery Hollywood stars in the fewest film hops.'
   },
   {
     id: 'frame-sleuth',
@@ -68,37 +69,49 @@ function safeParse(key) {
 
 export function getDailyGamesStatus(userId = null, todayStr = new Date().toISOString().slice(0, 10)) {
   const status = {
-    'six-degrees': { done: false, won: false, summary: null },
-    'frame-sleuth': { done: false, won: false, summary: null },
-    timecode: { done: false, won: false, summary: null },
-    spotle: { done: false, won: false, summary: null },
-    'box-office': { done: false, won: false, summary: null }
+    'six-degrees': { done: false, won: false, started: false, summary: null },
+    'frame-sleuth': { done: false, won: false, started: false, summary: null },
+    timecode: { done: false, won: false, started: false, summary: null },
+    spotle: { done: false, won: false, started: false, summary: null },
+    'box-office': { done: false, won: false, started: false, summary: null }
   };
 
   if (typeof window === 'undefined') return status;
 
-  const otaraSession = safeParse(`reelquest_session_daily-${todayStr}`);
-  if (otaraSession && (otaraSession.gameStatus === 'WON' || otaraSession.gameStatus === 'GAVE_UP')) {
-    const won = otaraSession.gameStatus === 'WON';
-    status['six-degrees'] = {
-      done: true,
-      won,
-      summary: won ? `Solved in ${otaraSession.moves || 2} hops` : 'Completed'
-    };
+  const otaraSession = safeParse(getScopedGameKey('reelquest_session', `daily-${todayStr}`, userId));
+  if (otaraSession) {
+    const started = otaraSession.gameStatus === 'PLAYING' || otaraSession.gameStatus === 'WON' || otaraSession.gameStatus === 'GAVE_UP';
+    if (otaraSession.gameStatus === 'WON' || otaraSession.gameStatus === 'GAVE_UP') {
+      const won = otaraSession.gameStatus === 'WON';
+      status['six-degrees'] = {
+        done: true,
+        won,
+        started: true,
+        summary: won ? `Solved in ${otaraSession.moves || 2} hops` : 'Completed'
+      };
+    } else if (started) {
+      status['six-degrees'] = {
+        done: false,
+        won: false,
+        started: true,
+        summary: 'In Progress'
+      };
+    }
   }
 
-  const sleuthSession = safeParse(`reelquest_framesleuth_${todayStr}`);
+  const sleuthSession = safeParse(getScopedGameKey('reelquest_framesleuth', todayStr, userId));
   if (sleuthSession && (sleuthSession.status === 'WON' || sleuthSession.status === 'LOST')) {
     const won = sleuthSession.status === 'WON';
     const count = Array.isArray(sleuthSession.guesses) ? sleuthSession.guesses.length : 1;
     status['frame-sleuth'] = {
       done: true,
       won,
+      started: true,
       summary: won ? `Frame ${count}/6` : 'Missed (6/6)'
     };
   }
 
-  const timecodeSession = safeParse(`reelquest_timecode_${todayStr}`);
+  const timecodeSession = safeParse(getScopedGameKey('reelquest_timecode', todayStr, userId));
   if (timecodeSession && (timecodeSession.status === 'WON' || timecodeSession.status === 'LOST')) {
     const won = timecodeSession.status === 'WON';
     const count = Math.max(
@@ -109,22 +122,24 @@ export function getDailyGamesStatus(userId = null, todayStr = new Date().toISOSt
     status.timecode = {
       done: true,
       won,
+      started: true,
       summary: won ? `Probe ${count}/6` : 'Missed (6/6)'
     };
   }
 
-  const spotleSession = safeParse(`reelquest_spotle_${todayStr}`);
+  const spotleSession = safeParse(getScopedGameKey('reelquest_spotle', todayStr, userId));
   if (spotleSession && (spotleSession.status === 'WON' || spotleSession.status === 'LOST')) {
     const won = spotleSession.status === 'WON';
     const count = Array.isArray(spotleSession.guesses) ? spotleSession.guesses.length : 1;
     status.spotle = {
       done: true,
       won,
+      started: true,
       summary: won ? `Solved in ${count}/10` : 'Missed (10/10)'
     };
   }
 
-  const boSession = safeParse(`reelquest_bo_daily_${todayStr}`);
+  const boSession = safeParse(getScopedGameKey('reelquest_bo_daily', todayStr, userId));
   if (boSession && boSession.complete) {
     const score = typeof boSession.score === 'number'
       ? boSession.score
@@ -132,11 +147,12 @@ export function getDailyGamesStatus(userId = null, todayStr = new Date().toISOSt
     status['box-office'] = {
       done: true,
       won: score >= 3,
+      started: true,
       summary: `Score ${score}/5`
     };
   }
 
-  if (userId) {
+  if (userId && !String(userId).startsWith('guest')) {
     const history = getStoredMatchHistory(userId);
     for (const m of history) {
       if (!m || m.date !== todayStr) continue;
@@ -145,6 +161,7 @@ export function getDailyGamesStatus(userId = null, todayStr = new Date().toISOSt
         status[mode] = {
           done: true,
           won: Boolean(m.won),
+          started: true,
           summary: mode === 'frame-sleuth'
             ? (m.won ? `Frame ${m.framesUsed || m.hops || 1}/6` : 'Completed')
             : mode === 'timecode'

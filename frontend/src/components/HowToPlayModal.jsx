@@ -143,7 +143,7 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
                     </span>
                   </div>
                   <p className="text-[11px] text-cinema-muted leading-relaxed">
-                    Deduce the mystery movie in up to 10 guesses. Every guess reveals clues: year, director, genre, cast overlap, and box office.
+                    Deduce the mystery movie in up to 10 guesses. Every guess reveals clues: director, year, genres, top cast, and rating.
                   </p>
                   <span className="text-[10px] font-bold text-cyan-400 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                     <span>Read detailed rules</span>
@@ -303,17 +303,17 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
                 <div className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3 space-y-1">
                   <strong className="text-white block font-semibold">Comparison Clues:</strong>
                   <ul className="space-y-1 text-cinema-muted pl-4 list-disc text-[11px]">
-                    <li><strong className="text-slate-200">Release Year:</strong> Shows exact match (green) or indicates if mystery film was released earlier (↓) or later (↑).</li>
-                    <li><strong className="text-slate-200">Director:</strong> Green if direct match, red if different director.</li>
-                    <li><strong className="text-slate-200">Genres:</strong> Green for shared genres, gray for unmatched genres.</li>
-                    <li><strong className="text-slate-200">Cast Members:</strong> Highlights any actors appearing in both movies.</li>
-                    <li><strong className="text-slate-200">Box Office:</strong> Compares worldwide commercial performance (higher/lower).</li>
+                    <li><strong className="text-slate-200">Director:</strong> Green if direct match, dark if different director.</li>
+                    <li><strong className="text-slate-200">Release Year:</strong> Green on exact match, orange within ±3 years, with arrows indicating Newer (↑) or Older (↓).</li>
+                    <li><strong className="text-slate-200">Genres:</strong> Green for full match, orange for shared genres.</li>
+                    <li><strong className="text-slate-200">Top Cast:</strong> Highlights actors appearing in both movies.</li>
+                    <li><strong className="text-slate-200">Score:</strong> Compares film rating (Higher ↑ or Lower ↓).</li>
                   </ul>
                 </div>
 
                 <div className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3 text-xs text-slate-300">
-                  <strong className="text-gold block mb-1">Mystery Clues:</strong>
-                  Clues (e.g. lead actor initials, key plot trivia) unlock after a certain number of guesses to assist your deduction.
+                  <strong className="text-gold block mb-1">Direct Hint Buttons:</strong>
+                  Unlock the <strong>Tagline</strong> button after 3 guesses and the <strong>Lead Cast</strong> button after 6 guesses (or immediately with PRO).
                 </div>
               </div>
             </div>
@@ -359,8 +359,8 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
                   <strong className="text-white block font-semibold">How It Works:</strong>
                   <ul className="space-y-1.5 text-cinema-muted pl-4 list-disc text-[11px]">
                     <li><strong className="text-slate-200">Probe Any Scene:</strong> Type a timecode within the film&apos;s length or scrub the timeline bar. Silent moments automatically snap to the nearest active dialogue scene.</li>
-                    <li><strong className="text-slate-200">Speaker Labels:</strong> Probes 1–2 label speakers as `CHARACTER #1` / `CHARACTER #2` so you can follow the conversation; real character names unlock automatically at Probe 3 (or via Reveal).</li>
-                    <li><strong className="text-slate-200">Progressive Clues:</strong> Probe 3 unlocks Character Names, Era &amp; Genre, and Probe 5 unlocks the Director.</li>
+                    <li><strong className="text-slate-200">Character Speakers:</strong> Every line displays the speaking character&apos;s name right from your first probe so you can follow the scene clearly.</li>
+                    <li><strong className="text-slate-200">Progressive Clues:</strong> Probe 3 unlocks Era &amp; Genre, and Probe 5 unlocks the Director.</li>
                   </ul>
                 </div>
               </div>

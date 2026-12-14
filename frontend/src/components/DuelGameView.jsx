@@ -234,6 +234,10 @@ export function DuelGameView({ onBackToMain }) {
   const [targetSearch, setTargetSearch] = useState('');
   const [startDropdownOpen, setStartDropdownOpen] = useState(false);
   const [targetDropdownOpen, setTargetDropdownOpen] = useState(false);
+  const [startSelectedIdx, setStartSelectedIdx] = useState(0);
+  const [targetSelectedIdx, setTargetSelectedIdx] = useState(0);
+  const startDropdownRef = useRef(null);
+  const targetDropdownRef = useRef(null);
 
   // Countdown state (5 -> 0)
   const [countdownLeft, setCountdownLeft] = useState(5);
@@ -489,10 +493,22 @@ export function DuelGameView({ onBackToMain }) {
     };
   }, [duel?.duelId, phase, myRole, triggerSynchronizedCountdown]);
 
+  useEffect(() => {
+    if (!startDropdownOpen || !startDropdownRef.current) return;
+    const activeEl = startDropdownRef.current.querySelector('[data-active="true"]');
+    if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+  }, [startSelectedIdx, startDropdownOpen]);
+
+  useEffect(() => {
+    if (!targetDropdownOpen || !targetDropdownRef.current) return;
+    const activeEl = targetDropdownRef.current.querySelector('[data-active="true"]');
+    if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+  }, [targetSelectedIdx, targetDropdownOpen]);
+
   const filterActors = (query) => {
-    if (!query || query.trim().length === 0) return actorsList.slice(0, 8);
+    if (!query || query.trim().length === 0) return actorsList.slice(0, 20);
     const q = query.toLowerCase().trim();
-    return actorsList.filter((a) => a.name.toLowerCase().includes(q)).slice(0, 8);
+    return actorsList.filter((a) => a.name.toLowerCase().includes(q)).slice(0, 25);
   };
 
   const handleShuffleCustomActors = () => {
@@ -1074,7 +1090,6 @@ export function DuelGameView({ onBackToMain }) {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {/* Starting Actor Dropdown */}
                     <div className="relative">
                       <label className="block text-[10px] font-bold uppercase tracking-wider text-cinema-muted mb-1">
                         Starting Actor
@@ -1087,6 +1102,28 @@ export function DuelGameView({ onBackToMain }) {
                         onChange={(e) => {
                           setStartSearch(e.target.value);
                           setStartDropdownOpen(true);
+                          setStartSelectedIdx(0);
+                        }}
+                        onKeyDown={(e) => {
+                          const list = filterActors(startSearch);
+                          if (!startDropdownOpen || list.length === 0) return;
+                          if (e.key === 'ArrowDown') {
+                            e.preventDefault();
+                            setStartSelectedIdx((prev) => (prev + 1) % list.length);
+                          } else if (e.key === 'ArrowUp') {
+                            e.preventDefault();
+                            setStartSelectedIdx((prev) => (prev - 1 + list.length) % list.length);
+                          } else if (e.key === 'Enter') {
+                            e.preventDefault();
+                            const picked = list[startSelectedIdx] || list[0];
+                            if (picked) {
+                              setStartActorPick(picked);
+                              setStartSearch(picked.name);
+                              setStartDropdownOpen(false);
+                            }
+                          } else if (e.key === 'Escape') {
+                            setStartDropdownOpen(false);
+                          }
                         }}
                         placeholder="Search starting star..."
                         className="w-full rounded-xl border border-cinema-border bg-cinema-surface px-3 py-2 text-xs font-semibold text-white focus:border-gold focus:outline-none"
@@ -1098,27 +1135,38 @@ export function DuelGameView({ onBackToMain }) {
                         </div>
                       )}
                       {startDropdownOpen && (
-                        <div className="absolute z-30 mt-1 max-h-48 w-full overflow-y-auto rounded-xl border border-cinema-border bg-cinema-card shadow-2xl">
-                          {filterActors(startSearch).map((actor) => (
-                            <button
-                              type="button"
-                              key={actor.id}
-                              onMouseDown={() => {
-                                setStartActorPick(actor);
-                                setStartSearch(actor.name);
-                                setStartDropdownOpen(false);
-                              }}
-                              className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs text-slate-200 hover:bg-gold/15 hover:text-gold transition"
-                            >
-                              <User className="h-3.5 w-3.5 text-cinema-muted shrink-0" />
-                              <span className="font-semibold truncate">{actor.name}</span>
-                            </button>
-                          ))}
+                        <div
+                          ref={startDropdownRef}
+                          className="absolute z-30 mt-1 max-h-48 w-full overflow-y-auto rounded-xl border border-white/15 bg-[#161922] shadow-[0_24px_60px_rgba(0,0,0,0.92)]"
+                        >
+                          {filterActors(startSearch).map((actor, idx) => {
+                            const isActive = idx === startSelectedIdx;
+                            return (
+                              <button
+                                type="button"
+                                key={actor.id}
+                                data-active={isActive ? 'true' : 'false'}
+                                onMouseEnter={() => setStartSelectedIdx(idx)}
+                                onMouseDown={() => {
+                                  setStartActorPick(actor);
+                                  setStartSearch(actor.name);
+                                  setStartDropdownOpen(false);
+                                }}
+                                className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs transition ${
+                                  isActive
+                                    ? 'bg-gold/15 text-gold'
+                                    : 'text-slate-200 hover:bg-gold/15 hover:text-gold'
+                                }`}
+                              >
+                                <User className="h-3.5 w-3.5 text-cinema-muted shrink-0" />
+                                <span className="font-semibold truncate">{actor.name}</span>
+                              </button>
+                            );
+                          })}
                         </div>
                       )}
                     </div>
 
-                    {/* Target Actor Dropdown */}
                     <div className="relative">
                       <label className="block text-[10px] font-bold uppercase tracking-wider text-cinema-muted mb-1">
                         Target Actor
@@ -1131,6 +1179,28 @@ export function DuelGameView({ onBackToMain }) {
                         onChange={(e) => {
                           setTargetSearch(e.target.value);
                           setTargetDropdownOpen(true);
+                          setTargetSelectedIdx(0);
+                        }}
+                        onKeyDown={(e) => {
+                          const list = filterActors(targetSearch);
+                          if (!targetDropdownOpen || list.length === 0) return;
+                          if (e.key === 'ArrowDown') {
+                            e.preventDefault();
+                            setTargetSelectedIdx((prev) => (prev + 1) % list.length);
+                          } else if (e.key === 'ArrowUp') {
+                            e.preventDefault();
+                            setTargetSelectedIdx((prev) => (prev - 1 + list.length) % list.length);
+                          } else if (e.key === 'Enter') {
+                            e.preventDefault();
+                            const picked = list[targetSelectedIdx] || list[0];
+                            if (picked) {
+                              setTargetActorPick(picked);
+                              setTargetSearch(picked.name);
+                              setTargetDropdownOpen(false);
+                            }
+                          } else if (e.key === 'Escape') {
+                            setTargetDropdownOpen(false);
+                          }
                         }}
                         placeholder="Search target star..."
                         className="w-full rounded-xl border border-cinema-border bg-cinema-surface px-3 py-2 text-xs font-semibold text-white focus:border-gold focus:outline-none"
@@ -1142,22 +1212,34 @@ export function DuelGameView({ onBackToMain }) {
                         </div>
                       )}
                       {targetDropdownOpen && (
-                        <div className="absolute z-30 mt-1 max-h-48 w-full overflow-y-auto rounded-xl border border-cinema-border bg-cinema-card shadow-2xl">
-                          {filterActors(targetSearch).map((actor) => (
-                            <button
-                              type="button"
-                              key={actor.id}
-                              onMouseDown={() => {
-                                setTargetActorPick(actor);
-                                setTargetSearch(actor.name);
-                                setTargetDropdownOpen(false);
-                              }}
-                              className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs text-slate-200 hover:bg-gold/15 hover:text-gold transition"
-                            >
-                              <User className="h-3.5 w-3.5 text-cinema-muted shrink-0" />
-                              <span className="font-semibold truncate">{actor.name}</span>
-                            </button>
-                          ))}
+                        <div
+                          ref={targetDropdownRef}
+                          className="absolute z-30 mt-1 max-h-48 w-full overflow-y-auto rounded-xl border border-white/15 bg-[#161922] shadow-[0_24px_60px_rgba(0,0,0,0.92)]"
+                        >
+                          {filterActors(targetSearch).map((actor, idx) => {
+                            const isActive = idx === targetSelectedIdx;
+                            return (
+                              <button
+                                type="button"
+                                key={actor.id}
+                                data-active={isActive ? 'true' : 'false'}
+                                onMouseEnter={() => setTargetSelectedIdx(idx)}
+                                onMouseDown={() => {
+                                  setTargetActorPick(actor);
+                                  setTargetSearch(actor.name);
+                                  setTargetDropdownOpen(false);
+                                }}
+                                className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs transition ${
+                                  isActive
+                                    ? 'bg-gold/15 text-gold'
+                                    : 'text-slate-200 hover:bg-gold/15 hover:text-gold'
+                                }`}
+                              >
+                                <User className="h-3.5 w-3.5 text-cinema-muted shrink-0" />
+                                <span className="font-semibold truncate">{actor.name}</span>
+                              </button>
+                            );
+                          })}
                         </div>
                       )}
                     </div>

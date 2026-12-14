@@ -126,11 +126,17 @@ export async function syncLocalScoresToBackend(currentUser) {
       });
     }
 
+    const sessionPrefix = `reelquest_session_user_${uid}_daily-`;
+    const spotlePrefix = `reelquest_spotle_user_${uid}_`;
+    const framePrefix = `reelquest_framesleuth_user_${uid}_`;
+    const timecodePrefix = `reelquest_timecode_user_${uid}_`;
+    const boPrefix = `reelquest_bo_daily_user_${uid}_`;
+
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       if (!k) continue;
-      if (k.startsWith('reelquest_session_daily-')) {
-        const dateStr = k.replace('reelquest_session_daily-', '');
+      if (k.startsWith(sessionPrefix)) {
+        const dateStr = k.slice(sessionPrefix.length);
         const parsed = JSON.parse(localStorage.getItem(k) || 'null');
         if (parsed && parsed.gameStatus === 'WON' && parsed.moves > 0) {
           const hops = parsed.moves;
@@ -138,24 +144,24 @@ export async function syncLocalScoresToBackend(currentUser) {
           const score = Math.max(100, 10000 - Math.max(0, hops - 1) * 1200 - Math.min(dur * 20, 4000));
           addCandidate('six-degrees', dateStr, hops, score, dur);
         }
-      } else if (k.startsWith('reelquest_spotle_')) {
-        const dateStr = k.replace('reelquest_spotle_', '');
+      } else if (k.startsWith(spotlePrefix)) {
+        const dateStr = k.slice(spotlePrefix.length);
         const parsed = JSON.parse(localStorage.getItem(k) || 'null');
         if (parsed && parsed.status === 'WON' && Array.isArray(parsed.guesses) && parsed.guesses.length > 0) {
           const hops = parsed.guesses.length;
           const dur = parsed.timerSeconds || 45;
           addCandidate('spotle', dateStr, hops, Math.max(100, 1000 - hops * 100), dur);
         }
-      } else if (k.startsWith('reelquest_framesleuth_')) {
-        const dateStr = k.replace('reelquest_framesleuth_', '');
+      } else if (k.startsWith(framePrefix)) {
+        const dateStr = k.slice(framePrefix.length);
         const parsed = JSON.parse(localStorage.getItem(k) || 'null');
         if (parsed && parsed.status === 'WON' && Array.isArray(parsed.guesses) && parsed.guesses.length > 0) {
           const hops = parsed.guesses.length;
           const dur = parsed.timerSeconds || 30;
           addCandidate('frame-sleuth', dateStr, hops, Math.max(50, 110 - hops * 15), dur);
         }
-      } else if (k.startsWith('reelquest_timecode_')) {
-        const dateStr = k.replace('reelquest_timecode_', '');
+      } else if (k.startsWith(timecodePrefix)) {
+        const dateStr = k.slice(timecodePrefix.length);
         const parsed = JSON.parse(localStorage.getItem(k) || 'null');
         if (parsed && parsed.status === 'WON') {
           const hops = Math.max(1, (parsed.guesses || []).length, (parsed.probes || []).length);
@@ -164,8 +170,8 @@ export async function syncLocalScoresToBackend(currentUser) {
           const score = Math.max(120, 1000 - (hops - 1) * 140 - (usedHint ? 150 : 0));
           addCandidate('timecode', dateStr, hops, score, dur, { usedHint });
         }
-      } else if (k.startsWith('reelquest_bo_daily_')) {
-        const dateStr = k.replace('reelquest_bo_daily_', '');
+      } else if (k.startsWith(boPrefix)) {
+        const dateStr = k.slice(boPrefix.length);
         const parsed = JSON.parse(localStorage.getItem(k) || 'null');
         if (parsed && parsed.complete && (parsed.score ?? 0) >= 3) {
           const hops = parsed.score;

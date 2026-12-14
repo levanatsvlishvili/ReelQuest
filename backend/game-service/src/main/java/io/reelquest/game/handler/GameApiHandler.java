@@ -26,6 +26,13 @@ import io.reelquest.game.dto.UpdateDuelProgressRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import software.amazon.awssdk.regions.Region;
+import software.amazon.awssdk.services.cognitoidentityprovider.CognitoIdentityProviderClient;
+import software.amazon.awssdk.services.cognitoidentityprovider.model.AdminGetUserRequest;
+import software.amazon.awssdk.services.cognitoidentityprovider.model.AdminSetUserPasswordRequest;
+import software.amazon.awssdk.services.cognitoidentityprovider.model.InvalidPasswordException;
+import software.amazon.awssdk.services.cognitoidentityprovider.model.ListUsersRequest;
+import software.amazon.awssdk.services.cognitoidentityprovider.model.UserNotFoundException;
+import software.amazon.awssdk.services.cognitoidentityprovider.model.UserType;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
 import software.amazon.awssdk.services.dynamodb.model.GetItemRequest;
@@ -71,12 +78,17 @@ public class GameApiHandler implements RequestHandler<APIGatewayProxyRequestEven
     private final GameSessionValidator validator;
     private final IdempotencyService idempotencyService;
     private final DailyChallengeService dailyService;
+    private final CognitoIdentityProviderClient cognitoClient;
+    private final String userPoolId;
 
     public GameApiHandler() {
         this.objectMapper = new ObjectMapper().configure(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
         String regionStr = System.getenv().getOrDefault("AWS_REGION", "eu-central-1");
         this.tableName = System.getenv().getOrDefault("DYNAMODB_TABLE", DEFAULT_TABLE);
-        this.dynamoDbClient = DynamoDbClient.builder().region(Region.of(regionStr)).build();
+        this.userPoolId = System.getenv().getOrDefault("COGNITO_USER_POOL_ID", "");
+        Region awsRegion = Region.of(regionStr);
+        this.dynamoDbClient = DynamoDbClient.builder().region(awsRegion).build();
+        this.cognitoClient = CognitoIdentityProviderClient.builder().region(awsRegion).build();
         this.dataProvider = new DynamoDbGraphDataProvider(dynamoDbClient, tableName);
         this.bfsFinder = new BidirectionalBfsFinder(dataProvider);
         this.validator = new GameSessionValidator(dataProvider);
@@ -101,6 +113,8 @@ public class GameApiHandler implements RequestHandler<APIGatewayProxyRequestEven
         this.validator = validator;
         this.idempotencyService = idempotencyService;
         this.dailyService = dailyService;
+        this.cognitoClient = null;
+        this.userPoolId = "";
     }
 
     @Override
@@ -113,6 +127,14 @@ public class GameApiHandler implements RequestHandler<APIGatewayProxyRequestEven
         }
 
         try {
+            if ("GET".equalsIgnoreCase(httpMethod) && path.endsWith("/admin/daily")) {
+                return handleGetAdminDailyChallenge(request);
+            }
+
+            if ("POST".equalsIgnoreCase(httpMethod) && path.endsWith("/admin/users/reset-password")) {
+                return handleAdminResetUserPassword(request);
+            }
+
             if ("GET".equalsIgnoreCase(httpMethod) && path.endsWith("/daily")) {
                 Map<String, String> queryParams = request.getQueryStringParameters();
                 String dateStr = queryParams != null ? queryParams.get("date") : null;
@@ -248,6 +270,232 @@ public class GameApiHandler implements RequestHandler<APIGatewayProxyRequestEven
             log.warn("Error checking pro status for user {}: {}", authUser.userId(), e.getMessage());
         }
         return false;
+    }
+
+    private boolean isAdminRequest(APIGatewayProxyRequestEvent request) {
+        if (request == null) return false;
+
+        if (request.getRequestContext() != null && request.getRequestContext().getAuthorizer() != null) {
+            Map<String, Object> authorizer = request.getRequestContext().getAuthorizer();
+            Map<String, Object> claims = null;
+            if (authorizer.get("jwt") instanceof Map<?, ?> jwtMap && jwtMap.get("claims") instanceof Map<?, ?> cMap) {
+                claims = (Map<String, Object>) cMap;
+            } else if (authorizer.get("claims") instanceof Map<?, ?> cMap) {
+                claims = (Map<String, Object>) cMap;
+            }
+            if (claims != null) {
+                Object groupsObj = claims.get("cognito:groups");
+                if (groupsObj != null && String.valueOf(groupsObj).toLowerCase().contains("admins")) {
+                    return true;
+                }
+                Object emailObj = claims.get("email");
+                if (emailObj != null) {
+                    String emailLower = String.valueOf(emailObj).toLowerCase();
+                    if ("levani28100@gmail.com".equals(emailLower) || emailLower.contains("admin")) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        String authHeader = getHeader(request, "Authorization");
+        if (authHeader != null && authHeader.regionMatches(true, 0, "Bearer ", 0, 7)) {
+            String token = authHeader.substring(7).trim();
+            try {
+                String[] parts = token.split("\\.");
+                if (parts.length >= 2) {
+                    byte[] decoded = Base64.getUrlDecoder().decode(parts[1]);
+                    JsonNode node = objectMapper.readTree(decoded);
+                    if (node.has("cognito:groups")) {
+                        JsonNode gNode = node.get("cognito:groups");
+                        if (gNode.isArray()) {
+                            for (JsonNode g : gNode) {
+                                if ("Admins".equalsIgnoreCase(g.asText(""))) return true;
+                            }
+                        } else if (gNode.asText("").toLowerCase().contains("admins")) {
+                            return true;
+                        }
+                    }
+                    if (node.has("email")) {
+                        String emailLower = node.get("email").asText("").toLowerCase();
+                        if ("levani28100@gmail.com".equals(emailLower) || emailLower.contains("admin")) {
+                            return true;
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                log.warn("Failed to parse admin Bearer token: {}", e.getMessage());
+            }
+        }
+
+        return false;
+    }
+
+    private APIGatewayProxyResponseEvent handleGetAdminDailyChallenge(APIGatewayProxyRequestEvent request) {
+        if (!isAdminRequest(request)) {
+            return response(403, Map.of("error", "Forbidden: Administrator authorization required."));
+        }
+        Map<String, String> queryParams = request.getQueryStringParameters();
+        String dateStr = queryParams != null ? queryParams.get("date") : null;
+        LocalDate targetDate = LocalDate.now(ZoneOffset.UTC);
+        if (dateStr != null && !dateStr.isBlank()) {
+            try {
+                targetDate = LocalDate.parse(dateStr.trim());
+            } catch (Exception e) {
+                return response(400, Map.of("error", "Invalid date format. Expected YYYY-MM-DD."));
+            }
+        }
+
+        DailyChallengeResponse challenge = dailyService.getDailyChallenge(targetDate);
+        ShortestPathResult optimalPath = null;
+        if (challenge.startActor() != null && challenge.targetActor() != null) {
+            try {
+                optimalPath = bfsFinder.findShortestPath(challenge.startActor().id(), challenge.targetActor().id());
+            } catch (Exception ignored) {}
+        }
+
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("date", challenge.date());
+        payload.put("startActor", challenge.startActor());
+        payload.put("targetActor", challenge.targetActor());
+        payload.put("optimalDegrees", challenge.optimalDegrees());
+        payload.put("optimalPath", optimalPath != null && optimalPath.path() != null ? optimalPath.path() : List.of());
+        return response(200, payload);
+    }
+
+    private String sanitizeCognitoFilterValue(String val) {
+        if (val == null) return "";
+        return val.replace("\\", "").replace("\"", "").trim();
+    }
+
+    private String findCognitoUsernameByFilter(String filterExpr) {
+        try {
+            var res = cognitoClient.listUsers(ListUsersRequest.builder()
+                    .userPoolId(userPoolId)
+                    .filter(filterExpr)
+                    .limit(1)
+                    .build());
+            if (res.hasUsers() && !res.users().isEmpty()) {
+                UserType found = res.users().get(0);
+                if (found.username() != null && !found.username().isBlank()) {
+                    return found.username();
+                }
+            }
+        } catch (Exception ignored) {}
+        return null;
+    }
+
+    private String resolveCognitoUsername(String userId, String email, String username) {
+        String effectiveEmail = email != null ? email.trim() : "";
+        if ((effectiveEmail.isBlank() || effectiveEmail.endsWith("@reelquest.user")) && userId != null && !userId.isBlank() && dynamoDbClient != null) {
+            try {
+                var prof = dynamoDbClient.getItem(GetItemRequest.builder()
+                        .tableName(tableName)
+                        .key(Map.of(
+                                "PK", AttributeValue.fromS("USER#" + userId.trim()),
+                                "SK", AttributeValue.fromS("PROFILE")
+                        ))
+                        .build());
+                if (prof.hasItem() && prof.item() != null && prof.item().containsKey("email")) {
+                    String dbEmail = prof.item().get("email").s();
+                    if (dbEmail != null && !dbEmail.isBlank() && !dbEmail.endsWith("@reelquest.user")) {
+                        effectiveEmail = dbEmail.trim();
+                    }
+                }
+            } catch (Exception ignored) {}
+        }
+
+        if (userId != null && !userId.isBlank()) {
+            String bySub = findCognitoUsernameByFilter("sub = \"" + sanitizeCognitoFilterValue(userId) + "\"");
+            if (bySub != null) return bySub;
+        }
+
+        if (!effectiveEmail.isBlank() && effectiveEmail.contains("@") && !effectiveEmail.endsWith("@reelquest.user")) {
+            String byEmail = findCognitoUsernameByFilter("email = \"" + sanitizeCognitoFilterValue(effectiveEmail) + "\"");
+            if (byEmail != null) return byEmail;
+        }
+
+        if (username != null && !username.isBlank()) {
+            String cleanUname = sanitizeCognitoFilterValue(username);
+            String byUname = findCognitoUsernameByFilter("username = \"" + cleanUname + "\"");
+            if (byUname != null) return byUname;
+            String byPref = findCognitoUsernameByFilter("preferred_username = \"" + cleanUname + "\"");
+            if (byPref != null) return byPref;
+        }
+
+        List<String> directCandidates = new ArrayList<>();
+        if (!effectiveEmail.isBlank() && !effectiveEmail.endsWith("@reelquest.user")) {
+            directCandidates.add(effectiveEmail);
+        }
+        if (userId != null && !userId.isBlank()) {
+            directCandidates.add(userId.trim());
+        }
+        if (username != null && !username.isBlank()) {
+            directCandidates.add(username.trim());
+        }
+
+        for (String candidate : directCandidates) {
+            try {
+                var getRes = cognitoClient.adminGetUser(AdminGetUserRequest.builder()
+                        .userPoolId(userPoolId)
+                        .username(candidate)
+                        .build());
+                if (getRes.username() != null && !getRes.username().isBlank()) {
+                    return getRes.username();
+                }
+            } catch (Exception ignored) {}
+        }
+
+        return null;
+    }
+
+    private APIGatewayProxyResponseEvent handleAdminResetUserPassword(APIGatewayProxyRequestEvent request) {
+        if (!isAdminRequest(request)) {
+            return response(403, Map.of("error", "Forbidden: Administrator authorization required."));
+        }
+        if (cognitoClient == null || userPoolId == null || userPoolId.isBlank()) {
+            return response(500, Map.of("error", "Cognito User Pool is not configured on this environment."));
+        }
+        if (request.getBody() == null || request.getBody().isBlank()) {
+            return response(400, Map.of("error", "Request body is required."));
+        }
+
+        try {
+            JsonNode root = objectMapper.readTree(request.getBody());
+            String userId = root.path("userId").asText("");
+            String email = root.path("email").asText("");
+            String username = root.path("username").asText("");
+            String newPassword = root.path("newPassword").asText("");
+
+            if (newPassword.length() < 8) {
+                return response(400, Map.of("error", "Password must be at least 8 characters long."));
+            }
+
+            String cognitoUsername = resolveCognitoUsername(userId, email, username);
+            if (cognitoUsername == null || cognitoUsername.isBlank()) {
+                return response(404, Map.of("error", "Target user could not be found in Cognito User Pool."));
+            }
+
+            cognitoClient.adminSetUserPassword(AdminSetUserPasswordRequest.builder()
+                    .userPoolId(userPoolId)
+                    .username(cognitoUsername)
+                    .password(newPassword)
+                    .permanent(true)
+                    .build());
+
+            return response(200, Map.of(
+                    "success", true,
+                    "username", cognitoUsername,
+                    "message", "Password has been permanently updated."
+            ));
+        } catch (InvalidPasswordException e) {
+            return response(400, Map.of("error", e.awsErrorDetails() != null ? e.awsErrorDetails().errorMessage() : e.getMessage()));
+        } catch (UserNotFoundException e) {
+            return response(404, Map.of("error", "User not found in Cognito User Pool."));
+        } catch (Exception e) {
+            log.error("Failed to reset password via Cognito: {}", e.getMessage(), e);
+            return response(500, Map.of("error", "Failed to reset password: " + e.getMessage()));
+        }
     }
 
     private APIGatewayProxyResponseEvent handleGetHint(APIGatewayProxyRequestEvent request) {

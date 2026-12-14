@@ -23,7 +23,9 @@ export function Header({ currentTab, onOpenMobile, onRefresh }) {
 
   const titles = {
     overview: 'Executive Overview & Live Telemetry',
+    'daily-answers': 'Daily Games Navigator & Official Answers',
     scheduler: 'Daily Challenge Scheduler & BFS Engine',
+    history: 'Game Match History & Audit Log',
     users: 'User Directory & PRO Subscription CRM',
     moderation: 'Leaderboard Audit & Anti-Cheat Moderation',
     graph: 'Cinema Knowledge Graph & Ingestion Console',

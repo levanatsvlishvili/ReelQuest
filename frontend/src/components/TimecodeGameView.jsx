@@ -14,19 +14,19 @@ import {
   Play,
   Shuffle,
   AlertCircle,
-  FileText,
-  Eye,
-  Users
+  FileText
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getTmdbImageUrl } from '../api/client';
-import { saveDetailedMatch } from '../api/matchHistory';
+import { saveDetailedMatch, getStoredMatchHistory } from '../api/matchHistory';
 import { recordLeaderboardScore } from '../api/leaderboardService';
-import { getTimecodeMovieForDate, TIMECODE_MOVIES } from '../data/timecodeMovies';
+import { getTimecodeMovieForDate, TIMECODE_MOVIES, loadTimecodeScript } from '../data/timecodeMovies';
 import { SPOTLE_MOVIES } from '../data/spotleMovies';
 import { TimecodeArchiveModal } from './TimecodeArchiveModal';
 import { DailyDateNavigator } from './DailyDateNavigator';
 import { NextDailyGameBar } from './NextDailyGameBar';
+import { getScopedGameKey, isAuthenticatedUserId } from '../utils/sessionStorageScope';
+import { notifyDailyProgressChanged } from '../utils/dailyProgress';
 import {
   playClick,
   playNodeConnect,
@@ -99,7 +99,7 @@ function extractSceneWindow(scriptData, targetSec) {
   };
 }
 
-function TokenizedDialogueLine({ rawText, namesVisible }) {
+function TokenizedDialogueLine({ rawText }) {
   const parts = useMemo(() => {
     const tokens = [];
     const re = /\{\{(\d+)\|([^}]+)\}\}/g;
@@ -129,13 +129,12 @@ function TokenizedDialogueLine({ rawText, namesVisible }) {
           return <React.Fragment key={idx}>{part.value}</React.Fragment>;
         }
         const style = CHAR_BADGE_STYLES[part.charIdx % CHAR_BADGE_STYLES.length];
-        const label = namesVisible ? part.original : `CHARACTER #${part.charIdx + 1}`;
         return (
           <span
             key={idx}
             className={`inline-flex items-center rounded-md border px-1.5 py-0.2 mx-0.5 text-[11px] font-bold tracking-tight align-baseline transition-all ${style}`}
           >
-            {label}
+            {part.original}
           </span>
         );
       })}
@@ -162,7 +161,6 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
   const [viewedProbeIndex, setViewedProbeIndex] = useState(0);
   const [gaveUp, setGaveUp] = useState(false);
   const [timerSeconds, setTimerSeconds] = useState(0);
-  const [manualNamesRevealed, setManualNamesRevealed] = useState(false);
   const [timelineNotice, setTimelineNotice] = useState(null);
 
   const [hoursInput, setHoursInput] = useState('00');
@@ -179,6 +177,7 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
   const [copiedShare, setCopiedShare] = useState(false);
 
   const searchInputRef = useRef(null);
+  const dropdownListRef = useRef(null);
 
   const maxDurationSec = useMemo(() => {
     const raw = scriptData?.dur || targetMovie?.playableSeconds || (targetMovie?.runtime || 110) * 60;
@@ -220,11 +219,7 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
     setScriptLoading(true);
     setScriptError(false);
 
-    fetch(`/data/timecode/${targetMovie.scriptKey}.json`)
-      .then((res) => {
-        if (!res.ok) throw new Error('Script missing');
-        return res.json();
-      })
+    loadTimecodeScript(targetMovie.scriptKey)
       .then((data) => {
         if (cancelled) return;
         setScriptData(data);
@@ -253,11 +248,13 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
 
   useEffect(() => {
     setTimelineNotice(null);
+    setSearchQuery('');
+    setDropdownOpen(false);
     const defaultStart = Math.max(120, Math.round(((targetMovie?.playableSeconds || 5400) * 0.3) / 60) * 60);
     syncInputsFromSeconds(defaultStart, targetMovie?.playableSeconds || 7200);
 
     try {
-      const storageKey = `reelquest_timecode_${activeDate}`;
+      const storageKey = getScopedGameKey('reelquest_timecode', activeDate, user?.id);
       const raw = localStorage.getItem(storageKey);
       if (raw) {
         const parsed = JSON.parse(raw);
@@ -267,30 +264,55 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
         setGameStatus(parsed.status || 'PLAYING');
         setGaveUp(Boolean(parsed.gaveUp));
         setTimerSeconds(parsed.timerSeconds || 0);
-        setManualNamesRevealed(Boolean(parsed.manualNamesRevealed));
         setViewedProbeIndex(Math.max(0, savedProbes.length - 1));
         setShowResultModal(parsed.status === 'WON' || parsed.status === 'LOST');
-      } else {
-        setProbes([]);
-        setGuesses([]);
-        setGameStatus('PLAYING');
-        setGaveUp(false);
-        setTimerSeconds(0);
-        setManualNamesRevealed(false);
-        setViewedProbeIndex(0);
-        setShowResultModal(false);
+        return;
       }
+
+      if (isAuthenticatedUserId(user?.id)) {
+        const remoteMatch = getStoredMatchHistory(user.id).find(
+          (m) => m.gameMode === 'timecode' && String(m.date || '').replace(/^daily-/, '') === activeDate
+        );
+        if (remoteMatch) {
+          const reconstructedGuesses = Array.isArray(remoteMatch.guesses) && remoteMatch.guesses.length > 0
+            ? remoteMatch.guesses.map((title, idx, arr) => ({
+                title,
+                skipped: title === 'Skipped',
+                won: Boolean(remoteMatch.won && idx === arr.length - 1)
+              }))
+            : Array.from({ length: Math.max(1, remoteMatch.hops || 1) }, (_, idx, arr) => ({
+                title: remoteMatch.won && idx === arr.length - 1 ? targetMovie.title : 'Skipped',
+                skipped: !(remoteMatch.won && idx === arr.length - 1),
+                won: Boolean(remoteMatch.won && idx === arr.length - 1)
+              }));
+          setProbes([]);
+          setGuesses(reconstructedGuesses);
+          setGameStatus(remoteMatch.won ? 'WON' : 'LOST');
+          setGaveUp(Boolean(remoteMatch.forfeited));
+          setTimerSeconds(remoteMatch.durationSeconds || 0);
+          setViewedProbeIndex(0);
+          setShowResultModal(true);
+          return;
+        }
+      }
+
+      setProbes([]);
+      setGuesses([]);
+      setGameStatus('PLAYING');
+      setGaveUp(false);
+      setTimerSeconds(0);
+      setViewedProbeIndex(0);
+      setShowResultModal(false);
     } catch {
       setProbes([]);
       setGuesses([]);
       setGameStatus('PLAYING');
       setGaveUp(false);
       setTimerSeconds(0);
-      setManualNamesRevealed(false);
       setViewedProbeIndex(0);
       setShowResultModal(false);
     }
-  }, [activeDate, targetMovie]);
+  }, [activeDate, targetMovie, user?.id]);
 
   useEffect(() => {
     if (gameStatus !== 'PLAYING') return;
@@ -300,8 +322,16 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
     return () => clearInterval(interval);
   }, [gameStatus]);
 
+  useEffect(() => {
+    if (!dropdownOpen || !dropdownListRef.current) return;
+    const activeEl = dropdownListRef.current.querySelector('[data-active="true"]');
+    if (activeEl) {
+      activeEl.scrollIntoView({ block: 'nearest' });
+    }
+  }, [selectedIndex, dropdownOpen]);
+
   const persistSession = (overrides = {}) => {
-    const storageKey = `reelquest_timecode_${activeDate}`;
+    const storageKey = getScopedGameKey('reelquest_timecode', activeDate, user?.id);
     const nextPayload = {
       date: activeDate,
       probes,
@@ -309,12 +339,12 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
       status: gameStatus,
       gaveUp,
       timerSeconds: Math.max(1, timerSeconds),
-      manualNamesRevealed,
       updatedAt: new Date().toISOString(),
       ...overrides
     };
     try {
       localStorage.setItem(storageKey, JSON.stringify(nextPayload));
+      notifyDailyProgressChanged();
     } catch {}
   };
 
@@ -324,7 +354,6 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
 
   const canProbeNow = gameStatus === 'PLAYING' && !scriptLoading && scriptData && probes.length < maxAllowedProbes;
 
-  const namesVisible = gameStatus !== 'PLAYING' || guesses.length >= 2 || manualNamesRevealed;
   const canUnlockEraGenre = gameStatus !== 'PLAYING' || guesses.length >= 2;
   const canUnlockDirector = gameStatus !== 'PLAYING' || guesses.length >= 4;
 
@@ -334,12 +363,6 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
     const s = Math.max(0, Math.min(59, parseInt(secondsInput || '0', 10) || 0));
     return Math.min(maxDurationSec, Math.max(60, h * 3600 + m * 60 + s));
   }, [hoursInput, minutesInput, secondsInput, maxHours, maxDurationSec]);
-
-  const handleRevealNamesEarly = () => {
-    playClick();
-    setManualNamesRevealed(true);
-    persistSession({ manualNamesRevealed: true });
-  };
 
   const handleProbeTimestamp = (explicitSec = null) => {
     if (!canProbeNow || !scriptData) return;
@@ -409,7 +432,7 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
       if (a.startsWith !== b.startsWith) return a.startsWith ? -1 : 1;
       return (b.movie.rating || 0) - (a.movie.rating || 0);
     });
-    return matched.slice(0, 8).map((item) => item.movie);
+    return matched.slice(0, 20).map((item) => item.movie);
   }, [searchQuery, searchableMovies]);
 
   const finalizeMatchOutcome = (won, finalGuesses, forfeited = false) => {
@@ -509,12 +532,9 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
       finalizeMatchOutcome(false, newGuesses, false);
     } else {
       playClick();
-      const justUnlockedNames = newGuesses.length === 2 && !manualNamesRevealed;
       setTimelineNotice({
         type: 'info',
-        text: justUnlockedNames
-          ? `Not "${movie.title}". Probe #3 unlocked & real Character Names are now visible!`
-          : `Not "${movie.title}". Probe #${newGuesses.length + 1} of ${MAX_PROBES} is now unlocked — pick another timestamp below!`
+        text: `Not "${movie.title}". Probe #${newGuesses.length + 1} of ${MAX_PROBES} is now unlocked — pick another timestamp below!`
       });
       persistSession({ guesses: newGuesses });
     }
@@ -543,12 +563,9 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
       });
       finalizeMatchOutcome(false, newGuesses, false);
     } else {
-      const justUnlockedNames = newGuesses.length === 2 && !manualNamesRevealed;
       setTimelineNotice({
         type: 'info',
-        text: justUnlockedNames
-          ? 'Probe #3 unlocked & real Character Names are now visible!'
-          : `Probe #${newGuesses.length + 1} of ${MAX_PROBES} unlocked — dial a new timestamp below.`
+        text: `Probe #${newGuesses.length + 1} of ${MAX_PROBES} unlocked — dial a new timestamp below.`
       });
       persistSession({ guesses: newGuesses });
     }
@@ -710,7 +727,10 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
               </div>
 
               {dropdownOpen && suggestions.length > 0 && (
-                <div className="absolute left-0 right-0 top-full z-40 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-white/15 bg-cinema-card/98 p-1.5 shadow-2xl backdrop-blur-lg">
+                <div
+                  ref={dropdownListRef}
+                  className="absolute left-0 right-0 top-full z-40 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-white/15 bg-[#161922] p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.92)]"
+                >
                   {suggestions.map((movie, idx) => {
                     const isSelected = idx === selectedIndex;
                     const alreadyGuessed = guesses.some(
@@ -720,6 +740,8 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
                     return (
                       <div
                         key={movie.id}
+                        data-active={isSelected ? 'true' : 'false'}
+                        onMouseEnter={() => setSelectedIndex(idx)}
                         onClick={() => {
                           if (!alreadyGuessed) {
                             handleGuessMovie(movie);
@@ -788,32 +810,6 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <div className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 ${
-                namesVisible
-                  ? 'border-gold/30 bg-gold/[0.07] text-slate-100'
-                  : 'border-white/[0.07] bg-cinema-black/45 text-cinema-muted'
-              }`}>
-                {namesVisible ? (
-                  <>
-                    <Users className="h-3 w-3 text-gold shrink-0" />
-                    <span className="font-semibold text-gold">Character Names Unlocked</span>
-                  </>
-                ) : (
-                  <>
-                    <Lock className="h-3 w-3 text-slate-500 shrink-0" />
-                    <span>Names at Probe 3</span>
-                    <button
-                      type="button"
-                      onClick={handleRevealNamesEarly}
-                      className="ml-1 inline-flex items-center gap-1 rounded bg-white/[0.07] hover:bg-gold/20 hover:text-gold px-1.5 py-0.2 text-[10px] font-bold text-slate-300 transition"
-                    >
-                      <Eye className="h-2.5 w-2.5" />
-                      <span>Reveal</span>
-                    </button>
-                  </>
-                )}
-              </div>
-
               <div className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 ${
                 canUnlockEraGenre
                   ? 'border-gold/30 bg-gold/[0.07] text-slate-100'
@@ -1140,9 +1136,7 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
                     ? CHAR_BADGE_STYLES[spkIdx % CHAR_BADGE_STYLES.length]
                     : '';
                   const realSpk = hasSpeaker ? scriptData?.chars?.[spkIdx] : null;
-                  const spkLabel = hasSpeaker
-                    ? (namesVisible && realSpk ? realSpk.toUpperCase() : `CHARACTER #${spkIdx + 1}`)
-                    : null;
+                  const spkLabel = hasSpeaker && realSpk ? realSpk.toUpperCase() : null;
 
                   return (
                     <div
@@ -1161,10 +1155,7 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
                           </div>
                         )}
                         <div>
-                          <TokenizedDialogueLine
-                            rawText={line.text}
-                            namesVisible={namesVisible}
-                          />
+                          <TokenizedDialogueLine rawText={line.text} />
                         </div>
                       </div>
                     </div>
@@ -1304,7 +1295,7 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
             <div className="space-y-2.5 text-xs text-slate-300 leading-relaxed">
               <p><strong className="text-white">Goal:</strong> Deduce today&apos;s secret film in 6 timestamp probes or fewer.</p>
               <p><strong className="text-white">Dial Any Moment:</strong> Enter any `HH:MM:SS` timestamp within the film&apos;s runtime (or drag the timeline) to read the screenplay dialogue spoken at that moment.</p>
-              <p><strong className="text-white">Speaker Labels:</strong> Probes 1–2 show `CHARACTER #1` / `CHARACTER #2` so you can follow who is speaking without spoiling famous names. Real character names unlock automatically on Probe 3 (or click `Reveal` anytime).</p>
+              <p><strong className="text-white">Character Speakers:</strong> Every spoken line shows the character&apos;s name right from your first timestamp probe, and Era/Genre &amp; Director clues unlock on Probes 3 and 5.</p>
             </div>
 
             <button

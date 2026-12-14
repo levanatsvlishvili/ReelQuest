@@ -7,6 +7,9 @@ import {
   submitGameScore
 } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import { getStoredMatchHistory } from '../api/matchHistory';
+import { getScopedGameKey, isAuthenticatedUserId } from '../utils/sessionStorageScope';
+import { notifyDailyProgressChanged } from '../utils/dailyProgress';
 import { playClick, playNodeConnect, playVictory, playDefeat } from '../utils/soundEffects';
 
 export function useGameSession() {
@@ -22,7 +25,7 @@ export function useGameSession() {
   const [chain, setChain] = useState([]);
   const [moves, setMoves] = useState(0);
   const [timerSeconds, setTimerSeconds] = useState(0);
-  const [gameStatus, setGameStatus] = useState('PLAYING');
+  const [gameStatus, setGameStatus] = useState('READY');
   const [optimalPath, setOptimalPath] = useState([]);
   const [showVictory, setShowVictory] = useState(false);
   const [availableMovies, setAvailableMovies] = useState([]);
@@ -35,24 +38,26 @@ export function useGameSession() {
   const saveSession = useCallback((cId, stateObj) => {
     if (!cId) return;
     try {
-      localStorage.setItem(`reelquest_session_${cId}`, JSON.stringify(stateObj));
+      const storageKey = getScopedGameKey('reelquest_session', cId, user?.id);
+      localStorage.setItem(storageKey, JSON.stringify(stateObj));
+      notifyDailyProgressChanged();
     } catch (e) {
       console.warn('Failed to save session to localStorage:', e);
     }
-  }, []);
+  }, [user?.id]);
 
   const loadSession = useCallback((cId) => {
     if (!cId) return null;
     try {
-      const raw = localStorage.getItem(`reelquest_session_${cId}`);
+      const storageKey = getScopedGameKey('reelquest_session', cId, user?.id);
+      const raw = localStorage.getItem(storageKey);
       if (raw) return JSON.parse(raw);
     } catch (e) {
       console.warn('Failed to parse saved session:', e);
     }
     return null;
-  }, []);
+  }, [user?.id]);
 
-  // Load a daily challenge for a specific date
   const loadDateChallenge = useCallback(async (targetDateStr) => {
     setLoading(true);
     setSelectedMovie(null);
@@ -72,33 +77,59 @@ export function useGameSession() {
         setTimerSeconds(saved.timerSeconds || 0);
         const loadedStatus = saved.gameStatus || (saved.moves > 0 ? 'PLAYING' : 'READY');
         setGameStatus(loadedStatus);
-        setShowVictory(false); // Never auto-popup modal when switching days or returning from leaderboard
-        if (saved.gameStatus === 'WON' || saved.gameStatus === 'GAVE_UP') {
+        setShowVictory(false);
+        if (loadedStatus === 'WON' || loadedStatus === 'GAVE_UP') {
           fetchOptimalPath(daily.startActor.id, daily.targetActor.id)
-            .then(shortest => setOptimalPath(shortest || []));
+            .then((shortest) => setOptimalPath(shortest || []));
+        } else {
+          setOptimalPath([]);
         }
       } else {
-        setCurrentActor(daily.startActor);
-        setChain([{ actor: daily.startActor, movie: null }]);
-        setMoves(0);
-        setTimerSeconds(0);
-        setGameStatus('READY');
-        setOptimalPath([]);
-        setShowVictory(false);
+        let remoteMatch = null;
+        if (isAuthenticatedUserId(user?.id)) {
+          const history = getStoredMatchHistory(user.id);
+          remoteMatch = history.find(
+            (m) => (m.gameMode === 'six-degrees' || !m.gameMode) && m.date === targetDateStr
+          );
+        }
+
+        if (remoteMatch) {
+          const restoredStatus = remoteMatch.won ? 'WON' : 'GAVE_UP';
+          setCurrentActor(remoteMatch.won ? daily.targetActor : daily.startActor);
+          setChain(
+            remoteMatch.won
+              ? [{ actor: daily.startActor, movie: null }, { actor: daily.targetActor, movie: null }]
+              : [{ actor: daily.startActor, movie: null }]
+          );
+          setMoves(remoteMatch.hops || daily.optimalHops || 2);
+          setTimerSeconds(remoteMatch.durationSeconds || 0);
+          setGameStatus(restoredStatus);
+          setShowVictory(false);
+          fetchOptimalPath(daily.startActor.id, daily.targetActor.id)
+            .then((shortest) => setOptimalPath(shortest || []));
+        } else {
+          setCurrentActor(daily.startActor);
+          setChain([{ actor: daily.startActor, movie: null }]);
+          setMoves(0);
+          setTimerSeconds(0);
+          setGameStatus('READY');
+          setOptimalPath([]);
+          setShowVictory(false);
+        }
       }
     } catch (err) {
       console.error('Failed to load challenge for date:', targetDateStr, err);
     } finally {
       setLoading(false);
     }
-  }, [loadSession]);
+  }, [loadSession, user?.id]);
 
-  // Initial load
   useEffect(() => {
-    loadDateChallenge(todayStr);
-  }, [loadDateChallenge, todayStr]);
+    if (!isCustom) {
+      loadDateChallenge(activeDate);
+    }
+  }, [user?.id]);
 
-  // Play a custom challenge (from PRO Path Finder)
   const loadCustomChallenge = useCallback((customData) => {
     setLoading(true);
     setIsCustom(true);
@@ -123,18 +154,16 @@ export function useGameSession() {
     setLoading(false);
   }, []);
 
-  // Timer
   useEffect(() => {
     if (gameStatus !== 'PLAYING' || loading) return;
 
     const interval = setInterval(() => {
-      setTimerSeconds(prev => prev + 1);
+      setTimerSeconds((prev) => prev + 1);
     }, 1000);
 
     return () => clearInterval(interval);
   }, [gameStatus, loading]);
 
-  // Fetch movies for current actor
   useEffect(() => {
     if (!currentActor) {
       setAvailableMovies([]);
@@ -143,7 +172,7 @@ export function useGameSession() {
     let cancelled = false;
     setMoviesLoading(true);
     fetchActorMovies(currentActor.id)
-      .then(movies => {
+      .then((movies) => {
         if (!cancelled) {
           setAvailableMovies(movies || []);
           setMoviesLoading(false);
@@ -152,10 +181,11 @@ export function useGameSession() {
       .catch(() => {
         if (!cancelled) setMoviesLoading(false);
       });
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [currentActor]);
 
-  // Fetch cast for selected movie
   useEffect(() => {
     if (!selectedMovie || !currentActor) {
       setAvailableCast([]);
@@ -164,7 +194,7 @@ export function useGameSession() {
     let cancelled = false;
     setCastLoading(true);
     fetchMovieCast(selectedMovie.id, currentActor.id)
-      .then(cast => {
+      .then((cast) => {
         if (!cancelled) {
           setAvailableCast(cast || []);
           setCastLoading(false);
@@ -173,7 +203,9 @@ export function useGameSession() {
       .catch(() => {
         if (!cancelled) setCastLoading(false);
       });
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [selectedMovie, currentActor]);
 
   const selectMovie = useCallback((movie) => {
@@ -220,7 +252,7 @@ export function useGameSession() {
       setShowVictory(true);
 
       fetchOptimalPath(challenge.startActor.id, challenge.targetActor.id)
-        .then(shortest => setOptimalPath(shortest || []));
+        .then((shortest) => setOptimalPath(shortest || []));
 
       const submittedPath = [];
       for (let i = 1; i < newChain.length; i++) {
@@ -286,7 +318,7 @@ export function useGameSession() {
     playClick();
     if (selectedMovie) {
       setSelectedMovie(null);
-      setUndosCount(c => c + 1);
+      setUndosCount((c) => c + 1);
       return;
     }
 
@@ -301,7 +333,7 @@ export function useGameSession() {
       setMoves(newMoves);
       setGameStatus('PLAYING');
       setShowVictory(false);
-      setUndosCount(c => c + 1);
+      setUndosCount((c) => c + 1);
 
       saveSession(challenge.challengeId, {
         chain: newChain,
@@ -327,7 +359,7 @@ export function useGameSession() {
     setMoves(newMoves);
     setGameStatus('PLAYING');
     setShowVictory(false);
-    setUndosCount(c => c + 1);
+    setUndosCount((c) => c + 1);
 
     saveSession(challenge.challengeId, {
       chain: newChain,
@@ -387,7 +419,7 @@ export function useGameSession() {
     playDefeat();
     setGameStatus('GAVE_UP');
     fetchOptimalPath(challenge.startActor.id, challenge.targetActor.id)
-      .then(shortest => setOptimalPath(shortest || []));
+      .then((shortest) => setOptimalPath(shortest || []));
     setShowVictory(true);
 
     saveSession(challenge.challengeId, {
@@ -426,13 +458,11 @@ export function useGameSession() {
     return d.toISOString().slice(0, 10);
   }
 
-  // Navigate to previous day
   const goToPrevDay = useCallback(() => {
     const prevDateStr = shiftDateStr(activeDate, -1);
     loadDateChallenge(prevDateStr);
   }, [activeDate, loadDateChallenge]);
 
-  // Navigate to next day
   const goToNextDay = useCallback(() => {
     if (activeDate >= todayStr) return;
     const nextDateStr = shiftDateStr(activeDate, 1);

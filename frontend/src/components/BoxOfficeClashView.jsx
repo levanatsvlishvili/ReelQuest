@@ -20,8 +20,10 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { calculateGameStreak } from '../api/auth';
 import { getTmdbImageUrl } from '../api/client';
-import { saveDetailedMatch } from '../api/matchHistory';
+import { saveDetailedMatch, getStoredMatchHistory } from '../api/matchHistory';
 import { recordLeaderboardScore } from '../api/leaderboardService';
+import { getScopedGameKey, isAuthenticatedUserId } from '../utils/sessionStorageScope';
+import { notifyDailyProgressChanged } from '../utils/dailyProgress';
 import {
   BOX_OFFICE_MOVIES,
   formatFullRevenue,
@@ -49,13 +51,21 @@ export function BoxOfficeClashView({ onOpenPro, onOpenAuth, onSelectGame, onOpen
   const isToday = activeDate === todayStr;
 
   const [currentStreak, setCurrentStreak] = useState(0);
-  const [bestStreak, setBestStreak] = useState(() => {
+  const [bestStreak, setBestStreak] = useState(0);
+
+  useEffect(() => {
     try {
-      return parseInt(localStorage.getItem('reelquest_bo_best_streak') || '0', 10);
+      const streakKey = getScopedGameKey('reelquest_bo_best_streak', 'endless', user?.id);
+      setBestStreak(parseInt(localStorage.getItem(streakKey) || '0', 10));
     } catch {
-      return 0;
+      setBestStreak(0);
     }
-  });
+    setCurrentStreak(0);
+    setEndlessRevealed(false);
+    setEndlessLastResult(null);
+    setEndlessGameOver(false);
+    setEndlessHistory([]);
+  }, [user?.id]);
 
   const [endlessMovieA, setEndlessMovieA] = useState(() => BOX_OFFICE_MOVIES[0]);
   const [endlessMovieB, setEndlessMovieB] = useState(() => BOX_OFFICE_MOVIES[1]);
@@ -81,7 +91,7 @@ export function BoxOfficeClashView({ onOpenPro, onOpenAuth, onSelectGame, onOpen
   useEffect(() => {
     if (subMode !== 'daily') return;
     try {
-      const storageKey = `reelquest_bo_daily_${activeDate}`;
+      const storageKey = getScopedGameKey('reelquest_bo_daily', activeDate, user?.id);
       const raw = localStorage.getItem(storageKey);
       if (raw) {
         const parsed = JSON.parse(raw);
@@ -90,13 +100,36 @@ export function BoxOfficeClashView({ onOpenPro, onOpenAuth, onSelectGame, onOpen
         setDailyRound(parsed.guesses ? Math.min(4, parsed.guesses.length) : 0);
         setDailyTimerSeconds(parsed.timerSeconds || 0);
         setDailyRevealed(false);
-      } else {
-        setDailyGuesses([]);
-        setDailyComplete(false);
-        setDailyRound(0);
-        setDailyTimerSeconds(0);
-        setDailyRevealed(false);
+        return;
       }
+
+      if (isAuthenticatedUserId(user?.id)) {
+        const remoteMatch = getStoredMatchHistory(user.id).find(
+          (m) => m.gameMode === 'box-office' && m.subMode !== 'streak' && String(m.date || '').replace(/^daily-/, '') === activeDate
+        );
+        if (remoteMatch) {
+          const score = Math.max(0, Math.min(5, Number(remoteMatch.boxOfficeScore ?? remoteMatch.hops ?? 0)));
+          const rebuilt = dailyMatchups.map((mu, idx) => ({
+            round: idx + 1,
+            chosen: 'HIGHER',
+            correct: idx < score,
+            movieA: mu.movieA,
+            movieB: mu.movieB
+          }));
+          setDailyGuesses(rebuilt);
+          setDailyComplete(true);
+          setDailyRound(4);
+          setDailyTimerSeconds(remoteMatch.durationSeconds || 0);
+          setDailyRevealed(false);
+          return;
+        }
+      }
+
+      setDailyGuesses([]);
+      setDailyComplete(false);
+      setDailyRound(0);
+      setDailyTimerSeconds(0);
+      setDailyRevealed(false);
     } catch {
       setDailyGuesses([]);
       setDailyComplete(false);
@@ -104,7 +137,7 @@ export function BoxOfficeClashView({ onOpenPro, onOpenAuth, onSelectGame, onOpen
       setDailyTimerSeconds(0);
       setDailyRevealed(false);
     }
-  }, [activeDate, subMode]);
+  }, [activeDate, subMode, user?.id, dailyMatchups]);
 
   useEffect(() => {
     if (subMode !== 'daily' || dailyComplete) return;
@@ -147,7 +180,8 @@ export function BoxOfficeClashView({ onOpenPro, onOpenAuth, onSelectGame, onOpen
       if (nextStreak > bestStreak) {
         setBestStreak(nextStreak);
         try {
-          localStorage.setItem('reelquest_bo_best_streak', String(nextStreak));
+          const streakKey = getScopedGameKey('reelquest_bo_best_streak', 'endless', user?.id);
+          localStorage.setItem(streakKey, String(nextStreak));
         } catch {}
       }
 
@@ -240,13 +274,26 @@ export function BoxOfficeClashView({ onOpenPro, onOpenAuth, onSelectGame, onOpen
     setDailyGuesses(updatedGuesses);
 
     const isFinished = updatedGuesses.length >= 5;
+    if (!isFinished) {
+      try {
+        const storageKey = getScopedGameKey('reelquest_bo_daily', activeDate, user?.id);
+        localStorage.setItem(storageKey, JSON.stringify({
+          date: activeDate,
+          guesses: updatedGuesses,
+          complete: false,
+          score: updatedGuesses.filter(g => g.correct).length,
+          timerSeconds: Math.max(1, dailyTimerSeconds),
+          updatedAt: new Date().toISOString()
+        }));
+      } catch {}
+    }
     if (isFinished) {
       setDailyComplete(true);
       const totalCorrect = updatedGuesses.filter(g => g.correct).length;
       const finalDuration = Math.max(1, dailyTimerSeconds);
 
       try {
-        const storageKey = `reelquest_bo_daily_${activeDate}`;
+        const storageKey = getScopedGameKey('reelquest_bo_daily', activeDate, user?.id);
         localStorage.setItem(storageKey, JSON.stringify({
           date: activeDate,
           guesses: updatedGuesses,
@@ -255,6 +302,7 @@ export function BoxOfficeClashView({ onOpenPro, onOpenAuth, onSelectGame, onOpen
           timerSeconds: finalDuration,
           updatedAt: new Date().toISOString()
         }));
+        notifyDailyProgressChanged();
       } catch {}
 
       saveDetailedMatch(user?.id, {

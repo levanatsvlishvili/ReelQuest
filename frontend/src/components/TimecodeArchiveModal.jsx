@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
 import { X, Calendar, Search, CheckCircle2, Play, ChevronRight, Sparkles, Clock } from 'lucide-react';
 import { getTimecodeMovieForDate } from '../data/timecodeMovies';
+import { useAuth } from '../context/AuthContext';
+import { getStoredMatchHistory } from '../api/matchHistory';
+import { getScopedGameKey, isAuthenticatedUserId } from '../utils/sessionStorageScope';
 
 export function TimecodeArchiveModal({ isOpen, onClose, currentDate, onSelectDate }) {
+  const { user } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
   const [customDateInput, setCustomDateInput] = useState('');
 
@@ -22,7 +26,7 @@ export function TimecodeArchiveModal({ isOpen, onClose, currentDate, onSelectDat
     let probesUsed = 0;
     let pureWin = false;
     try {
-      const raw = localStorage.getItem(`reelquest_timecode_${dateStr}`);
+      const raw = localStorage.getItem(getScopedGameKey('reelquest_timecode', dateStr, user?.id));
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed.status === 'WON') sessionStatus = 'WON';
@@ -32,6 +36,15 @@ export function TimecodeArchiveModal({ isOpen, onClose, currentDate, onSelectDat
         }
         probesUsed = Math.max(parsed.guesses?.length || 0, parsed.probes?.length || 0);
         pureWin = parsed.status === 'WON' && !parsed.everRevealedNames;
+      } else if (isAuthenticatedUserId(user?.id)) {
+        const remoteMatch = getStoredMatchHistory(user.id).find(
+          (m) => m.gameMode === 'timecode' && String(m.date || '').replace(/^daily-/, '') === dateStr
+        );
+        if (remoteMatch) {
+          sessionStatus = remoteMatch.won ? 'WON' : 'LOST';
+          probesUsed = remoteMatch.hops || 1;
+          pureWin = Boolean(remoteMatch.won && !remoteMatch.usedHint);
+        }
       }
     } catch {}
 

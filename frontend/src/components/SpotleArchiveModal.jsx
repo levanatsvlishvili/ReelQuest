@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
-import { X, Calendar, Search, CheckCircle2, Play, ChevronRight, History, Sparkles } from 'lucide-react';
+import { X, Calendar, Search, Play, ChevronRight, History } from 'lucide-react';
 import { getSpotleMovieForDate } from '../data/spotleMovies';
+import { useAuth } from '../context/AuthContext';
+import { getStoredMatchHistory } from '../api/matchHistory';
+import { getScopedGameKey, isAuthenticatedUserId } from '../utils/sessionStorageScope';
 
 export function SpotleArchiveModal({ isOpen, onClose, currentDate, onSelectDate }) {
+  const { user } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
   const [customDateInput, setCustomDateInput] = useState('');
 
@@ -22,15 +26,23 @@ export function SpotleArchiveModal({ isOpen, onClose, currentDate, onSelectDate 
     let sessionStatus = 'UNPLAYED';
     let guessesCount = 0;
     try {
-      const raw = localStorage.getItem(`reelquest_spotle_${dateStr}`);
+      const raw = localStorage.getItem(getScopedGameKey('reelquest_spotle', dateStr, user?.id));
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed.status === 'WON') sessionStatus = 'WON';
         else if (parsed.status === 'LOST') sessionStatus = 'LOST';
         else if (parsed.guesses?.length > 0) sessionStatus = 'IN_PROGRESS';
         guessesCount = parsed.guesses?.length || 0;
+      } else if (isAuthenticatedUserId(user?.id)) {
+        const remoteMatch = getStoredMatchHistory(user.id).find(
+          (m) => m.gameMode === 'spotle' && String(m.date || '').replace(/^daily-/, '') === dateStr
+        );
+        if (remoteMatch) {
+          sessionStatus = remoteMatch.won ? 'WON' : 'LOST';
+          guessesCount = remoteMatch.hops || 1;
+        }
       }
-    } catch (e) {}
+    } catch {}
 
     pastDays.push({
       dateStr,

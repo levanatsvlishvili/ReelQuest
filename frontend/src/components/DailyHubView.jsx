@@ -140,7 +140,7 @@ export function DailyHubView({
                     )}
                   </div>
 
-                  {isOtara && challenge?.startActor && challenge?.targetActor ? (
+                  {isOtara && (st.started || st.done) && challenge?.startActor && challenge?.targetActor ? (
                     <p className="text-sm text-cinema-muted leading-relaxed">
                       Connect <strong className="text-slate-100 font-semibold">{challenge.startActor.name}</strong> to{' '}
                       <strong className="text-slate-100 font-semibold">{challenge.targetActor.name}</strong>{' '}
