@@ -683,7 +683,7 @@ export function TopTenGameView({ mode = 'top10-rating', onSelectGame }) {
               }`}>
                 <Trophy className="h-6 w-6" />
               </div>
-              <h3 className="text-xl font-black text-white">
+              <h3 className="font-cinema text-xl font-black tracking-wide text-white">
                 {gameStatus === 'WON' ? 'Top 10 Mastered!' : 'Round Complete'}
               </h3>
               <p className="text-xs text-cinema-muted">

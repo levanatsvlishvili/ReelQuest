@@ -248,7 +248,7 @@ export function DailyHubView({
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
             {formattedDate} • Daily Edition
           </p>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          <h1 className="font-cinema text-2xl sm:text-3xl font-extrabold tracking-wide text-white">
             Today&apos;s Cinema Reel
           </h1>
         </div>
@@ -301,7 +301,7 @@ export function DailyHubView({
                     <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${theme.icon}`}>
                       <Icon className="h-3.5 w-3.5" />
                     </span>
-                    <h2 className="text-base font-extrabold text-white tracking-tight truncate">
+                    <h2 className="font-marquee text-xl tracking-wide text-white leading-none pt-0.5 truncate">
                       {game.name}
                     </h2>
                     {(game.id === 'top10-rating' || game.id === 'top10-year') && (

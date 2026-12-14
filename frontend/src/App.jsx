@@ -502,7 +502,7 @@ export default function App() {
           <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
             <span>© 2026 ReelQuest</span>
             <span>•</span>
-            <span>Created by <strong className="text-slate-300 font-semibold">Levan Natsvlishvili</strong></span>
+            <span className="font-script">Directed by <strong className="text-slate-200 font-bold">Levan Natsvlishvili</strong> 🎬</span>
             <span>•</span>
             <span>Data by TMDB</span>
           </div>

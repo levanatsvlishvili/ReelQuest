@@ -111,7 +111,7 @@ export function Navbar({
             alt="ReelQuest Logo"
             className="h-8 w-8 rounded-lg transition-transform duration-200 group-hover:scale-105"
           />
-          <span className="text-lg font-extrabold tracking-tight text-white">
+          <span className="font-marquee text-2xl tracking-wider text-white leading-none pt-0.5">
             Reel<span className="text-gold">Quest</span>
           </span>
         </a>

@@ -1151,7 +1151,7 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
                             </span>
                           </div>
                         )}
-                        <div>
+                        <div className="font-script text-[13px] leading-relaxed">
                           <TokenizedDialogueLine rawText={line.text} />
                         </div>
                       </div>

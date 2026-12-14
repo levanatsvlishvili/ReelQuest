@@ -1006,7 +1006,7 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
                     : '🎬 OUT OF GUESSES'}
               </span>
 
-              <h2 className="text-2xl sm:text-3xl font-black text-white">
+              <h2 className="font-cinema text-2xl sm:text-3xl font-black tracking-wide text-white">
                 {targetMovie.title} ({targetMovie.year})
               </h2>
               <p className="text-xs text-cinema-muted mt-1">

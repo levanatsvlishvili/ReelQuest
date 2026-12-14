@@ -132,7 +132,7 @@ export function VictoryModal({
             />
           </div>
 
-          <h2 className="text-xl font-extrabold text-white">
+          <h2 className="font-cinema text-xl font-extrabold tracking-wide text-white">
             {isWon
               ? isOptimal
                 ? "Matched Otara's Par!"

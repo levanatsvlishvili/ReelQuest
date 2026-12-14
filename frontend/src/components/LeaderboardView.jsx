@@ -189,7 +189,7 @@ export function LeaderboardView({
     <div className="mx-auto max-w-6xl space-y-5 animate-fade-in pb-10">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+          <h1 className="font-cinema text-xl sm:text-2xl font-extrabold text-white tracking-wide">
             Leaderboard
           </h1>
           <p className="text-xs text-cinema-muted mt-0.5">

@@ -22,6 +22,9 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        cinema: ['Cinzel', 'Georgia', 'serif'],
+        marquee: ['"Bebas Neue"', 'Impact', 'sans-serif'],
+        script: ['"Courier Prime"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
         'gold-glow': '0 0 18px -6px rgba(212, 175, 55, 0.28)',
