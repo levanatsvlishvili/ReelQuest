@@ -649,3 +649,85 @@ export async function fetchCinemaGraphStats() {
     region: 'eu-central-1 (Frankfurt)'
   };
 }
+
+export async function adminResetUserPassword({ userId, email, username, newPassword }) {
+  const token = getAdminToken();
+  const res = await fetch(`${API_BASE_URL}/admin/users/reset-password`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {})
+    },
+    body: JSON.stringify({
+      userId: userId || '',
+      email: email || '',
+      username: username || '',
+      newPassword
+    })
+  });
+
+  let data = null;
+  try {
+    data = await res.json();
+  } catch {}
+
+  if (!res.ok) {
+    throw new Error(data?.error || `Password reset failed (${res.status})`);
+  }
+  return data;
+}
+
+export async function fetchAdminDailyOtara(dateStr) {
+  const token = getAdminToken();
+  const map = await loadPopularActorsMap();
+
+  const enrichChallenge = (data) => {
+    if (!data) return null;
+    if (data.startActor) {
+      const rStart = map.get(String(data.startActor.id));
+      if (rStart) {
+        data.startActor.name = rStart.name || data.startActor.name;
+        data.startActor.profilePath = rStart.profilePath || data.startActor.profilePath;
+      }
+    }
+    if (data.targetActor) {
+      const rTarget = map.get(String(data.targetActor.id));
+      if (rTarget) {
+        data.targetActor.name = rTarget.name || data.targetActor.name;
+        data.targetActor.profilePath = rTarget.profilePath || data.targetActor.profilePath;
+      }
+    }
+    return data;
+  };
+
+  try {
+    const adminRes = await fetch(`${API_BASE_URL}/admin/daily?date=${encodeURIComponent(dateStr)}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
+    if (adminRes.ok) {
+      const adminData = await adminRes.json();
+      return enrichChallenge(adminData);
+    }
+  } catch {}
+
+  try {
+    const todayStr = new Date().toISOString().slice(0, 10);
+    if (dateStr <= todayStr) {
+      const pubRes = await fetch(`${API_BASE_URL}/challenges/daily?date=${encodeURIComponent(dateStr)}`);
+      if (pubRes.ok) {
+        const pubData = enrichChallenge(await pubRes.json());
+        if (pubData?.startActor?.id && pubData?.targetActor?.id) {
+          try {
+            const pathRes = await computeShortestPath(pubData.startActor.id, pubData.targetActor.id);
+            pubData.optimalPath = pathRes?.path || [];
+          } catch {
+            pubData.optimalPath = [];
+          }
+        }
+        return pubData;
+      }
+    }
+  } catch {}
+
+  return null;
+}

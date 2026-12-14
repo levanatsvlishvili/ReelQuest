@@ -11,6 +11,8 @@ import {
   syncUserProfile,
   hasActiveLocalPro
 } from '../api/auth';
+import { fetchAndMergeUserHistory } from '../api/matchHistory';
+import { notifyDailyProgressChanged } from '../utils/dailyProgress';
 
 const AuthContext = createContext(null);
 
@@ -33,6 +35,7 @@ export function AuthProvider({ children }) {
       }
       setUser(fullUser);
       setStats(getUserStats(stored.user.id));
+      fetchAndMergeUserHistory(stored.user.id, true).catch(() => {});
 
       fetchUserProfile(stored.user.id)
         .then(profile => {
@@ -121,6 +124,8 @@ export function AuthProvider({ children }) {
     setUser(fullUser);
     const initialStats = getUserStats(loggedUser.id);
     setStats(initialStats);
+    notifyDailyProgressChanged();
+    fetchAndMergeUserHistory(loggedUser.id, true).catch(() => {});
 
     fetchUserProfile(loggedUser.id)
       .then(profile => {
@@ -249,6 +254,7 @@ export function AuthProvider({ children }) {
     signOut();
     setUser(null);
     setStats(getUserStats('guest'));
+    notifyDailyProgressChanged();
   };
 
   const recordGame = (result) => {

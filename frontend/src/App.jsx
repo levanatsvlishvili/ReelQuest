@@ -21,6 +21,8 @@ import { OtaraHintModal } from './components/OtaraHintModal';
 import { SpotleGameView } from './components/SpotleGameView';
 import { FrameSleuthGameView } from './components/FrameSleuthGameView';
 import { TimecodeGameView } from './components/TimecodeGameView';
+import { CinemojiGameView } from './components/CinemojiGameView';
+import { TopTenGameView } from './components/TopTenGameView';
 import { BoxOfficeClashView } from './components/BoxOfficeClashView';
 import { CheckoutSuccessModal } from './components/CheckoutSuccessModal';
 import { useAuth } from './context/AuthContext';
@@ -55,6 +57,15 @@ function parseRouteFromLocation() {
   }
   if (path === '/timecode') {
     return { view: 'game', mode: 'timecode', duel: false, profileTab: 'overview', targetUserId: null };
+  }
+  if (path === '/cinemoji') {
+    return { view: 'game', mode: 'cinemoji', duel: false, profileTab: 'overview', targetUserId: null };
+  }
+  if (path === '/top-10-rating') {
+    return { view: 'game', mode: 'top10-rating', duel: false, profileTab: 'overview', targetUserId: null };
+  }
+  if (path === '/top-10-year') {
+    return { view: 'game', mode: 'top10-year', duel: false, profileTab: 'overview', targetUserId: null };
   }
   if (path === '/box-office') {
     return { view: 'game', mode: 'box-office', duel: false, profileTab: 'overview', targetUserId: null };
@@ -161,6 +172,12 @@ export default function App() {
       targetPath = '/frame-sleuth';
     } else if (activeMode === 'timecode') {
       targetPath = '/timecode';
+    } else if (activeMode === 'cinemoji') {
+      targetPath = '/cinemoji';
+    } else if (activeMode === 'top10-rating') {
+      targetPath = '/top-10-rating';
+    } else if (activeMode === 'top10-year') {
+      targetPath = '/top-10-year';
     } else if (activeMode === 'box-office') {
       targetPath = '/box-office';
     } else if (activeMode === 'custom-path') {
@@ -286,7 +303,7 @@ export default function App() {
         isProfileActive={currentView === 'profile' && !profileUser}
       />
 
-      <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8 space-y-4">
+      <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-3 sm:py-4 sm:px-6 lg:px-8 space-y-3">
         {currentView === 'hub' ? (
           <DailyHubView
             challenge={challenge}
@@ -319,7 +336,7 @@ export default function App() {
             onSelectDate={(d) => loadDateChallenge(d)}
             onOpenAuth={() => setIsAuthOpen(true)}
             onPlayChallenge={(d, mode) => {
-              if (mode && ['six-degrees', 'spotle', 'frame-sleuth', 'timecode', 'box-office'].includes(mode)) {
+              if (mode && ['six-degrees', 'spotle', 'frame-sleuth', 'timecode', 'cinemoji', 'box-office'].includes(mode)) {
                 setActiveMode(mode);
                 setIsDuelMode(false);
               }
@@ -360,6 +377,18 @@ export default function App() {
             onOpenAuth={() => setIsAuthOpen(true)}
             onSelectGame={navigateToGame}
             onOpenLeaderboard={openLeaderboardView}
+          />
+        ) : activeMode === 'cinemoji' ? (
+          <CinemojiGameView
+            onOpenPro={() => setIsProModalOpen(true)}
+            onOpenAuth={() => setIsAuthOpen(true)}
+            onSelectGame={navigateToGame}
+            onOpenLeaderboard={openLeaderboardView}
+          />
+        ) : (activeMode === 'top10-rating' || activeMode === 'top10-year') ? (
+          <TopTenGameView
+            mode={activeMode}
+            onSelectGame={navigateToGame}
           />
         ) : activeMode === 'box-office' ? (
           <BoxOfficeClashView
@@ -469,11 +498,11 @@ export default function App() {
       </main>
 
       <footer className="mt-auto border-t border-white/[0.06] bg-cinema-black py-4 text-[11px] text-slate-500">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2.5">
           <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
             <span>© 2026 ReelQuest</span>
             <span>•</span>
-            <span>Created by <strong className="text-slate-300 font-semibold">Levan Natsvlishvili</strong></span>
+            <span className="font-script">Directed by <strong className="text-slate-200 font-bold">Levan Natsvlishvili</strong> 🎬</span>
             <span>•</span>
             <span>Data by TMDB</span>
           </div>

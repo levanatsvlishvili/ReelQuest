@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { X, Calendar, Search, CheckCircle2, Play, ChevronRight, History } from 'lucide-react';
+import { X, Calendar, CheckCircle2, Play, History, Lock } from 'lucide-react';
 import { fetchDailyChallenge } from '../api/client';
+import { useAuth } from '../context/AuthContext';
+import { getStoredMatchHistory } from '../api/matchHistory';
+import { getScopedGameKey, isAuthenticatedUserId } from '../utils/sessionStorageScope';
 
 export function DailyArchiveModal({ isOpen, onClose, currentDate, onSelectDate }) {
+  const { user } = useAuth();
   const [recentChallenges, setRecentChallenges] = useState([]);
   const [loading, setLoading] = useState(true);
   const [customDateInput, setCustomDateInput] = useState('');
@@ -65,15 +69,23 @@ export function DailyArchiveModal({ isOpen, onClose, currentDate, onSelectDate }
   };
 
   const getSavedGameStatus = (dateStr) => {
-    const sessionKey = `reelquest_session_daily-${dateStr}`;
+    const sessionKey = getScopedGameKey('reelquest_session', `daily-${dateStr}`, user?.id);
     const raw = localStorage.getItem(sessionKey);
-    if (!raw) return null;
-    try {
-      const parsed = JSON.parse(raw);
-      return parsed.gameStatus;
-    } catch {
-      return null;
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed?.gameStatus) return parsed.gameStatus;
+      } catch {}
     }
+    if (isAuthenticatedUserId(user?.id)) {
+      const remoteMatch = getStoredMatchHistory(user.id).find(
+        (m) => (!m.gameMode || m.gameMode === 'six-degrees') && String(m.date || '').replace(/^daily-/, '') === dateStr
+      );
+      if (remoteMatch) {
+        return remoteMatch.won ? 'WON' : 'FORFEITED';
+      }
+    }
+    return null;
   };
 
   return (
@@ -145,6 +157,7 @@ export function DailyArchiveModal({ isOpen, onClose, currentDate, onSelectDate }
               const isToday = item.date === todayStr;
               const savedStatus = getSavedGameStatus(item.date);
               const isWon = savedStatus === 'WON';
+              const isRevealed = Boolean(savedStatus && savedStatus !== 'READY');
 
               return (
                 <div
@@ -175,13 +188,22 @@ export function DailyArchiveModal({ isOpen, onClose, currentDate, onSelectDate }
                     </div>
 
                     <div>
-                      <div className="flex items-center gap-2 text-xs font-semibold text-slate-200">
-                        <span className="text-white">{item.startActor?.name || 'Actor'}</span>
-                        <span className="text-cinema-muted">➔</span>
-                        <span className="text-gold">{item.targetActor?.name || 'Actor'}</span>
-                      </div>
+                      {isRevealed ? (
+                        <div className="flex items-center gap-2 text-xs font-semibold text-slate-200">
+                          <span className="text-white">{item.startActor?.name || 'Actor'}</span>
+                          <span className="text-cinema-muted">➔</span>
+                          <span className="text-gold">{item.targetActor?.name || 'Actor'}</span>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
+                          <Lock className="h-3 w-3 text-gold" />
+                          <span>Hidden Star #1</span>
+                          <span className="text-cinema-muted">➔</span>
+                          <span className="text-gold">Hidden Star #2</span>
+                        </div>
+                      )}
                       <div className="mt-1 flex items-center gap-2 text-[11px] text-cinema-muted">
-                        <span>Optimal: ~{item.optimalHops} hops</span>
+                        <span>{isRevealed ? `Optimal: ~${item.optimalHops} hops` : 'Sealed Reel'}</span>
                         <span>•</span>
                         <span>Date: {item.date}</span>
                       </div>

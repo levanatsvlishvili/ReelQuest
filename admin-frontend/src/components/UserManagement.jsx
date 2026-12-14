@@ -20,7 +20,12 @@ import {
   AlertTriangle,
   Receipt,
   X,
-  Trash2
+  Trash2,
+  KeyRound,
+  Eye,
+  EyeOff,
+  Copy,
+  Check
 } from 'lucide-react';
 import {
   fetchUsersList,
@@ -31,7 +36,8 @@ import {
   cancelUserSubscription,
   suspendUserSubscription,
   retryUserSubscriptionCharge,
-  saveAdminSubscription
+  saveAdminSubscription,
+  adminResetUserPassword
 } from '../api/adminClient';
 
 export function UserManagement({ onInspectUserHistory }) {
@@ -44,6 +50,13 @@ export function UserManagement({ onInspectUserHistory }) {
   const [subscriptionData, setSubscriptionData] = useState(null);
   const [billingLoading, setBillingLoading] = useState(false);
   const [billingActionMsg, setBillingActionMsg] = useState(null);
+
+  const [passwordResetUser, setPasswordResetUser] = useState(null);
+  const [newPasswordInput, setNewPasswordInput] = useState('');
+  const [showNewPassword, setShowNewPassword] = useState(true);
+  const [passwordResetLoading, setPasswordResetLoading] = useState(false);
+  const [passwordResetStatus, setPasswordResetStatus] = useState(null);
+  const [copiedPassword, setCopiedPassword] = useState(false);
 
   useEffect(() => {
     loadUsers();
@@ -107,6 +120,65 @@ export function UserManagement({ onInspectUserHistory }) {
     if (!window.confirm(`Are you sure you want to set status of ${user.username} to ${nextStatus}?`)) return;
     await updateUserStatus(user.id, nextStatus);
     loadUsers();
+  };
+
+  const generateStrongPassword = () => {
+    const upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    const lower = 'abcdefghijkmnopqrstuvwxyz';
+    const digits = '23456789';
+    const symbols = '!@#$%*?';
+    const all = upper + lower + digits + symbols;
+    const pick = (pool) => pool[Math.floor(Math.random() * pool.length)];
+    const chars = [pick(upper), pick(upper), pick(lower), pick(lower), pick(digits), pick(digits), pick(symbols)];
+    while (chars.length < 12) {
+      chars.push(pick(all));
+    }
+    for (let i = chars.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [chars[i], chars[j]] = [chars[j], chars[i]];
+    }
+    return chars.join('');
+  };
+
+  const handleOpenPasswordReset = (user) => {
+    setPasswordResetUser(user);
+    setNewPasswordInput(generateStrongPassword());
+    setShowNewPassword(true);
+    setPasswordResetStatus(null);
+    setCopiedPassword(false);
+  };
+
+  const handleCopyPassword = () => {
+    if (!newPasswordInput) return;
+    navigator.clipboard.writeText(newPasswordInput);
+    setCopiedPassword(true);
+    setTimeout(() => setCopiedPassword(false), 2000);
+  };
+
+  const handleSubmitPasswordReset = async (e) => {
+    e.preventDefault();
+    if (!passwordResetUser || !newPasswordInput.trim()) return;
+    setPasswordResetLoading(true);
+    setPasswordResetStatus(null);
+    try {
+      await adminResetUserPassword({
+        userId: passwordResetUser.id,
+        email: passwordResetUser.email,
+        username: passwordResetUser.username,
+        newPassword: newPasswordInput.trim()
+      });
+      setPasswordResetStatus({
+        type: 'success',
+        text: `Password permanently updated for ${passwordResetUser.username}.`
+      });
+    } catch (err) {
+      setPasswordResetStatus({
+        type: 'error',
+        text: err.message || 'Failed to reset password.'
+      });
+    } finally {
+      setPasswordResetLoading(false);
+    }
   };
 
   return (
@@ -272,6 +344,15 @@ export function UserManagement({ onInspectUserHistory }) {
                           >
                             <CreditCard className="h-3 w-3 text-gold" />
                             <span>Billing</span>
+                          </button>
+
+                          <button
+                            onClick={() => handleOpenPasswordReset(u)}
+                            className="px-2.5 py-1 rounded-lg text-[10px] font-bold border border-cinema-border/80 bg-cinema-surface hover:text-gold hover:border-gold/40 text-slate-300 flex items-center gap-1 transition"
+                            title="Reset User Password in Cognito"
+                          >
+                            <KeyRound className="h-3 w-3 text-gold" />
+                            <span>Reset Password</span>
                           </button>
 
                           {!isAdmin && (
@@ -527,6 +608,124 @@ export function UserManagement({ onInspectUserHistory }) {
                 )}
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {passwordResetUser && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md animate-fade-in">
+          <div className="relative w-full max-w-md rounded-2xl border border-gold/40 bg-gradient-to-b from-cinema-card via-[#0b0e17] to-cinema-black p-6 shadow-2xl space-y-5">
+            <button
+              onClick={() => setPasswordResetUser(null)}
+              className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            <div className="flex items-center gap-3 border-b border-cinema-border/60 pb-4">
+              <div className="h-10 w-10 rounded-xl bg-gold/20 text-gold border border-gold/40 flex items-center justify-center shrink-0">
+                <KeyRound className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-base font-black text-white truncate">
+                  Reset User Password
+                </h3>
+                <span className="text-xs text-slate-400 font-mono block truncate">
+                  {passwordResetUser.username} &bull; {passwordResetUser.email}
+                </span>
+              </div>
+            </div>
+
+            <form onSubmit={handleSubmitPasswordReset} className="space-y-4">
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                    New Permanent Password
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNewPasswordInput(generateStrongPassword());
+                      setCopiedPassword(false);
+                    }}
+                    className="text-[11px] font-bold text-gold hover:underline flex items-center gap-1"
+                  >
+                    <Sparkles className="h-3 w-3" />
+                    <span>Generate Strong</span>
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <div className="relative flex-1">
+                    <input
+                      type={showNewPassword ? 'text' : 'password'}
+                      value={newPasswordInput}
+                      onChange={(e) => setNewPasswordInput(e.target.value)}
+                      minLength={8}
+                      required
+                      placeholder="Enter new password (min 8 chars)..."
+                      className="w-full rounded-xl border border-cinema-border bg-cinema-surface py-2.5 pl-3.5 pr-9 text-xs font-mono text-white placeholder-slate-500 focus:border-gold focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowNewPassword((prev) => !prev)}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                      title={showNewPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showNewPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyPassword}
+                    className="flex h-9 items-center gap-1.5 rounded-xl border border-cinema-border bg-cinema-surface px-3 text-xs font-bold text-slate-200 hover:border-gold/50 hover:text-gold transition shrink-0"
+                    title="Copy password to clipboard"
+                  >
+                    {copiedPassword ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                    <span>{copiedPassword ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
+
+                <p className="text-[11px] text-slate-500">
+                  Must contain at least 8 characters including uppercase, lowercase, and numbers. Updates AWS Cognito immediately.
+                </p>
+              </div>
+
+              {passwordResetStatus && (
+                <div
+                  className={`rounded-xl border p-3 text-xs font-semibold flex items-start gap-2 ${
+                    passwordResetStatus.type === 'success'
+                      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                      : 'border-rose-500/40 bg-rose-500/10 text-rose-300'
+                  }`}
+                >
+                  {passwordResetStatus.type === 'success' ? (
+                    <CheckCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                  ) : (
+                    <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+                  )}
+                  <span>{passwordResetStatus.text}</span>
+                </div>
+              )}
+
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-cinema-border/60">
+                <button
+                  type="button"
+                  onClick={() => setPasswordResetUser(null)}
+                  className="rounded-xl border border-cinema-border bg-cinema-surface px-4 py-2 text-xs font-bold text-slate-300 hover:text-white transition"
+                >
+                  Close
+                </button>
+                <button
+                  type="submit"
+                  disabled={passwordResetLoading || newPasswordInput.trim().length < 8}
+                  className="rounded-xl bg-gold px-4 py-2 text-xs font-extrabold text-cinema-black hover:opacity-90 disabled:opacity-40 transition shadow-gold-glow"
+                >
+                  {passwordResetLoading ? 'Updating Cognito...' : 'Set New Password'}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

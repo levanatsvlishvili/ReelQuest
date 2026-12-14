@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
-import { X, Calendar, Search, CheckCircle2, Play, ChevronRight, History, Sparkles, Camera } from 'lucide-react';
-import { FRAME_SLEUTH_MOVIES, getFrameSleuthMovieForDate } from '../data/frameSleuthMovies';
+import { X, Calendar, Search, CheckCircle2, Play, ChevronRight, Sparkles, Camera } from 'lucide-react';
+import { getFrameSleuthMovieForDate } from '../data/frameSleuthMovies';
+import { useAuth } from '../context/AuthContext';
+import { getStoredMatchHistory } from '../api/matchHistory';
+import { getScopedGameKey, isAuthenticatedUserId } from '../utils/sessionStorageScope';
 
 export function FrameSleuthArchiveModal({ isOpen, onClose, currentDate, onSelectDate, isPro, onOpenPro }) {
+  const { user } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
   const [customDateInput, setCustomDateInput] = useState('');
 
@@ -22,15 +26,23 @@ export function FrameSleuthArchiveModal({ isOpen, onClose, currentDate, onSelect
     let sessionStatus = 'UNPLAYED';
     let framesUsed = 0;
     try {
-      const raw = localStorage.getItem(`reelquest_framesleuth_${dateStr}`);
+      const raw = localStorage.getItem(getScopedGameKey('reelquest_framesleuth', dateStr, user?.id));
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed.status === 'WON') sessionStatus = 'WON';
         else if (parsed.status === 'LOST') sessionStatus = 'LOST';
         else if (parsed.guesses?.length > 0) sessionStatus = 'IN_PROGRESS';
         framesUsed = parsed.guesses?.length || 0;
+      } else if (isAuthenticatedUserId(user?.id)) {
+        const remoteMatch = getStoredMatchHistory(user.id).find(
+          (m) => m.gameMode === 'frame-sleuth' && String(m.date || '').replace(/^daily-/, '') === dateStr
+        );
+        if (remoteMatch) {
+          sessionStatus = remoteMatch.won ? 'WON' : 'LOST';
+          framesUsed = remoteMatch.framesUsed || remoteMatch.hops || 1;
+        }
       }
-    } catch (e) {}
+    } catch {}
 
     pastDays.push({
       dateStr,

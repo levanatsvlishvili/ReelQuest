@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Sparkles,
   Search,
@@ -28,6 +28,11 @@ export function CustomPathFinder({ onOpenPro, onPlayCustomChallenge }) {
 
   const [startDropdownOpen, setStartDropdownOpen] = useState(false);
   const [targetDropdownOpen, setTargetDropdownOpen] = useState(false);
+  const [startSelectedIdx, setStartSelectedIdx] = useState(0);
+  const [targetSelectedIdx, setTargetSelectedIdx] = useState(0);
+
+  const startListRef = useRef(null);
+  const targetListRef = useRef(null);
 
   const [calculating, setCalculating] = useState(false);
   const [pathResult, setPathResult] = useState(null);
@@ -42,12 +47,24 @@ export function CustomPathFinder({ onOpenPro, onPlayCustomChallenge }) {
       .catch(() => setLoadingActors(false));
   }, []);
 
+  useEffect(() => {
+    if (!startDropdownOpen || !startListRef.current) return;
+    const activeEl = startListRef.current.querySelector('[data-active="true"]');
+    if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+  }, [startSelectedIdx, startDropdownOpen]);
+
+  useEffect(() => {
+    if (!targetDropdownOpen || !targetListRef.current) return;
+    const activeEl = targetListRef.current.querySelector('[data-active="true"]');
+    if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+  }, [targetSelectedIdx, targetDropdownOpen]);
+
   const filterActors = (query) => {
-    if (!query || query.trim().length === 0) return actorsList.slice(0, 8);
+    if (!query || query.trim().length === 0) return actorsList.slice(0, 20);
     const q = query.toLowerCase().trim();
     return actorsList
       .filter((a) => a.name.toLowerCase().includes(q))
-      .slice(0, 10);
+      .slice(0, 25);
   };
 
   const handleSwap = () => {
@@ -191,7 +208,6 @@ export function CustomPathFinder({ onOpenPro, onPlayCustomChallenge }) {
 
       <div className="rounded-2xl border border-cinema-border/80 bg-cinema-card p-6 shadow-xl backdrop-blur-md space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-[1fr,auto,1fr] items-center gap-4">
-          {/* Start Actor Picker */}
           <div className="relative space-y-2">
             <label className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
               <span>Start Actor</span>
@@ -202,10 +218,33 @@ export function CustomPathFinder({ onOpenPro, onPlayCustomChallenge }) {
                 type="text"
                 value={startQuery}
                 onFocus={() => setStartDropdownOpen(true)}
+                onBlur={() => setTimeout(() => setStartDropdownOpen(false), 180)}
                 onChange={(e) => {
                   setStartQuery(e.target.value);
                   setStartActor(null);
                   setStartDropdownOpen(true);
+                  setStartSelectedIdx(0);
+                }}
+                onKeyDown={(e) => {
+                  const list = filterActors(startQuery);
+                  if (!startDropdownOpen || list.length === 0) return;
+                  if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    setStartSelectedIdx((prev) => (prev + 1) % list.length);
+                  } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    setStartSelectedIdx((prev) => (prev - 1 + list.length) % list.length);
+                  } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const picked = list[startSelectedIdx] || list[0];
+                    if (picked) {
+                      setStartActor(picked);
+                      setStartQuery(picked.name);
+                      setStartDropdownOpen(false);
+                    }
+                  } else if (e.key === 'Escape') {
+                    setStartDropdownOpen(false);
+                  }
                 }}
                 placeholder="Search start actor (e.g. Cillian Murphy)..."
                 className="w-full rounded-xl border border-cinema-border/80 bg-cinema-surface py-2.5 pl-3.5 pr-10 text-sm text-white placeholder-cinema-muted focus:border-gold/60 focus:outline-none focus:ring-1 focus:ring-gold/40"
@@ -213,33 +252,41 @@ export function CustomPathFinder({ onOpenPro, onPlayCustomChallenge }) {
               <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-cinema-muted" />
             </div>
 
-            {/* Dropdown */}
             {startDropdownOpen && (
-              <div className="absolute left-0 right-0 top-full z-30 mt-1.5 max-h-56 overflow-y-auto rounded-xl border border-cinema-border bg-cinema-card shadow-2xl p-1.5 space-y-1">
-                {filterActors(startQuery).map((actor) => (
-                  <button
-                    key={actor.id}
-                    type="button"
-                    onClick={() => {
-                      setStartActor(actor);
-                      setStartQuery(actor.name);
-                      setStartDropdownOpen(false);
-                    }}
-                    className="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-cinema-surface/80 text-left transition"
-                  >
-                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gold/10 text-gold border border-gold/30 shrink-0">
-                      <Sparkles className="h-3.5 w-3.5" />
-                    </div>
-                    <div className="truncate">
-                      <div className="text-xs font-semibold text-white truncate">{actor.name}</div>
-                    </div>
-                  </button>
-                ))}
+              <div
+                ref={startListRef}
+                className="absolute left-0 right-0 top-full z-30 mt-1.5 max-h-56 overflow-y-auto rounded-xl border border-white/15 bg-[#161922] shadow-[0_24px_60px_rgba(0,0,0,0.92)] p-1.5 space-y-1"
+              >
+                {filterActors(startQuery).map((actor, idx) => {
+                  const isActive = idx === startSelectedIdx;
+                  return (
+                    <button
+                      key={actor.id}
+                      type="button"
+                      data-active={isActive ? 'true' : 'false'}
+                      onMouseEnter={() => setStartSelectedIdx(idx)}
+                      onMouseDown={() => {
+                        setStartActor(actor);
+                        setStartQuery(actor.name);
+                        setStartDropdownOpen(false);
+                      }}
+                      className={`w-full flex items-center gap-3 p-2 rounded-lg text-left transition ${
+                        isActive ? 'bg-gold/15 text-gold' : 'hover:bg-cinema-surface/80 text-white'
+                      }`}
+                    >
+                      <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gold/10 text-gold border border-gold/30 shrink-0">
+                        <Sparkles className="h-3.5 w-3.5" />
+                      </div>
+                      <div className="truncate">
+                        <div className="text-xs font-semibold truncate">{actor.name}</div>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
 
-          {/* Center Swap & Randomize Controls */}
           <div className="flex md:flex-col items-center justify-center gap-2 pt-2 md:pt-6">
             <button
               type="button"
@@ -259,7 +306,6 @@ export function CustomPathFinder({ onOpenPro, onPlayCustomChallenge }) {
             </button>
           </div>
 
-          {/* Target Actor Picker */}
           <div className="relative space-y-2">
             <label className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
               <span>Target Actor</span>
@@ -270,10 +316,33 @@ export function CustomPathFinder({ onOpenPro, onPlayCustomChallenge }) {
                 type="text"
                 value={targetQuery}
                 onFocus={() => setTargetDropdownOpen(true)}
+                onBlur={() => setTimeout(() => setTargetDropdownOpen(false), 180)}
                 onChange={(e) => {
                   setTargetQuery(e.target.value);
                   setTargetActor(null);
                   setTargetDropdownOpen(true);
+                  setTargetSelectedIdx(0);
+                }}
+                onKeyDown={(e) => {
+                  const list = filterActors(targetQuery);
+                  if (!targetDropdownOpen || list.length === 0) return;
+                  if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    setTargetSelectedIdx((prev) => (prev + 1) % list.length);
+                  } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    setTargetSelectedIdx((prev) => (prev - 1 + list.length) % list.length);
+                  } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const picked = list[targetSelectedIdx] || list[0];
+                    if (picked) {
+                      setTargetActor(picked);
+                      setTargetQuery(picked.name);
+                      setTargetDropdownOpen(false);
+                    }
+                  } else if (e.key === 'Escape') {
+                    setTargetDropdownOpen(false);
+                  }
                 }}
                 placeholder="Search target actor (e.g. Brad Pitt)..."
                 className="w-full rounded-xl border border-cinema-border/80 bg-cinema-surface py-2.5 pl-3.5 pr-10 text-sm text-white placeholder-cinema-muted focus:border-gold/60 focus:outline-none focus:ring-1 focus:ring-gold/40"
@@ -281,28 +350,37 @@ export function CustomPathFinder({ onOpenPro, onPlayCustomChallenge }) {
               <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-cinema-muted" />
             </div>
 
-            {/* Dropdown */}
             {targetDropdownOpen && (
-              <div className="absolute left-0 right-0 top-full z-30 mt-1.5 max-h-56 overflow-y-auto rounded-xl border border-cinema-border bg-cinema-card shadow-2xl p-1.5 space-y-1">
-                {filterActors(targetQuery).map((actor) => (
-                  <button
-                    key={actor.id}
-                    type="button"
-                    onClick={() => {
-                      setTargetActor(actor);
-                      setTargetQuery(actor.name);
-                      setTargetDropdownOpen(false);
-                    }}
-                    className="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-cinema-surface/80 text-left transition"
-                  >
-                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gold/10 text-gold border border-gold/30 shrink-0">
-                      <Sparkles className="h-3.5 w-3.5" />
-                    </div>
-                    <div className="truncate">
-                      <div className="text-xs font-semibold text-white truncate">{actor.name}</div>
-                    </div>
-                  </button>
-                ))}
+              <div
+                ref={targetListRef}
+                className="absolute left-0 right-0 top-full z-30 mt-1.5 max-h-56 overflow-y-auto rounded-xl border border-white/15 bg-[#161922] shadow-[0_24px_60px_rgba(0,0,0,0.92)] p-1.5 space-y-1"
+              >
+                {filterActors(targetQuery).map((actor, idx) => {
+                  const isActive = idx === targetSelectedIdx;
+                  return (
+                    <button
+                      key={actor.id}
+                      type="button"
+                      data-active={isActive ? 'true' : 'false'}
+                      onMouseEnter={() => setTargetSelectedIdx(idx)}
+                      onMouseDown={() => {
+                        setTargetActor(actor);
+                        setTargetQuery(actor.name);
+                        setTargetDropdownOpen(false);
+                      }}
+                      className={`w-full flex items-center gap-3 p-2 rounded-lg text-left transition ${
+                        isActive ? 'bg-gold/15 text-gold' : 'hover:bg-cinema-surface/80 text-white'
+                      }`}
+                    >
+                      <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gold/10 text-gold border border-gold/30 shrink-0">
+                        <Sparkles className="h-3.5 w-3.5" />
+                      </div>
+                      <div className="truncate">
+                        <div className="text-xs font-semibold truncate">{actor.name}</div>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>

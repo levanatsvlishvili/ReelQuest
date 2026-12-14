@@ -95,7 +95,7 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-white/[0.07] bg-cinema-black/90 backdrop-blur-md">
-      <div className="mx-auto flex h-14 sm:h-[60px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 sm:h-[60px] max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         <a
           href="/"
           onClick={(e) => {
@@ -111,12 +111,12 @@ export function Navbar({
             alt="ReelQuest Logo"
             className="h-8 w-8 rounded-lg transition-transform duration-200 group-hover:scale-105"
           />
-          <span className="text-lg font-extrabold tracking-tight text-white">
+          <span className="font-marquee text-2xl tracking-wider text-white leading-none pt-0.5">
             Reel<span className="text-gold">Quest</span>
           </span>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Daily Games">
+        <nav className="hidden lg:flex items-center gap-0.5" aria-label="Daily Games">
           <a
             href="/"
             onClick={(e) => {
@@ -124,7 +124,7 @@ export function Navbar({
               e.preventDefault();
               handleLogoClick();
             }}
-            className={`relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-semibold transition ${
+            className={`relative flex items-center gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold transition whitespace-nowrap ${
               currentView === 'hub'
                 ? 'bg-white/[0.06] text-white'
                 : 'text-cinema-muted hover:text-white hover:bg-white/[0.04]'
@@ -133,7 +133,7 @@ export function Navbar({
             <LayoutGrid className="h-3.5 w-3.5" />
             <span>Today</span>
             {currentView === 'hub' && (
-              <span className="absolute -bottom-[14px] left-3 right-3 h-[2px] rounded-full bg-gold" />
+              <span className="absolute -bottom-[14px] left-2.5 right-2.5 h-[2px] rounded-full bg-gold" />
             )}
           </a>
 
@@ -149,7 +149,7 @@ export function Navbar({
                   e.preventDefault();
                   onSelectGame?.(game.id);
                 }}
-                className={`relative flex items-center gap-2 rounded-lg px-3 py-1.5 text-[13px] font-semibold transition ${
+                className={`relative flex items-center gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold transition whitespace-nowrap ${
                   active
                     ? 'bg-white/[0.06] text-white'
                     : 'text-cinema-muted hover:text-white hover:bg-white/[0.04]'
@@ -163,7 +163,7 @@ export function Navbar({
                 />
                 <span>{game.shortName}</span>
                 {active && (
-                  <span className="absolute -bottom-[14px] left-3 right-3 h-[2px] rounded-full bg-gold" />
+                  <span className="absolute -bottom-[14px] left-2.5 right-2.5 h-[2px] rounded-full bg-gold" />
                 )}
               </a>
             );
@@ -234,7 +234,7 @@ export function Navbar({
               </button>
 
               {menuOpen && (
-                <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-white/10 bg-cinema-card/98 backdrop-blur-xl p-1.5 shadow-2xl z-50 animate-fade-in">
+                <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-white/15 bg-[#161922] p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.92)] z-50 animate-fade-in">
                   <div className="px-3 py-2 border-b border-white/[0.07] mb-1">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-extrabold text-white truncate">{user.username}</span>

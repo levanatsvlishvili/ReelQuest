@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getTmdbImageUrl } from '../api/client';
-import { saveDetailedMatch } from '../api/matchHistory';
+import { saveDetailedMatch, getStoredMatchHistory } from '../api/matchHistory';
 import { recordLeaderboardScore } from '../api/leaderboardService';
 import {
   getFrameSleuthMovieForDate,
@@ -27,6 +27,8 @@ import { SPOTLE_MOVIES } from '../data/spotleMovies';
 import { FrameSleuthArchiveModal } from './FrameSleuthArchiveModal';
 import { DailyDateNavigator } from './DailyDateNavigator';
 import { NextDailyGameBar } from './NextDailyGameBar';
+import { getScopedGameKey, isAuthenticatedUserId } from '../utils/sessionStorageScope';
+import { notifyDailyProgressChanged } from '../utils/dailyProgress';
 import {
   playClick,
   playNodeConnect,
@@ -207,6 +209,7 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
   const [imageLoading, setImageLoading] = useState(true);
 
   const searchInputRef = useRef(null);
+  const dropdownListRef = useRef(null);
 
   const unlockedFramesCount = gameStatus === 'PLAYING'
     ? Math.min(MAX_FRAMES, guesses.length + 1)
@@ -214,8 +217,10 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
 
   useEffect(() => {
     setShowUncroppedPostGame(false);
+    setSearchQuery('');
+    setDropdownOpen(false);
     try {
-      const storageKey = `reelquest_framesleuth_${activeDate}`;
+      const storageKey = getScopedGameKey('reelquest_framesleuth', activeDate, user?.id);
       const raw = localStorage.getItem(storageKey);
       if (raw) {
         const parsed = JSON.parse(raw);
@@ -225,19 +230,42 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
         setTimerSeconds(parsed.timerSeconds || 0);
         const unlocked = Math.min(MAX_FRAMES - 1, (parsed.guesses || []).length);
         setViewedFrameIndex(parsed.status === 'WON' || parsed.status === 'LOST' ? MAX_FRAMES - 1 : unlocked);
-        if (parsed.status === 'WON' || parsed.status === 'LOST') {
-          setShowResultModal(true);
-        } else {
-          setShowResultModal(false);
-        }
-      } else {
-        setGuesses([]);
-        setGameStatus('PLAYING');
-        setGaveUp(false);
-        setTimerSeconds(0);
-        setViewedFrameIndex(0);
-        setShowResultModal(false);
+        setShowResultModal(parsed.status === 'WON' || parsed.status === 'LOST');
+        return;
       }
+
+      if (isAuthenticatedUserId(user?.id)) {
+        const remoteMatch = getStoredMatchHistory(user.id).find(
+          (m) => m.gameMode === 'frame-sleuth' && String(m.date || '').replace(/^daily-/, '') === activeDate
+        );
+        if (remoteMatch) {
+          const reconstructedGuesses = Array.isArray(remoteMatch.guesses) && remoteMatch.guesses.length > 0
+            ? remoteMatch.guesses.map((title, idx, arr) => ({
+                title,
+                skipped: title === 'Skipped',
+                won: Boolean(remoteMatch.won && idx === arr.length - 1)
+              }))
+            : Array.from({ length: Math.max(1, remoteMatch.framesUsed || remoteMatch.hops || 1) }, (_, idx, arr) => ({
+                title: remoteMatch.won && idx === arr.length - 1 ? targetMovie.title : 'Skipped',
+                skipped: !(remoteMatch.won && idx === arr.length - 1),
+                won: Boolean(remoteMatch.won && idx === arr.length - 1)
+              }));
+          setGuesses(reconstructedGuesses);
+          setGameStatus(remoteMatch.won ? 'WON' : 'LOST');
+          setGaveUp(Boolean(remoteMatch.forfeited));
+          setTimerSeconds(remoteMatch.durationSeconds || 0);
+          setViewedFrameIndex(MAX_FRAMES - 1);
+          setShowResultModal(true);
+          return;
+        }
+      }
+
+      setGuesses([]);
+      setGameStatus('PLAYING');
+      setGaveUp(false);
+      setTimerSeconds(0);
+      setViewedFrameIndex(0);
+      setShowResultModal(false);
     } catch {
       setGuesses([]);
       setGameStatus('PLAYING');
@@ -246,7 +274,7 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
       setViewedFrameIndex(0);
       setShowResultModal(false);
     }
-  }, [activeDate]);
+  }, [activeDate, targetMovie, user?.id]);
 
   useEffect(() => {
     if (gameStatus !== 'PLAYING') return;
@@ -255,6 +283,14 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
     }, 1000);
     return () => clearInterval(interval);
   }, [gameStatus]);
+
+  useEffect(() => {
+    if (!dropdownOpen || !dropdownListRef.current) return;
+    const activeEl = dropdownListRef.current.querySelector('[data-active="true"]');
+    if (activeEl) {
+      activeEl.scrollIntoView({ block: 'nearest' });
+    }
+  }, [selectedIndex, dropdownOpen]);
 
   const suggestions = useMemo(() => {
     if (!searchQuery.trim() || searchQuery.trim().length < 2) return [];
@@ -276,7 +312,7 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
       if (a.startsWith !== b.startsWith) return a.startsWith ? -1 : 1;
       return (b.movie.rating || 0) - (a.movie.rating || 0);
     });
-    return matched.slice(0, 8).map((item) => item.movie);
+    return matched.slice(0, 20).map((item) => item.movie);
   }, [searchQuery]);
 
   const handleGuessMovie = (movie) => {
@@ -313,7 +349,7 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
       setViewedFrameIndex(MAX_FRAMES - 1);
     }
 
-    const storageKey = `reelquest_framesleuth_${activeDate}`;
+    const storageKey = getScopedGameKey('reelquest_framesleuth', activeDate, user?.id);
     const finalDuration = Math.max(1, timerSeconds);
     localStorage.setItem(
       storageKey,
@@ -326,6 +362,7 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
         updatedAt: new Date().toISOString()
       })
     );
+    notifyDailyProgressChanged();
 
     if (isWin) {
       playVictory();
@@ -419,7 +456,7 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
       setViewedFrameIndex(MAX_FRAMES - 1);
     }
 
-    const storageKey = `reelquest_framesleuth_${activeDate}`;
+    const storageKey = getScopedGameKey('reelquest_framesleuth', activeDate, user?.id);
     const finalDuration = Math.max(1, timerSeconds);
     localStorage.setItem(
       storageKey,
@@ -432,6 +469,7 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
         updatedAt: new Date().toISOString()
       })
     );
+    notifyDailyProgressChanged();
 
     if (isLoss) {
       playDefeat();
@@ -467,7 +505,7 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
     setViewedFrameIndex(MAX_FRAMES - 1);
     setShowResultModal(true);
 
-    const storageKey = `reelquest_framesleuth_${activeDate}`;
+    const storageKey = getScopedGameKey('reelquest_framesleuth', activeDate, user?.id);
     localStorage.setItem(
       storageKey,
       JSON.stringify({
@@ -479,6 +517,7 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
         updatedAt: new Date().toISOString()
       })
     );
+    notifyDailyProgressChanged();
 
     saveDetailedMatch(user?.id, {
       id: `framesleuth_${activeDate}_${user?.id || 'guest'}`,
@@ -755,7 +794,10 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
               </div>
 
               {dropdownOpen && suggestions.length > 0 && (
-                <div className="absolute left-0 right-0 top-full z-40 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-white/15 bg-cinema-card/98 p-1.5 shadow-2xl backdrop-blur-lg">
+                <div
+                  ref={dropdownListRef}
+                  className="absolute left-0 right-0 top-full z-40 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-white/15 bg-[#161922] p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.92)]"
+                >
                   {suggestions.map((movie, idx) => {
                     const isSelected = idx === selectedIndex;
                     const alreadyGuessed = guesses.some(
@@ -765,6 +807,8 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
                     return (
                       <div
                         key={movie.id}
+                        data-active={isSelected ? 'true' : 'false'}
+                        onMouseEnter={() => setSelectedIndex(idx)}
                         onClick={() => {
                           if (!alreadyGuessed) {
                             handleGuessMovie(movie);
@@ -1021,8 +1065,8 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
       )}
 
       {showResultModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-lg rounded-2xl border border-white/15 bg-cinema-card p-6 shadow-2xl space-y-5 text-white max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none animate-fade-in">
+          <div className="pointer-events-auto w-full max-w-2xl rounded-2xl border-2 border-gold/45 bg-cinema-card p-5 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.92)] space-y-4 text-white">
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
               <div className="flex items-center gap-2.5">
                 <div

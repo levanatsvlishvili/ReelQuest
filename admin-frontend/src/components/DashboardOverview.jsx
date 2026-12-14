@@ -99,13 +99,19 @@ export function DashboardOverview({ onNavigateTab }) {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2 flex-wrap shrink-0">
           <button
-            onClick={() => onNavigateTab('scheduler')}
+            onClick={() => onNavigateTab('daily-answers')}
             className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold to-amber-500 text-xs font-extrabold text-cinema-black shadow-gold-glow hover:opacity-95 transition"
           >
-            <span>View Daily Challenge</span>
+            <span>All 8 Daily Answers</span>
             <ArrowUpRight className="h-4 w-4" />
+          </button>
+          <button
+            onClick={() => onNavigateTab('scheduler')}
+            className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-cinema-border bg-cinema-surface text-xs font-bold text-slate-200 hover:border-gold/50 hover:text-gold transition"
+          >
+            <span>BFS Scheduler</span>
           </button>
         </div>
       </div>

@@ -10,7 +10,9 @@ import {
   LogOut,
   ExternalLink,
   Shield,
-  ChevronRight
+  ChevronRight,
+  KeyRound,
+  Sparkles
 } from 'lucide-react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 
@@ -35,6 +37,12 @@ export function Sidebar({ currentTab, onSelectTab, mobileOpen, onCloseMobile }) 
       label: 'Overview & KPIs',
       icon: LayoutDashboard,
       badge: 'Live'
+    },
+    {
+      id: 'daily-answers',
+      label: 'Daily Games & Answers',
+      icon: Sparkles,
+      badge: '8 Games'
     },
     {
       id: 'scheduler',

@@ -1,6 +1,5 @@
 import React from 'react';
-import { Play, Trophy, ArrowRight, Swords, User } from 'lucide-react';
-import { getTmdbImageUrl } from '../api/client';
+import { Play, Trophy, ArrowRight, Swords, HelpCircle, Lock } from 'lucide-react';
 import { playClick } from '../utils/soundEffects';
 import { NextDailyGameBar } from './NextDailyGameBar';
 
@@ -45,8 +44,9 @@ export function OtaraChallengeCard({
                 className="h-full w-full object-contain filter drop-shadow-[0_16px_28px_rgba(0,0,0,0.85)]"
               />
             </div>
-            <span className="-mt-1 text-[11px] font-bold uppercase tracking-widest text-gold">
-              Otara • Par {optimalHops}
+            <span className="-mt-1 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest text-gold">
+              <Lock className="h-3 w-3" />
+              <span>Otara • Sealed Reel</span>
             </span>
           </div>
 
@@ -56,50 +56,33 @@ export function OtaraChallengeCard({
                 Daily Six Degrees Challenge
               </p>
               <h2 className="text-xl sm:text-2xl font-extrabold text-white leading-snug">
-                &ldquo;I found the link in <span className="text-gold">{optimalHops} hops</span>. Can you match it?&rdquo;
+                &ldquo;Two secret Hollywood stars are waiting. Ready to start the clock?&rdquo;
               </h2>
+              <p className="text-xs text-cinema-muted">
+                Both actors and Otara&apos;s optimal Par are revealed the instant you press Start Challenge.
+              </p>
             </div>
 
             <div className="flex items-center justify-center md:justify-start gap-3 sm:gap-4 rounded-xl border border-white/[0.07] bg-cinema-black/50 p-3.5">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-emerald-500/50 bg-cinema-card">
-                  {challenge.startActor?.profilePath ? (
-                    <img
-                      src={getTmdbImageUrl(challenge.startActor.profilePath)}
-                      alt={challenge.startActor.name}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-cinema-muted">
-                      <User className="h-5 w-5" />
-                    </div>
-                  )}
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-dashed border-emerald-500/50 bg-cinema-card text-emerald-400">
+                  <HelpCircle className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 text-left">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block">Start</span>
-                  <span className="text-xs sm:text-sm font-bold text-white truncate block">{challenge.startActor?.name}</span>
+                  <span className="text-xs sm:text-sm font-bold text-slate-300 truncate block">Hidden Star #1</span>
                 </div>
               </div>
 
               <ArrowRight className="h-4 w-4 text-gold shrink-0" />
 
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-gold bg-cinema-card">
-                  {challenge.targetActor?.profilePath ? (
-                    <img
-                      src={getTmdbImageUrl(challenge.targetActor.profilePath)}
-                      alt={challenge.targetActor.name}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-cinema-muted">
-                      <User className="h-5 w-5" />
-                    </div>
-                  )}
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-dashed border-gold/60 bg-cinema-card text-gold">
+                  <HelpCircle className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 text-left">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-gold block">Target</span>
-                  <span className="text-xs sm:text-sm font-bold text-white truncate block">{challenge.targetActor?.name}</span>
+                  <span className="text-xs sm:text-sm font-bold text-slate-300 truncate block">Hidden Star #2</span>
                 </div>
               </div>
             </div>

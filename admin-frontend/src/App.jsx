@@ -4,6 +4,7 @@ import { LoginView } from './components/LoginView';
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
 import { DashboardOverview } from './components/DashboardOverview';
+import { DailyGamesAnswers } from './components/DailyGamesAnswers';
 import { ChallengeScheduler } from './components/ChallengeScheduler';
 import { GameHistory } from './components/GameHistory';
 import { UserManagement } from './components/UserManagement';
@@ -52,6 +53,8 @@ function AdminDashboardInner() {
     switch (currentTab) {
       case 'overview':
         return <DashboardOverview key={refreshKey} onNavigateTab={handleSelectTab} />;
+      case 'daily-answers':
+        return <DailyGamesAnswers key={refreshKey} />;
       case 'scheduler':
         return <ChallengeScheduler key={refreshKey} />;
       case 'history':

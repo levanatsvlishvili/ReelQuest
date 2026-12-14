@@ -15,7 +15,10 @@ import {
   ChevronRight,
   Sparkles,
   Info,
-  Clock
+  Clock,
+  Smile,
+  Star,
+  Calendar
 } from 'lucide-react';
 
 export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
@@ -28,6 +31,9 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
     { id: 'beat-otara', label: 'Beat Otara', icon: Zap },
     { id: 'frame-sleuth', label: 'Frame Sleuth', icon: Image },
     { id: 'timecode', label: 'Timecode', icon: Clock },
+    { id: 'cinemoji', label: 'CineMoji', icon: Smile },
+    { id: 'top10-rating', label: 'IMDb Top 10', icon: Star },
+    { id: 'top10-year', label: 'Year Top 10', icon: Calendar },
     { id: 'spotle', label: 'Spotle', icon: Search },
     { id: 'box-office', label: 'Box Office Clash', icon: TrendingUp },
     { id: 'progression', label: 'XP & Streaks', icon: Award }
@@ -143,7 +149,7 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
                     </span>
                   </div>
                   <p className="text-[11px] text-cinema-muted leading-relaxed">
-                    Deduce the mystery movie in up to 10 guesses. Every guess reveals clues: year, director, genre, cast overlap, and box office.
+                    Deduce the mystery movie in up to 10 guesses. Every guess reveals clues: director, year, genres, top cast, and rating.
                   </p>
                   <span className="text-[10px] font-bold text-cyan-400 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                     <span>Read detailed rules</span>
@@ -200,6 +206,30 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
                   </span>
                 </div>
 
+                <div
+                  onClick={() => setActiveTab('cinemoji')}
+                  className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-2 cursor-pointer hover:border-gold/50 transition group"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-pink-500/20 text-pink-300 border border-pink-500/30">
+                        <Smile className="h-4 w-4" />
+                      </div>
+                      <span className="font-bold text-white group-hover:text-pink-300 transition">CineMoji</span>
+                    </div>
+                    <span className="rounded bg-cinema-card px-2 py-0.5 text-[10px] text-cinema-muted font-mono">
+                      7 Story Emojis
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted leading-relaxed">
+                    Decode the movie from a curated 7-emoji story sequence. Starts with 2 opening emojis and unlocks 1 more per attempt, plus full scene breakdowns after finishing.
+                  </p>
+                  <span className="text-[10px] font-bold text-pink-300 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                    <span>Read detailed rules</span>
+                    <ChevronRight className="h-3 w-3" />
+                  </span>
+                </div>
+
                 {/* Game 4: Box Office Clash */}
                 <div
                   onClick={() => setActiveTab('box-office')}
@@ -220,6 +250,54 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
                     Compare two iconic movies and guess which earned more at the worldwide box office. Play the 5-round Daily Challenge or Endless Streak!
                   </p>
                   <span className="text-[10px] font-bold text-purple-400 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                    <span>Read detailed rules</span>
+                    <ChevronRight className="h-3 w-3" />
+                  </span>
+                </div>
+
+                <div
+                  onClick={() => setActiveTab('top10-rating')}
+                  className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-2 cursor-pointer hover:border-gold/50 transition group"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                        <Star className="h-4 w-4" />
+                      </div>
+                      <span className="font-bold text-white group-hover:text-amber-300 transition">Top 10: IMDb</span>
+                    </div>
+                    <span className="rounded bg-cinema-card px-2 py-0.5 text-[10px] text-cinema-muted font-mono">
+                      3 Attempts
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted leading-relaxed">
+                    Rank 10 curated films from highest (#1) to lowest (#10) IMDb rating. Exact slots lock in green.
+                  </p>
+                  <span className="text-[10px] font-bold text-amber-300 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                    <span>Read detailed rules</span>
+                    <ChevronRight className="h-3 w-3" />
+                  </span>
+                </div>
+
+                <div
+                  onClick={() => setActiveTab('top10-year')}
+                  className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-2 cursor-pointer hover:border-gold/50 transition group"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                        <Calendar className="h-4 w-4" />
+                      </div>
+                      <span className="font-bold text-white group-hover:text-sky-300 transition">Top 10: Release</span>
+                    </div>
+                    <span className="rounded bg-cinema-card px-2 py-0.5 text-[10px] text-cinema-muted font-mono">
+                      3 Attempts
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted leading-relaxed">
+                    Order 10 curated films from newest (#1) to oldest (#10) release year across 3 attempts.
+                  </p>
+                  <span className="text-[10px] font-bold text-sky-300 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                     <span>Read detailed rules</span>
                     <ChevronRight className="h-3 w-3" />
                   </span>
@@ -303,17 +381,17 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
                 <div className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3 space-y-1">
                   <strong className="text-white block font-semibold">Comparison Clues:</strong>
                   <ul className="space-y-1 text-cinema-muted pl-4 list-disc text-[11px]">
-                    <li><strong className="text-slate-200">Release Year:</strong> Shows exact match (green) or indicates if mystery film was released earlier (↓) or later (↑).</li>
-                    <li><strong className="text-slate-200">Director:</strong> Green if direct match, red if different director.</li>
-                    <li><strong className="text-slate-200">Genres:</strong> Green for shared genres, gray for unmatched genres.</li>
-                    <li><strong className="text-slate-200">Cast Members:</strong> Highlights any actors appearing in both movies.</li>
-                    <li><strong className="text-slate-200">Box Office:</strong> Compares worldwide commercial performance (higher/lower).</li>
+                    <li><strong className="text-slate-200">Director:</strong> Green if direct match, dark if different director.</li>
+                    <li><strong className="text-slate-200">Release Year:</strong> Green on exact match, orange within ±3 years, with arrows indicating Newer (↑) or Older (↓).</li>
+                    <li><strong className="text-slate-200">Genres:</strong> Green for full match, orange for shared genres.</li>
+                    <li><strong className="text-slate-200">Top Cast:</strong> Highlights actors appearing in both movies.</li>
+                    <li><strong className="text-slate-200">Score:</strong> Compares film rating (Higher ↑ or Lower ↓).</li>
                   </ul>
                 </div>
 
                 <div className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3 text-xs text-slate-300">
-                  <strong className="text-gold block mb-1">Mystery Clues:</strong>
-                  Clues (e.g. lead actor initials, key plot trivia) unlock after a certain number of guesses to assist your deduction.
+                  <strong className="text-gold block mb-1">Direct Hint Buttons:</strong>
+                  Unlock the <strong>Tagline</strong> button after 3 guesses and the <strong>Lead Cast</strong> button after 6 guesses (or immediately with PRO).
                 </div>
               </div>
             </div>
@@ -359,8 +437,8 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
                   <strong className="text-white block font-semibold">How It Works:</strong>
                   <ul className="space-y-1.5 text-cinema-muted pl-4 list-disc text-[11px]">
                     <li><strong className="text-slate-200">Probe Any Scene:</strong> Type a timecode within the film&apos;s length or scrub the timeline bar. Silent moments automatically snap to the nearest active dialogue scene.</li>
-                    <li><strong className="text-slate-200">Speaker Labels:</strong> Probes 1–2 label speakers as `CHARACTER #1` / `CHARACTER #2` so you can follow the conversation; real character names unlock automatically at Probe 3 (or via Reveal).</li>
-                    <li><strong className="text-slate-200">Progressive Clues:</strong> Probe 3 unlocks Character Names, Era &amp; Genre, and Probe 5 unlocks the Director.</li>
+                    <li><strong className="text-slate-200">Character Speakers:</strong> Every line displays the speaking character&apos;s name right from your first probe so you can follow the scene clearly.</li>
+                    <li><strong className="text-slate-200">Progressive Clues:</strong> Probe 3 unlocks Era &amp; Genre, and Probe 5 unlocks the Director.</li>
                   </ul>
                 </div>
               </div>
@@ -395,6 +473,96 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
                       </span>
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'cinemoji' && (
+            <div className="space-y-4">
+              <div className="rounded-2xl border border-pink-500/30 bg-pink-500/10 p-4">
+                <strong className="text-pink-300 font-bold uppercase tracking-wider block mb-1">
+                  😀 Objective: Decode the 7-Emoji Film Storyboard
+                </strong>
+                <p className="text-xs text-slate-200 leading-relaxed">
+                  Identify the secret movie in up to <strong>6 attempts</strong> from 7 chronologically curated story emojis representing memorable scenes, turning points, and signature elements.
+                </p>
+              </div>
+
+              <div className="space-y-2.5">
+                <div className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-white">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-pink-500/20 text-pink-300 text-[11px]">1</span>
+                    <span>2 Opening Emojis Unlocked on Attempt 1</span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted pl-7 leading-relaxed">
+                    Every puzzle begins with Emojis <strong>#1</strong> and <strong>#2</strong> already revealed so you immediately see the film&apos;s opening hook.
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-white">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-pink-500/20 text-pink-300 text-[11px]">2</span>
+                    <span>+1 Story Emoji &amp; Progressive Hints</span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted pl-7 leading-relaxed">
+                    Each wrong guess or <strong>Next Emoji</strong> skip unlocks the next story emoji up to all 7 emojis. Bonus clues unlock automatically: <strong>Era &amp; Genre</strong> (Attempt 3), <strong>Tagline</strong> (Attempt 4), <strong>Director</strong> (Attempt 5), and <strong>Lead Star</strong> (Attempt 6).
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-white">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-pink-500/20 text-pink-300 text-[11px]">3</span>
+                    <span>Full Post-Game Scene Breakdown</span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted pl-7 leading-relaxed">
+                    Once the round concludes, every single emoji (#1 through #7) is revealed alongside its exact plot and scene meaning!
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {(activeTab === 'top10-rating' || activeTab === 'top10-year') && (
+            <div className="space-y-4">
+              <div className={`rounded-2xl border p-4 ${
+                activeTab === 'top10-rating'
+                  ? 'border-amber-500/30 bg-amber-500/10'
+                  : 'border-sky-500/30 bg-sky-500/10'
+              }`}>
+                <strong className={`font-bold uppercase tracking-wider block mb-1 ${
+                  activeTab === 'top10-rating' ? 'text-amber-300' : 'text-sky-300'
+                }`}>
+                  {activeTab === 'top10-rating'
+                    ? '⭐ Objective: Rank 10 Films by IMDb Rating'
+                    : '📅 Objective: Order 10 Films by Release Year'}
+                </strong>
+                <p className="text-xs text-slate-200 leading-relaxed">
+                  {activeTab === 'top10-rating'
+                    ? 'Arrange all 10 curated films in descending order from highest IMDb rating (#1) to lowest (#10) within 3 attempts.'
+                    : 'Arrange all 10 curated films in descending order from newest release year (#1) to oldest (#10) within 3 attempts.'}
+                </p>
+              </div>
+
+              <div className="space-y-2.5">
+                <div className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-white">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold/20 text-gold text-[11px]">1</span>
+                    <span>Reorder by Drag, Swap, or Arrows</span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted pl-7 leading-relaxed">
+                    Drag cards, tap two cards to swap them, or use the ↑/↓ buttons on each row.
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-white">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold/20 text-gold text-[11px]">2</span>
+                    <span>Exact Ranks Lock Green</span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted pl-7 leading-relaxed">
+                    Submitting an attempt locks every film placed in its exact rank and reveals its true value, while misplaced films show whether they belong higher or lower.
+                  </p>
                 </div>
               </div>
             </div>

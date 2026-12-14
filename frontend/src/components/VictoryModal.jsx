@@ -110,8 +110,8 @@ export function VictoryModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md animate-fade-in">
-      <div className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/15 bg-cinema-card p-6 shadow-2xl space-y-5">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none animate-fade-in">
+      <div className="pointer-events-auto relative w-full max-w-2xl rounded-2xl border-2 border-gold/45 bg-cinema-card p-5 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.92)] space-y-4">
         <button
           onClick={onClose}
           className="absolute right-4 top-4 rounded-lg p-1.5 text-cinema-muted transition hover:bg-white/10 hover:text-white"
@@ -132,7 +132,7 @@ export function VictoryModal({
             />
           </div>
 
-          <h2 className="text-xl font-extrabold text-white">
+          <h2 className="font-cinema text-xl font-extrabold tracking-wide text-white">
             {isWon
               ? isOptimal
                 ? "Matched Otara's Par!"

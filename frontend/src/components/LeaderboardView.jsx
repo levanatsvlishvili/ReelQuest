@@ -12,7 +12,10 @@ import {
   Search,
   Image,
   TrendingUp,
-  Award
+  Award,
+  Smile,
+  Star,
+  Calendar
 } from 'lucide-react';
 import { fetchMultiGameLeaderboard } from '../api/leaderboardService';
 import { useAuth } from '../context/AuthContext';
@@ -22,8 +25,11 @@ const GAME_MODES = [
   { id: 'six-degrees', name: 'Beat Otara', icon: Zap },
   { id: 'frame-sleuth', name: 'Frame Sleuth', icon: Image },
   { id: 'timecode', name: 'Timecode', icon: Clock },
+  { id: 'cinemoji', name: 'CineMoji', icon: Smile },
   { id: 'spotle', name: 'Spotle', icon: Search },
   { id: 'box-office', name: 'Box Office', icon: TrendingUp },
+  { id: 'top10-rating', name: 'IMDb Top 10', icon: Star },
+  { id: 'top10-year', name: 'Year Top 10', icon: Calendar },
   { id: 'global-xp', name: 'Global XP', icon: Crown }
 ];
 
@@ -131,6 +137,27 @@ export function LeaderboardView({
             </span>
           </div>
         );
+      case 'cinemoji':
+        return (
+          <div className="flex items-center gap-3 text-xs">
+            <span className="font-bold text-white">{`Attempt ${entry.hops || 1}/6`}</span>
+            <span className="flex items-center gap-1 text-cinema-muted font-mono">
+              <Clock className="h-3 w-3" />
+              {formatTime(entry.durationSeconds)}
+            </span>
+          </div>
+        );
+      case 'top10-rating':
+      case 'top10-year':
+        return (
+          <div className="flex items-center gap-3 text-xs">
+            <span className="font-bold text-white">{`Attempt ${entry.hops || 1}/3`}</span>
+            <span className="flex items-center gap-1 text-cinema-muted font-mono">
+              <Clock className="h-3 w-3" />
+              {formatTime(entry.durationSeconds)}
+            </span>
+          </div>
+        );
       case 'box-office':
         return (
           <div className="flex items-center gap-3 text-xs">
@@ -159,10 +186,10 @@ export function LeaderboardView({
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-5 animate-fade-in pb-10">
+    <div className="mx-auto max-w-6xl space-y-5 animate-fade-in pb-10">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+          <h1 className="font-cinema text-xl sm:text-2xl font-extrabold text-white tracking-wide">
             Leaderboard
           </h1>
           <p className="text-xs text-cinema-muted mt-0.5">
@@ -221,8 +248,8 @@ export function LeaderboardView({
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-cinema-surface p-1 overflow-x-auto scrollbar-none max-w-full">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1 rounded-xl border border-white/[0.08] bg-cinema-surface p-1">
           {GAME_MODES.map((mode) => {
             const Icon = mode.icon;
             const isSelected = selectedGameMode === mode.id;

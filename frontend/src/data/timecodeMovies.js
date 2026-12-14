@@ -3494,3 +3494,14 @@ export function getTimecodeMovieForDate(dateStr) {
   const positiveIndex = Math.abs(hash) % TIMECODE_MOVIES.length;
   return TIMECODE_MOVIES[positiveIndex];
 }
+
+export async function loadTimecodeScript(scriptKey) {
+  const scriptModules = import.meta.glob('./timecodeScripts/*.json');
+  const relPath = `./timecodeScripts/${scriptKey}.json`;
+  const loader = scriptModules[relPath];
+  if (!loader) {
+    throw new Error(`Timecode script module not found: ${scriptKey}`);
+  }
+  const mod = await loader();
+  return mod?.default || mod;
+}

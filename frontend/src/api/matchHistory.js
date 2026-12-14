@@ -1,10 +1,15 @@
 import { fetchUserBackendHistory } from './client';
 import { notifyDailyProgressChanged } from '../utils/dailyProgress';
+import { getDeviceGuestScope, isAuthenticatedUserId } from '../utils/sessionStorageScope';
 
 const MATCH_STORAGE_PREFIX = 'reelquest_match_history_';
 
+function resolveHistoryScopeId(userId) {
+  return isAuthenticatedUserId(userId) ? String(userId) : getDeviceGuestScope();
+}
+
 export function saveDetailedMatch(userId, matchData) {
-  const effectiveUserId = userId || 'guest';
+  const effectiveUserId = resolveHistoryScopeId(userId);
   const storageKey = `${MATCH_STORAGE_PREFIX}${effectiveUserId}`;
 
   const matchRecord = {
@@ -49,7 +54,7 @@ export function saveDetailedMatch(userId, matchData) {
 }
 
 export function getStoredMatchHistory(userId) {
-  const effectiveUserId = userId || 'guest';
+  const effectiveUserId = resolveHistoryScopeId(userId);
   const storageKey = `${MATCH_STORAGE_PREFIX}${effectiveUserId}`;
   try {
     const raw = localStorage.getItem(storageKey);
@@ -179,6 +184,7 @@ export async function fetchAndMergeUserHistory(userId, persistLocal = true) {
     if (persistLocal) {
       const storageKey = `${MATCH_STORAGE_PREFIX}${userId}`;
       localStorage.setItem(storageKey, JSON.stringify(merged.slice(0, 100)));
+      notifyDailyProgressChanged();
     }
     return merged;
   } catch (err) {

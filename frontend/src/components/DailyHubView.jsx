@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import {
   ArrowRight,
   Check,
@@ -10,10 +10,14 @@ import {
   Film,
   TrendingUp,
   GitFork,
-  Clock
+  Clock,
+  Smile,
+  Star,
+  Calendar
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { calculateGameStreak } from '../api/auth';
+import { getCinemojiMovieForDate } from '../data/cinemojiMovies';
 import {
   DAILY_GAMES,
   getDailyGamesStatus,
@@ -28,9 +32,119 @@ const MODE_ICONS = {
   'six-degrees': GitFork,
   'frame-sleuth': Camera,
   timecode: Clock,
+  cinemoji: Smile,
   spotle: Film,
-  'box-office': TrendingUp
+  'box-office': TrendingUp,
+  'top10-rating': Star,
+  'top10-year': Calendar
 };
+
+const CARD_THEMES = {
+  'six-degrees': {
+    card: 'border-gold/35 bg-gradient-to-br from-gold/[0.09] via-[#121622] to-[#0d1018] hover:border-gold/65',
+    icon: 'border-gold/35 bg-gold/15 text-gold',
+    sketch: 'text-gold'
+  },
+  'frame-sleuth': {
+    card: 'border-violet-500/30 bg-gradient-to-br from-violet-500/[0.09] via-[#121622] to-[#0d1018] hover:border-violet-400/60',
+    icon: 'border-violet-400/35 bg-violet-500/15 text-violet-300',
+    sketch: 'text-violet-400'
+  },
+  timecode: {
+    card: 'border-amber-500/30 bg-gradient-to-br from-amber-500/[0.09] via-[#121622] to-[#0d1018] hover:border-amber-400/60',
+    icon: 'border-amber-400/35 bg-amber-500/15 text-amber-300',
+    sketch: 'text-amber-400'
+  },
+  cinemoji: {
+    card: 'border-pink-500/30 bg-gradient-to-br from-pink-500/[0.09] via-[#121622] to-[#0d1018] hover:border-pink-400/60',
+    icon: 'border-pink-400/35 bg-pink-500/15 text-pink-300',
+    sketch: 'text-pink-400'
+  },
+  spotle: {
+    card: 'border-cyan-500/30 bg-gradient-to-br from-cyan-500/[0.09] via-[#121622] to-[#0d1018] hover:border-cyan-400/60',
+    icon: 'border-cyan-400/35 bg-cyan-500/15 text-cyan-300',
+    sketch: 'text-cyan-400'
+  },
+  'box-office': {
+    card: 'border-emerald-500/30 bg-gradient-to-br from-emerald-500/[0.09] via-[#121622] to-[#0d1018] hover:border-emerald-400/60',
+    icon: 'border-emerald-400/35 bg-emerald-500/15 text-emerald-300',
+    sketch: 'text-emerald-400'
+  },
+  'top10-rating': {
+    card: 'border-yellow-500/30 bg-gradient-to-br from-yellow-500/[0.09] via-[#121622] to-[#0d1018] hover:border-yellow-400/60',
+    icon: 'border-yellow-400/35 bg-yellow-500/15 text-yellow-300',
+    sketch: 'text-yellow-400'
+  },
+  'top10-year': {
+    card: 'border-sky-500/30 bg-gradient-to-br from-sky-500/[0.09] via-[#121622] to-[#0d1018] hover:border-sky-400/60',
+    icon: 'border-sky-400/35 bg-sky-500/15 text-sky-300',
+    sketch: 'text-sky-400'
+  }
+};
+
+function CardCinemaSketch({ gameId, className }) {
+  switch (gameId) {
+    case 'six-degrees':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
+          <circle cx="6" cy="6" r="2.5" />
+          <circle cx="18" cy="6" r="2.5" />
+          <circle cx="12" cy="18" r="2.5" />
+          <path d="M8.2 7.2L11 15.8M15.8 7.2L13 15.8M8.5 6h7" />
+        </svg>
+      );
+    case 'frame-sleuth':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
+          <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 6v2M12 16v2M6 12h2M16 12h2" />
+        </svg>
+      );
+    case 'timecode':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="M7 4v16M17 4v16M2 8h5M2 12h5M2 16h5M17 8h5M17 12h5M17 16h5" />
+        </svg>
+      );
+    case 'cinemoji':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
+          <path d="M4 9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z" />
+          <path d="M9 10v4M15 10v4" />
+        </svg>
+      );
+    case 'spotle':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-4-4M9 11h4M11 9v4" />
+        </svg>
+      );
+    case 'box-office':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
+          <path d="M3 17l6-6 4 4 8-8" />
+          <path d="M17 7h4v4" />
+        </svg>
+      );
+    case 'top10-rating':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
+          <polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2" />
+        </svg>
+      );
+    case 'top10-year':
+    default:
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <path d="M16 2v4M8 2v4M3 10h18" />
+        </svg>
+      );
+  }
+}
 
 export function DailyHubView({
   challenge,
@@ -50,6 +164,12 @@ export function DailyHubView({
     });
   }, [user?.id, todayStr]);
 
+  const cinemojiOpeningPair = useMemo(() => {
+    const movie = getCinemojiMovieForDate(todayStr);
+    const pair = (movie?.clues || []).slice(0, 2).map((c) => c.emoji).join(' ');
+    return pair || '🎬 ✨';
+  }, [todayStr]);
+
   const completedCount = DAILY_GAMES.filter((g) => statusMap[g.id]?.done).length;
   const formattedDate = new Date(`${todayStr}T12:00:00Z`).toLocaleDateString('en-US', {
     timeZone: 'UTC',
@@ -63,24 +183,77 @@ export function DailyHubView({
     calculateGameStreak('six-degrees', user?.id, todayStr),
     calculateGameStreak('frame-sleuth', user?.id, todayStr),
     calculateGameStreak('timecode', user?.id, todayStr),
+    calculateGameStreak('cinemoji', user?.id, todayStr),
     calculateGameStreak('spotle', user?.id, todayStr),
-    calculateGameStreak('box-office', user?.id, todayStr)
+    calculateGameStreak('box-office', user?.id, todayStr),
+    calculateGameStreak('top10-rating', user?.id, todayStr),
+    calculateGameStreak('top10-year', user?.id, todayStr)
   );
 
-  return (
-    <div className="mx-auto max-w-4xl py-4 sm:py-8 space-y-8 animate-fade-in">
-      <section className="text-center space-y-3">
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
-          {formattedDate} • Daily Edition
-        </p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-          Today&apos;s Cinema Reel
-        </h1>
-        <p className="text-sm text-cinema-muted max-w-lg mx-auto">
-          Five quick daily movie challenges. Play solo, keep your streak alive, or duel a friend.
-        </p>
+  const renderTeaser = (gameId) => {
+    switch (gameId) {
+      case 'frame-sleuth':
+        return (
+          <span className="rounded-md border border-violet-400/25 bg-violet-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-violet-300">
+            [ + ] ZOOM
+          </span>
+        );
+      case 'timecode':
+        return (
+          <span className="rounded-md border border-amber-400/25 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-300">
+            00:??:??
+          </span>
+        );
+      case 'cinemoji':
+        return (
+          <span className="rounded-md border border-pink-400/25 bg-pink-500/10 px-2 py-0.5 text-xs">
+            {cinemojiOpeningPair} ➔ ?
+          </span>
+        );
+      case 'spotle':
+        return (
+          <div className="flex items-center gap-1" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-sm bg-emerald-400" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-amber-400" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-slate-600" />
+          </div>
+        );
+      case 'box-office':
+        return (
+          <span className="rounded-md border border-emerald-400/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
+            FILM A vs B
+          </span>
+        );
+      case 'top10-rating':
+        return (
+          <span className="rounded-md border border-yellow-400/25 bg-yellow-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-yellow-300">
+            #1 ➔ #10 ★
+          </span>
+        );
+      case 'top10-year':
+        return (
+          <span className="rounded-md border border-sky-400/25 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-sky-300">
+            NEW ➔ OLD
+          </span>
+        );
+      default:
+        return null;
+    }
+  };
 
-        <div className="pt-2 flex items-center justify-center">
+  return (
+    <div className="mx-auto max-w-7xl py-1 sm:py-2 space-y-4 animate-fade-in">
+      <section className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-1">
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
+            {formattedDate} • Daily Edition
+          </p>
+          <h1 className="font-cinema text-2xl sm:text-3xl font-extrabold tracking-wide text-white">
+            Today&apos;s Cinema Reel
+          </h1>
+        </div>
+
+        <div className="flex items-center">
           <div className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-cinema-surface px-4 py-1.5 text-xs font-semibold text-slate-200">
             <span>
               Daily Progress: <strong className="text-white">{completedCount} of {DAILY_GAMES.length}</strong>
@@ -105,96 +278,87 @@ export function DailyHubView({
         </div>
       </section>
 
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {DAILY_GAMES.map((game) => {
           const st = statusMap[game.id] || { done: false, won: false, summary: null };
           const Icon = MODE_ICONS[game.id] || Film;
+          const theme = CARD_THEMES[game.id] || CARD_THEMES['six-degrees'];
           const isOtara = game.id === 'six-degrees';
 
           return (
             <div
               key={game.id}
-              className={`group relative flex flex-col justify-between rounded-2xl border p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 ${
-                isOtara
-                  ? 'md:col-span-2 border-gold/30 bg-gradient-to-br from-gold/[0.06] via-cinema-surface to-cinema-surface hover:border-gold/50'
-                  : 'border-white/[0.08] bg-cinema-surface hover:border-white/20'
-              }`}
+              className={`group relative overflow-hidden flex flex-col justify-between rounded-2xl border p-4 transition-all duration-200 hover:-translate-y-0.5 ${theme.card}`}
             >
-              <div className="flex items-start justify-between gap-4">
-                <div className="space-y-2 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border ${
-                      isOtara
-                        ? 'border-gold/30 bg-gold/10 text-gold'
-                        : 'border-white/10 bg-cinema-card text-slate-300'
-                    }`}>
-                      <Icon className="h-4 w-4" />
+              <CardCinemaSketch
+                gameId={game.id}
+                className={`pointer-events-none absolute -right-2 -bottom-2 h-24 w-24 opacity-[0.08] transition-all duration-300 group-hover:opacity-[0.16] group-hover:scale-105 group-hover:-rotate-2 ${theme.sketch}`}
+              />
+
+              <div className="relative z-10 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${theme.icon}`}>
+                      <Icon className="h-3.5 w-3.5" />
                     </span>
-                    <h2 className="text-lg font-extrabold text-white tracking-tight">
+                    <h2 className="font-marquee text-xl tracking-wide text-white leading-none pt-0.5 truncate">
                       {game.name}
                     </h2>
-                    {game.id === 'timecode' && (
-                      <span className="rounded-full bg-gold/15 border border-gold/30 px-2 py-0.5 text-[10px] font-extrabold text-gold uppercase tracking-wider">
+                    {(game.id === 'top10-rating' || game.id === 'top10-year') && (
+                      <span className="rounded-full bg-gold/15 border border-gold/30 px-1.5 py-0.5 text-[9px] font-extrabold text-gold uppercase tracking-wider shrink-0">
                         New
                       </span>
                     )}
                   </div>
 
-                  {isOtara && challenge?.startActor && challenge?.targetActor ? (
-                    <p className="text-sm text-cinema-muted leading-relaxed">
-                      Connect <strong className="text-slate-100 font-semibold">{challenge.startActor.name}</strong> to{' '}
-                      <strong className="text-slate-100 font-semibold">{challenge.targetActor.name}</strong>{' '}
-                      <span className="text-gold/90 font-semibold">(Par {challenge.optimalHops || 2})</span>.
-                    </p>
+                  {isOtara ? (
+                    <img
+                      src="/assets/otara/otara-challenge.png"
+                      alt="Otara"
+                      className="h-9 w-7 shrink-0 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.75)] transition-transform duration-300 group-hover:scale-105"
+                    />
                   ) : (
-                    <p className="text-sm text-cinema-muted leading-relaxed">
-                      {game.tagline}
-                    </p>
+                    <span
+                      className={`shrink-0 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                        st.done
+                          ? 'bg-emerald-500/15 text-emerald-400'
+                          : 'bg-white/[0.06] text-cinema-muted'
+                      }`}
+                    >
+                      {st.done && <Check className="h-2.5 w-2.5" />}
+                      <span>{st.done ? st.summary : 'Not Played'}</span>
+                    </span>
                   )}
                 </div>
 
-                {isOtara ? (
-                  <img
-                    src="/assets/otara/otara-challenge.png"
-                    alt="Otara"
-                    className="h-20 w-14 shrink-0 object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.75)] transition-transform duration-300 group-hover:scale-105"
-                  />
+                {isOtara && (st.started || st.done) && challenge?.startActor && challenge?.targetActor ? (
+                  <p className="text-xs text-slate-300 leading-snug line-clamp-2">
+                    Connect <strong className="text-white font-semibold">{challenge.startActor.name}</strong> to{' '}
+                    <strong className="text-white font-semibold">{challenge.targetActor.name}</strong>{' '}
+                    <span className="text-gold font-semibold">(Par {challenge.optimalHops || 2})</span>.
+                  </p>
                 ) : (
-                  <span
-                    className={`shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${
-                      st.done
-                        ? 'bg-emerald-500/15 text-emerald-400'
-                        : 'bg-white/[0.05] text-cinema-muted'
-                    }`}
-                  >
-                    {st.done && <Check className="h-3 w-3" />}
-                    <span>{st.done ? st.summary : 'Not Played'}</span>
-                  </span>
+                  <p className="text-xs text-slate-300 leading-snug line-clamp-2">
+                    {game.tagline}
+                  </p>
                 )}
               </div>
 
-              <div className="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-3 flex-wrap">
+              <div className="relative z-10 mt-4 pt-3 border-t border-white/[0.07] flex items-center justify-between gap-2 flex-wrap">
                 {isOtara ? (
-                  <div className="flex items-center gap-2 flex-wrap">
-                    {st.done ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-400">
-                        <Check className="h-3 w-3" />
-                        <span>{st.summary}</span>
-                      </span>
-                    ) : (
-                      <a
-                        href="/duel"
-                        onClick={(e) => {
-                          if (isModifiedClick(e)) return;
-                          e.preventDefault();
-                          onOpenDuel?.();
-                        }}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-cinema-card px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:border-gold/40 hover:text-gold transition"
-                      >
-                        <Swords className="h-3.5 w-3.5" />
-                        <span>1v1 Duel</span>
-                      </a>
-                    )}
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <a
+                      href="/duel"
+                      onClick={(e) => {
+                        if (isModifiedClick(e)) return;
+                        e.preventDefault();
+                        onOpenDuel?.();
+                      }}
+                      className="inline-flex items-center gap-1 rounded-lg border border-gold/30 bg-gold/10 px-2.5 py-1 text-[11px] font-bold text-gold hover:bg-gold/20 transition"
+                    >
+                      <Swords className="h-3 w-3" />
+                      <span>1v1 Duel</span>
+                    </a>
                     <a
                       href="/path-finder"
                       onClick={(e) => {
@@ -202,22 +366,14 @@ export function DailyHubView({
                         e.preventDefault();
                         onOpenPathFinder?.();
                       }}
-                      className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-gold/85 hover:text-gold transition"
+                      className="inline-flex items-center gap-1 rounded-lg px-1.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-gold transition"
                     >
-                      <Sparkles className="h-3 w-3" />
-                      <span>Path Finder</span>
+                      <Sparkles className="h-3 w-3 text-gold" />
+                      <span>Path</span>
                     </a>
                   </div>
                 ) : (
-                  <span className="text-xs text-slate-500 font-medium">
-                    {game.id === 'spotle'
-                      ? '5,000+ film catalog'
-                      : game.id === 'frame-sleuth'
-                        ? 'Smart 3.8× → 1.0× camera zoom'
-                        : game.id === 'timecode'
-                          ? '6 timestamp probes'
-                          : 'Daily 5-Round + Endless'}
-                  </span>
+                  renderTeaser(game.id)
                 )}
 
                 <a
@@ -227,14 +383,14 @@ export function DailyHubView({
                     e.preventDefault();
                     onSelectGame(game.id);
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
+                  className={`inline-flex items-center gap-1 rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition active:scale-95 ${
                     st.done
-                      ? 'border border-white/10 bg-cinema-card text-slate-200 hover:border-white/25 hover:text-white'
+                      ? 'border border-white/15 bg-white/[0.06] text-white hover:bg-white/[0.12]'
                       : 'bg-gold text-cinema-black hover:bg-amber-300'
                   }`}
                 >
                   <span>{st.done ? 'Review' : 'Play'}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3 w-3" />
                 </a>
               </div>
             </div>

@@ -18,7 +18,9 @@ import {
   ExternalLink,
   Film,
   Camera,
-  TrendingUp
+  TrendingUp,
+  Smile,
+  Star
 } from 'lucide-react';
 import { fetchGameHistory, fetchUsersList, getTmdbImageUrl } from '../api/adminClient';
 
@@ -78,6 +80,8 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
       (s.userId && s.userId.toLowerCase().includes(q)) ||
       (s.startActorName && s.startActorName.toLowerCase().includes(q)) ||
       (s.targetActorName && s.targetActorName.toLowerCase().includes(q)) ||
+      (s.targetMovieTitle && s.targetMovieTitle.toLowerCase().includes(q)) ||
+      (s.targetMovie?.title && s.targetMovie.title.toLowerCase().includes(q)) ||
       (s.sessionId && s.sessionId.toLowerCase().includes(q))
     );
   });
@@ -149,6 +153,9 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
             <option value="six-degrees">Beat Otara (Six Degrees)</option>
             <option value="frame-sleuth">Frame Sleuth (Zoom &amp; Stills)</option>
             <option value="timecode">Timecode (Script Timeline)</option>
+            <option value="cinemoji">CineMoji (7 Story Emojis)</option>
+            <option value="top10-rating">Top 10: IMDb Rating</option>
+            <option value="top10-year">Top 10: Release Year</option>
             <option value="spotle">Spotle (Movie Mystery)</option>
             <option value="box-office">Box Office Clash</option>
             <option value="duel">1v1 Live Duel</option>
@@ -286,6 +293,21 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
                             <Clock className="h-3 w-3" />
                             <span>Timecode</span>
                           </span>
+                        ) : s.gameMode === 'cinemoji' ? (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-pink-500/15 border border-pink-500/35 text-pink-300">
+                            <Smile className="h-3 w-3" />
+                            <span>CineMoji</span>
+                          </span>
+                        ) : s.gameMode === 'top10-rating' ? (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-500/15 border border-amber-500/35 text-amber-300">
+                            <Star className="h-3 w-3" />
+                            <span>IMDb Top 10</span>
+                          </span>
+                        ) : s.gameMode === 'top10-year' ? (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-sky-500/15 border border-sky-500/35 text-sky-300">
+                            <Clock className="h-3 w-3" />
+                            <span>Year Top 10</span>
+                          </span>
                         ) : s.gameMode === 'spotle' ? (
                           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-500/15 border border-amber-500/30 text-amber-300">
                             <Film className="h-3 w-3" />
@@ -336,6 +358,24 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
                             </span>
                             <span className="text-[10px] text-slate-400">
                               ({s.hops || s.moves || '—'}/6 probes)
+                            </span>
+                          </div>
+                        ) : s.gameMode === 'cinemoji' ? (
+                          <div className="flex items-center gap-2">
+                            <span className="font-extrabold text-white text-xs">
+                              😀 {s.targetMovie?.title || s.targetMovieTitle || 'Daily CineMoji Movie'}
+                            </span>
+                            <span className="text-[10px] text-slate-400">
+                              ({s.hops || s.moves || '—'}/6 attempts)
+                            </span>
+                          </div>
+                        ) : (s.gameMode === 'top10-rating' || s.gameMode === 'top10-year') ? (
+                          <div className="flex items-center gap-2">
+                            <span className="font-extrabold text-white text-xs">
+                              {s.gameMode === 'top10-rating' ? '⭐' : '📅'} {s.targetMovie?.title || s.targetMovieTitle || 'Top 10 Challenge'}
+                            </span>
+                            <span className="text-[10px] text-slate-400">
+                              ({s.hops || s.moves || '—'}/3 attempts)
                             </span>
                           </div>
                         ) : s.gameMode === 'spotle' ? (
@@ -509,7 +549,13 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
                       ? 'Frame Sleuth (Smart Zoom & Stills)'
                       : selectedMatch.gameMode === 'timecode'
                         ? 'Timecode (Script Timeline)'
-                        : selectedMatch.gameMode === 'spotle'
+                        : selectedMatch.gameMode === 'cinemoji'
+                          ? 'CineMoji (7 Story Emojis)'
+                          : selectedMatch.gameMode === 'top10-rating'
+                            ? 'Top 10: IMDb Rating'
+                            : selectedMatch.gameMode === 'top10-year'
+                              ? 'Top 10: Release Year'
+                              : selectedMatch.gameMode === 'spotle'
                         ? 'Spotle (Movie Mystery)'
                         : selectedMatch.gameMode === 'duel'
                           ? '1v1 Live Duel'
@@ -517,35 +563,70 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 pt-2 border-t border-cinema-border/50">
-                {/* Starting Star */}
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-cinema-card border border-cinema-border">
-                  <img
-                    src={getTmdbImageUrl(selectedMatch.startActorImage)}
-                    alt={selectedMatch.startActorName}
-                    className="h-12 w-12 rounded-full object-cover border border-gold shrink-0"
-                  />
-                  <div>
-                    <span className="text-[10px] text-slate-400 font-bold block uppercase">Starting Star</span>
-                    <span className="font-extrabold text-white text-sm">{selectedMatch.startActorName}</span>
-                    <span className="text-[10px] text-slate-500 font-mono block">ID: {selectedMatch.startActorId}</span>
+              {(selectedMatch.gameMode === 'cinemoji' ||
+                selectedMatch.gameMode === 'top10-rating' ||
+                selectedMatch.gameMode === 'top10-year' ||
+                selectedMatch.gameMode === 'spotle' ||
+                selectedMatch.gameMode === 'frame-sleuth' ||
+                selectedMatch.gameMode === 'timecode' ||
+                selectedMatch.gameMode === 'box-office') ? (
+                <div className="pt-2 border-t border-cinema-border/50">
+                  <div className="flex items-center gap-3.5 p-3 rounded-xl bg-cinema-card border border-cinema-border">
+                    {(selectedMatch.targetMovie?.posterPath || selectedMatch.targetMoviePosterPath) ? (
+                      <img
+                        src={getTmdbImageUrl(selectedMatch.targetMovie?.posterPath || selectedMatch.targetMoviePosterPath)}
+                        alt={selectedMatch.targetMovie?.title || selectedMatch.targetMovieTitle || 'Target Film'}
+                        className="h-14 w-10 rounded-lg object-cover border border-gold/50 shrink-0"
+                      />
+                    ) : (
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gold/15 border border-gold/30 text-gold shrink-0">
+                        <Film className="h-5 w-5" />
+                      </div>
+                    )}
+                    <div>
+                      <span className="text-[10px] text-slate-400 font-bold block uppercase">Target Film / Challenge</span>
+                      <span className="font-extrabold text-white text-sm">
+                        {selectedMatch.targetMovie?.title || selectedMatch.targetMovieTitle || 'Daily Film Challenge'}
+                        {(selectedMatch.targetMovie?.year || selectedMatch.targetMovieYear) ? ` (${selectedMatch.targetMovie?.year || selectedMatch.targetMovieYear})` : ''}
+                      </span>
+                      {(selectedMatch.targetMovie?.director || selectedMatch.targetMovieDirector || selectedMatch.date) && (
+                        <span className="text-[10px] text-slate-500 font-mono block">
+                          {(selectedMatch.targetMovie?.director || selectedMatch.targetMovieDirector) ? `Dir. ${selectedMatch.targetMovie?.director || selectedMatch.targetMovieDirector} • ` : ''}
+                          {selectedMatch.date ? `Date: ${selectedMatch.date}` : ''}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-4 pt-2 border-t border-cinema-border/50">
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-cinema-card border border-cinema-border">
+                    <img
+                      src={getTmdbImageUrl(selectedMatch.startActorImage)}
+                      alt={selectedMatch.startActorName}
+                      className="h-12 w-12 rounded-full object-cover border border-gold shrink-0"
+                    />
+                    <div>
+                      <span className="text-[10px] text-slate-400 font-bold block uppercase">Starting Star</span>
+                      <span className="font-extrabold text-white text-sm">{selectedMatch.startActorName}</span>
+                      <span className="text-[10px] text-slate-500 font-mono block">ID: {selectedMatch.startActorId}</span>
+                    </div>
+                  </div>
 
-                {/* Target Star */}
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-cinema-card border border-cinema-border">
-                  <img
-                    src={getTmdbImageUrl(selectedMatch.targetActorImage)}
-                    alt={selectedMatch.targetActorName}
-                    className="h-12 w-12 rounded-full object-cover border border-gold shrink-0"
-                  />
-                  <div>
-                    <span className="text-[10px] text-slate-400 font-bold block uppercase">Target Star</span>
-                    <span className="font-extrabold text-white text-sm">{selectedMatch.targetActorName}</span>
-                    <span className="text-[10px] text-slate-500 font-mono block">ID: {selectedMatch.targetActorId}</span>
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-cinema-card border border-cinema-border">
+                    <img
+                      src={getTmdbImageUrl(selectedMatch.targetActorImage)}
+                      alt={selectedMatch.targetActorName}
+                      className="h-12 w-12 rounded-full object-cover border border-gold shrink-0"
+                    />
+                    <div>
+                      <span className="text-[10px] text-slate-400 font-bold block uppercase">Target Star</span>
+                      <span className="font-extrabold text-white text-sm">{selectedMatch.targetActorName}</span>
+                      <span className="text-[10px] text-slate-500 font-mono block">ID: {selectedMatch.targetActorId}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
 
               <div className="grid grid-cols-3 gap-3 pt-2">
                 <div className="p-2.5 rounded-xl bg-cinema-card text-center border border-cinema-border">

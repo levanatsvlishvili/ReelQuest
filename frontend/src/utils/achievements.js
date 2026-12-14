@@ -47,6 +47,9 @@ export const GAME_MODE_FILTERS = [
   { id: 'six-degrees', label: 'Beat Otara' },
   { id: 'frame-sleuth', label: 'Frame Sleuth' },
   { id: 'timecode', label: 'Timecode' },
+  { id: 'cinemoji', label: 'CineMoji' },
+  { id: 'top10-rating', label: 'IMDb Top 10' },
+  { id: 'top10-year', label: 'Year Top 10' },
   { id: 'spotle', label: 'Spotle' },
   { id: 'box-office', label: 'Box Office' },
   { id: 'duels', label: '1v1 Duels' },
@@ -534,6 +537,86 @@ export const ACHIEVEMENTS = [
     maxProgress: 1,
     checkProgress: (stats, history) => (history.some((m) => m.gameMode === 'timecode' && m.won && m.hops === 1) ? 1 : 0)
   },
+  {
+    id: 'emoji_first_decode',
+    gameMode: 'cinemoji',
+    title: 'Storyboard Reader',
+    description: 'Decode your first CineMoji daily or archive emoji film puzzle.',
+    tier: 'bronze',
+    icon: 'Smile',
+    maxProgress: 1,
+    checkProgress: (stats, history) => (history.some((m) => m.gameMode === 'cinemoji' && m.won) ? 1 : 0)
+  },
+  {
+    id: 'emoji_sharp_reader',
+    gameMode: 'cinemoji',
+    title: 'Pictogram Cinephile',
+    description: 'Solve 5 CineMoji puzzles within the first 3 attempts.',
+    tier: 'silver',
+    icon: 'Target',
+    maxProgress: 5,
+    checkProgress: (stats, history) => Math.min(5, history.filter((m) => m.gameMode === 'cinemoji' && m.won && (m.hops || 6) <= 3).length)
+  },
+  {
+    id: 'emoji_grand_curator',
+    gameMode: 'cinemoji',
+    title: 'Emoji Storyboard Auteur',
+    description: 'Win 10 CineMoji daily or archive film challenges.',
+    tier: 'gold',
+    icon: 'Trophy',
+    maxProgress: 10,
+    checkProgress: (stats, history) => Math.min(10, history.filter((m) => m.gameMode === 'cinemoji' && m.won).length)
+  },
+  {
+    id: 'emoji_opening_pair',
+    gameMode: 'cinemoji',
+    title: 'Two-Emoji Savant',
+    description: 'Identify a CineMoji film on Attempt 1 using only the opening 2 story emojis.',
+    tier: 'diamond',
+    icon: 'Sparkles',
+    maxProgress: 1,
+    checkProgress: (stats, history) => (history.some((m) => m.gameMode === 'cinemoji' && m.won && m.hops === 1) ? 1 : 0)
+  },
+  {
+    id: 'top10_rating_first',
+    gameMode: 'top10-rating',
+    title: 'Critics’ Consensus',
+    description: 'Order all 10 films from highest to lowest IMDb rating.',
+    tier: 'bronze',
+    icon: 'Award',
+    maxProgress: 1,
+    checkProgress: (stats, history) => (history.some((m) => m.gameMode === 'top10-rating' && m.won) ? 1 : 0)
+  },
+  {
+    id: 'top10_rating_oracle',
+    gameMode: 'top10-rating',
+    title: 'First-Take Ranker',
+    description: 'Lock all 10 IMDb ratings in exact order on Attempt 1.',
+    tier: 'diamond',
+    icon: 'Crown',
+    maxProgress: 1,
+    checkProgress: (stats, history) => (history.some((m) => m.gameMode === 'top10-rating' && m.won && m.hops === 1) ? 1 : 0)
+  },
+  {
+    id: 'top10_year_first',
+    gameMode: 'top10-year',
+    title: 'Cinema Historian',
+    description: 'Order all 10 films from newest to oldest release year.',
+    tier: 'bronze',
+    icon: 'Clock',
+    maxProgress: 1,
+    checkProgress: (stats, history) => (history.some((m) => m.gameMode === 'top10-year' && m.won) ? 1 : 0)
+  },
+  {
+    id: 'top10_year_master',
+    gameMode: 'top10-year',
+    title: 'Chronology Savant',
+    description: 'Solve 5 Release Year Top 10 challenges.',
+    tier: 'gold',
+    icon: 'Trophy',
+    maxProgress: 5,
+    checkProgress: (stats, history) => Math.min(5, history.filter((m) => m.gameMode === 'top10-year' && m.won).length)
+  },
 
   // UPCOMING GAMES (Extensible Stubs)
   {
@@ -606,7 +689,7 @@ export function evaluateAchievements(userId, user, stats = {}, matchHistory = []
   if (persist && totalGamesCount === 0) {
     let pruned = false;
     for (const key of Object.keys(updatedUnlocked)) {
-      if (key.startsWith('otara_') || key.startsWith('duel_') || key.startsWith('spotle_') || key.startsWith('frame_') || key.startsWith('bo_') || key.startsWith('meta_streak') || key.startsWith('meta_veteran')) {
+      if (key.startsWith('otara_') || key.startsWith('duel_') || key.startsWith('spotle_') || key.startsWith('frame_') || key.startsWith('tc_') || key.startsWith('emoji_') || key.startsWith('top10_') || key.startsWith('bo_') || key.startsWith('meta_streak') || key.startsWith('meta_veteran')) {
         delete updatedUnlocked[key];
         delete storedUnlocked[key];
         pruned = true;
@@ -634,7 +717,7 @@ export function evaluateAchievements(userId, user, stats = {}, matchHistory = []
       }
     }
 
-    const requiresGames = ach.gameMode === 'six-degrees' || ach.gameMode === 'duels' || ach.gameMode === 'spotle' || ach.gameMode === 'frame-sleuth' || ach.gameMode === 'timecode' || ach.gameMode === 'box-office' || ach.id.includes('streak') || ach.id.includes('veteran');
+    const requiresGames = ach.gameMode === 'six-degrees' || ach.gameMode === 'duels' || ach.gameMode === 'spotle' || ach.gameMode === 'frame-sleuth' || ach.gameMode === 'timecode' || ach.gameMode === 'cinemoji' || ach.gameMode === 'top10-rating' || ach.gameMode === 'top10-year' || ach.gameMode === 'box-office' || ach.id.includes('streak') || ach.id.includes('veteran');
     let isNowUnlocked = false;
 
     if (ach.isComingSoon) {
