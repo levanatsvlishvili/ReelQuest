@@ -1065,8 +1065,8 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
       )}
 
       {showResultModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-lg rounded-2xl border border-white/15 bg-cinema-card p-6 shadow-2xl space-y-5 text-white max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none animate-fade-in">
+          <div className="pointer-events-auto w-full max-w-2xl rounded-2xl border-2 border-gold/45 bg-cinema-card p-5 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.92)] space-y-4 text-white">
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
               <div className="flex items-center gap-2.5">
                 <div

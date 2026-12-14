@@ -48,6 +48,8 @@ export function TopTenGameView({ mode = 'top10-rating', onSelectGame }) {
   const [timerSeconds, setTimerSeconds] = useState(0);
   const [selectedSlot, setSelectedSlot] = useState(null);
   const [draggedSlot, setDraggedSlot] = useState(null);
+  const [dragOverSlot, setDragOverSlot] = useState(null);
+  const [justSwapped, setJustSwapped] = useState([]);
   const [viewTrueOrder, setViewTrueOrder] = useState(false);
   const [showResultModal, setShowResultModal] = useState(false);
   const [showArchiveModal, setShowArchiveModal] = useState(false);
@@ -59,6 +61,8 @@ export function TopTenGameView({ mode = 'top10-rating', onSelectGame }) {
   useEffect(() => {
     setSelectedSlot(null);
     setDraggedSlot(null);
+    setDragOverSlot(null);
+    setJustSwapped([]);
     setViewTrueOrder(false);
     setCopiedShare(false);
 
@@ -220,6 +224,8 @@ export function TopTenGameView({ mode = 'top10-rating', onSelectGame }) {
     [nextOrder[idxA], nextOrder[idxB]] = [nextOrder[idxB], nextOrder[idxA]];
     setOrder(nextOrder);
     setSelectedSlot(null);
+    setJustSwapped([idxA, idxB]);
+    setTimeout(() => setJustSwapped([]), 320);
     persistSession(nextOrder, lockedIds, attempts, 'PLAYING', false);
   };
 
@@ -325,7 +331,7 @@ export function TopTenGameView({ mode = 'top10-rating', onSelectGame }) {
   const formattedTimer = `${String(Math.floor(timerSeconds / 60)).padStart(2, '0')}:${String(timerSeconds % 60).padStart(2, '0')}`;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4 pb-8 animate-fade-in">
+    <div className="mx-auto max-w-6xl space-y-3 pb-4 animate-fade-in">
       <DailyDateNavigator
         currentDate={activeDate}
         onSelectDate={(newDate) => {
@@ -438,11 +444,14 @@ export function TopTenGameView({ mode = 'top10-rating', onSelectGame }) {
           )}
         </div>
 
-        <div className="space-y-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 md:grid-flow-col md:grid-rows-5 gap-2">
           {displayedList.map((movie, idx) => {
             const isLocked = gameStatus === 'PLAYING' && lockedSet.has(movie.id);
             const isExactNow = movie.correctRank === idx + 1;
             const isSelected = selectedSlot === idx;
+            const isDragging = draggedSlot === idx;
+            const isDragTarget = dragOverSlot === idx && draggedSlot !== null && draggedSlot !== idx && !isLocked;
+            const wasJustSwapped = justSwapped.includes(idx);
             const lastStatus = lastAttempt?.statuses?.[idx];
             const showValue = gameStatus !== 'PLAYING' || isLocked;
 
@@ -450,29 +459,57 @@ export function TopTenGameView({ mode = 'top10-rating', onSelectGame }) {
               <div
                 key={movie.id}
                 draggable={gameStatus === 'PLAYING' && !isLocked}
-                onDragStart={() => setDraggedSlot(idx)}
-                onDragOver={(e) => {
-                  if (gameStatus === 'PLAYING' && !isLocked) e.preventDefault();
+                onDragStart={(e) => {
+                  setDraggedSlot(idx);
+                  if (e.dataTransfer) {
+                    e.dataTransfer.effectAllowed = 'move';
+                  }
                 }}
-                onDrop={() => {
+                onDragEnter={(e) => {
+                  if (gameStatus === 'PLAYING' && !isLocked && draggedSlot !== null && draggedSlot !== idx) {
+                    e.preventDefault();
+                    setDragOverSlot(idx);
+                  }
+                }}
+                onDragOver={(e) => {
+                  if (gameStatus === 'PLAYING' && !isLocked) {
+                    e.preventDefault();
+                    if (dragOverSlot !== idx) setDragOverSlot(idx);
+                  }
+                }}
+                onDragLeave={() => {
+                  if (dragOverSlot === idx) setDragOverSlot(null);
+                }}
+                onDrop={(e) => {
+                  e.preventDefault();
                   if (draggedSlot !== null && draggedSlot !== idx) {
                     swapSlots(draggedSlot, idx);
                   }
                   setDraggedSlot(null);
+                  setDragOverSlot(null);
                 }}
-                onDragEnd={() => setDraggedSlot(null)}
+                onDragEnd={() => {
+                  setDraggedSlot(null);
+                  setDragOverSlot(null);
+                }}
                 onClick={() => handleRowClick(idx)}
-                className={`flex items-center justify-between gap-2.5 rounded-xl border p-2.5 sm:px-3.5 transition-all select-none ${
+                className={`flex items-center justify-between gap-2 rounded-xl border p-2 sm:px-3 transition-all duration-200 select-none ${
                   isLocked || (gameStatus !== 'PLAYING' && isExactNow)
                     ? 'border-emerald-500/45 bg-emerald-500/[0.08]'
                     : gameStatus !== 'PLAYING'
                       ? 'border-rose-500/30 bg-rose-500/[0.05]'
-                      : isSelected
-                        ? 'border-gold bg-gold/15 shadow-gold-glow cursor-pointer'
-                        : 'border-white/[0.09] bg-cinema-card/85 hover:border-gold/40 cursor-pointer'
+                      : isDragging
+                        ? 'opacity-45 scale-[0.98] border-dashed border-gold/60 bg-gold/10 cursor-grabbing'
+                        : isDragTarget
+                          ? 'scale-[1.02] border-gold bg-gold/15 shadow-gold-glow'
+                          : isSelected
+                            ? 'border-gold bg-gold/15 shadow-gold-glow cursor-pointer'
+                            : wasJustSwapped
+                              ? 'animate-tile-pop border-emerald-400/60 bg-cinema-card cursor-grab'
+                              : 'border-white/[0.09] bg-cinema-card/85 hover:border-gold/40 cursor-grab active:cursor-grabbing'
                 }`}
               >
-                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+                <div className="flex items-center gap-2 min-w-0 flex-1">
                   {gameStatus === 'PLAYING' && !isLocked ? (
                     <GripVertical className="h-4 w-4 text-slate-500 shrink-0 hidden sm:block" />
                   ) : (
@@ -489,24 +526,24 @@ export function TopTenGameView({ mode = 'top10-rating', onSelectGame }) {
                     #{idx + 1}
                   </span>
 
-                  <div className="h-11 w-8 shrink-0 overflow-hidden rounded-md border border-white/10 bg-black/50">
+                  <div className="h-10 w-7 shrink-0 overflow-hidden rounded-md border border-white/10 bg-black/50">
                     {movie.posterPath ? (
                       <img
                         src={getTmdbImageUrl(movie.posterPath)}
                         alt={movie.title}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover pointer-events-none"
                         loading="lazy"
                       />
                     ) : (
-                      <Film className="h-full w-full p-1.5 text-cinema-muted" />
+                      <Film className="h-full w-full p-1 text-cinema-muted" />
                     )}
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <h4 className="truncate text-xs sm:text-sm font-bold text-white">
+                    <h4 className="truncate text-xs sm:text-[13px] font-bold text-white">
                       {movie.title}
                     </h4>
-                    <div className="flex items-center gap-2 text-[11px] text-cinema-muted truncate">
+                    <div className="flex items-center gap-1.5 text-[10px] text-cinema-muted truncate">
                       <span>{movie.director}</span>
                       {movie.genres?.[0] && <span>• {movie.genres[0]}</span>}
                     </div>
@@ -628,8 +665,8 @@ export function TopTenGameView({ mode = 'top10-rating', onSelectGame }) {
       </div>
 
       {showResultModal && gameStatus !== 'PLAYING' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-md rounded-2xl border border-gold/40 bg-gradient-to-b from-cinema-card via-cinema-surface to-cinema-black p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none animate-fade-in">
+          <div className="pointer-events-auto relative w-full max-w-2xl rounded-2xl border-2 border-gold/50 bg-gradient-to-b from-cinema-card via-cinema-surface to-cinema-black p-6 shadow-[0_24px_80px_rgba(0,0,0,0.92)] space-y-4">
             <button
               type="button"
               onClick={() => setShowResultModal(false)}

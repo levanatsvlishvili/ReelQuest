@@ -976,8 +976,8 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
       </div>
 
       {showResultModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-4 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-lg rounded-3xl border-2 border-gold/60 bg-gradient-to-b from-cinema-card via-cinema-surface to-cinema-black p-6 sm:p-8 shadow-2xl text-center space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 pointer-events-none animate-fade-in">
+          <div className="pointer-events-auto relative w-full max-w-2xl rounded-3xl border-2 border-gold/60 bg-gradient-to-b from-cinema-card via-cinema-surface to-cinema-black p-5 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.92)] text-center space-y-4">
             <button
               onClick={() => setShowResultModal(false)}
               className="absolute right-4 top-4 rounded-lg p-1.5 text-cinema-muted hover:bg-cinema-border hover:text-white transition"

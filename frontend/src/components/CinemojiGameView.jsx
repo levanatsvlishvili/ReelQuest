@@ -857,8 +857,8 @@ export function CinemojiGameView({ onSelectGame, onOpenLeaderboard }) {
       )}
 
       {showResultModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-xl rounded-2xl border border-white/15 bg-cinema-card p-6 shadow-2xl space-y-5 text-white max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none animate-fade-in">
+          <div className="pointer-events-auto w-full max-w-4xl rounded-2xl border-2 border-gold/45 bg-cinema-card p-5 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.92)] space-y-4 text-white">
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
               <div className="flex items-center gap-2.5">
                 <div
@@ -895,46 +895,48 @@ export function CinemojiGameView({ onSelectGame, onOpenLeaderboard }) {
               </button>
             </div>
 
-            <div className="flex items-start gap-3.5 rounded-xl border border-white/[0.08] bg-cinema-surface p-3.5">
-              <img
-                src={getTmdbImageUrl(targetMovie.posterPath)}
-                alt={targetMovie.title}
-                className="h-28 w-20 rounded-lg object-cover border border-white/10 shrink-0"
-              />
-              <div className="min-w-0 space-y-1">
-                <h4 className="text-base font-extrabold text-white leading-tight">
-                  {targetMovie.title}
-                </h4>
-                <div className="flex items-center gap-2 text-xs text-cinema-muted">
-                  <span>{targetMovie.year}</span>
-                  <span>•</span>
-                  <span className="text-gold font-bold">★ {targetMovie.rating}</span>
-                </div>
-                <p className="text-xs text-slate-300">
-                  Directed by <strong className="text-white">{targetMovie.director}</strong>
-                </p>
-                <div className="flex flex-wrap gap-1 pt-1">
-                  {(targetMovie.genres || []).map((g, gIdx) => (
-                    <span
-                      key={gIdx}
-                      className="rounded-md bg-cinema-card px-2 py-0.5 text-[11px] font-semibold text-slate-300 border border-white/[0.07]"
-                    >
-                      {g}
-                    </span>
-                  ))}
+            <div className="grid grid-cols-1 md:grid-cols-[0.9fr,1.3fr] gap-4 items-start">
+              <div className="flex items-start gap-3.5 rounded-xl border border-white/[0.08] bg-cinema-surface p-3.5">
+                <img
+                  src={getTmdbImageUrl(targetMovie.posterPath)}
+                  alt={targetMovie.title}
+                  className="h-28 w-20 rounded-lg object-cover border border-white/10 shrink-0"
+                />
+                <div className="min-w-0 space-y-1">
+                  <h4 className="text-base font-extrabold text-white leading-tight">
+                    {targetMovie.title}
+                  </h4>
+                  <div className="flex items-center gap-2 text-xs text-cinema-muted">
+                    <span>{targetMovie.year}</span>
+                    <span>•</span>
+                    <span className="text-gold font-bold">★ {targetMovie.rating}</span>
+                  </div>
+                  <p className="text-xs text-slate-300">
+                    Directed by <strong className="text-white">{targetMovie.director}</strong>
+                  </p>
+                  <div className="flex flex-wrap gap-1 pt-1">
+                    {(targetMovie.genres || []).map((g, gIdx) => (
+                      <span
+                        key={gIdx}
+                        className="rounded-md bg-cinema-card px-2 py-0.5 text-[11px] font-semibold text-slate-300 border border-white/[0.07]"
+                      >
+                        {g}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="space-y-2">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-gold block">
-                What Each Emoji Meant
-              </span>
-              <EmojiBreakdownList
-                clues={clues}
-                gameStatus={gameStatus}
-                solvedAttempt={guesses.length}
-              />
+              <div className="space-y-2">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-gold block">
+                  What Each Emoji Meant
+                </span>
+                <EmojiBreakdownList
+                  clues={clues}
+                  gameStatus={gameStatus}
+                  solvedAttempt={guesses.length}
+                />
+              </div>
             </div>
 
             <NextDailyGameBar

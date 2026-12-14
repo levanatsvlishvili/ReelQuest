@@ -303,7 +303,7 @@ export default function App() {
         isProfileActive={currentView === 'profile' && !profileUser}
       />
 
-      <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8 space-y-4">
+      <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-3 sm:py-4 sm:px-6 lg:px-8 space-y-3">
         {currentView === 'hub' ? (
           <DailyHubView
             challenge={challenge}
@@ -498,7 +498,7 @@ export default function App() {
       </main>
 
       <footer className="mt-auto border-t border-white/[0.06] bg-cinema-black py-4 text-[11px] text-slate-500">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2.5">
           <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
             <span>© 2026 ReelQuest</span>
             <span>•</span>
