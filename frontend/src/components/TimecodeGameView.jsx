@@ -1111,10 +1111,7 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
                 <FileText className="h-5 w-5" />
               </div>
               <p className="text-sm font-bold text-white">
-                Pick Your Opening Timestamp
-              </p>
-              <p className="text-xs text-cinema-muted max-w-md mx-auto leading-relaxed">
-                Choose any timestamp between <span className="font-mono text-slate-200">00:01:00</span> and <span className="font-mono text-slate-200">{formatHms(maxDurationSec)}</span> and hit <strong className="text-gold">Probe Timecode</strong> to read the screenplay scene at that moment.
+                Pick a Timestamp (<span className="font-mono text-gold">00:01:00 – {formatHms(maxDurationSec)}</span>)
               </p>
             </div>
           ) : (

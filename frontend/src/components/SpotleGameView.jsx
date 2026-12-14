@@ -606,9 +606,6 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
               <span><strong>Dark:</strong> No match</span>
             </div>
           </div>
-          <p className="text-[11px] text-cinema-muted">
-            Arrows (<strong>↑ Newer / Higher</strong> or <strong>↓ Older / Lower</strong>) guide your next guess.
-          </p>
         </div>
       )}
 
@@ -971,10 +968,7 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
           {guesses.length === 0 && (
             <div className="rounded-xl border border-dashed border-cinema-border/70 bg-cinema-card/40 p-8 text-center text-cinema-muted space-y-1">
               <p className="text-xs font-bold text-slate-300">
-                Awaiting your opening guess. Enter any movie title above!
-              </p>
-              <p className="text-[11px] text-cinema-muted">
-                Each guess will stack below with attribute clues (10 attempts remaining).
+                Awaiting your opening guess.
               </p>
             </div>
           )}

@@ -24,6 +24,7 @@ import { getSpotleMovieForDate } from '../../../frontend/src/data/spotleCuratedD
 import { getFrameSleuthMovieForDate, getFrameImageUrl } from '../../../frontend/src/data/frameSleuthMovies';
 import { getTimecodeMovieForDate } from '../../../frontend/src/data/timecodeMovies';
 import { getCinemojiMovieForDate } from '../../../frontend/src/data/cinemojiMovies';
+import { getTopTenPuzzleForDate } from '../../../frontend/src/data/topTenMovies';
 import {
   getDailyBoxOfficeMatchups,
   formatFullRevenue,
@@ -76,6 +77,8 @@ export function DailyGamesAnswers() {
   const frameSleuthMovie = useMemo(() => getFrameSleuthMovieForDate(selectedDate), [selectedDate]);
   const timecodeMovie = useMemo(() => getTimecodeMovieForDate(selectedDate), [selectedDate]);
   const cinemojiMovie = useMemo(() => getCinemojiMovieForDate(selectedDate), [selectedDate]);
+  const top10Rating = useMemo(() => getTopTenPuzzleForDate(selectedDate, 'top10-rating'), [selectedDate]);
+  const top10Year = useMemo(() => getTopTenPuzzleForDate(selectedDate, 'top10-year'), [selectedDate]);
   const boxOfficeRounds = useMemo(() => getDailyBoxOfficeMatchups(selectedDate), [selectedDate]);
 
   const quickDates = useMemo(() => {
@@ -102,6 +105,8 @@ export function DailyGamesAnswers() {
       const fs = getFrameSleuthMovieForDate(dStr);
       const tc = getTimecodeMovieForDate(dStr);
       const cm = getCinemojiMovieForDate(dStr);
+      const t10r = getTopTenPuzzleForDate(dStr, 'top10-rating');
+      const t10y = getTopTenPuzzleForDate(dStr, 'top10-year');
       const bo = getDailyBoxOfficeMatchups(dStr).map((r) =>
         r.movieB.revenue >= r.movieA.revenue ? 'H' : 'L'
       );
@@ -114,6 +119,8 @@ export function DailyGamesAnswers() {
         frameTitle: `${fs.title} (${fs.year})`,
         timecodeTitle: `${tc.title} (${tc.year})`,
         cinemojiTitle: `${openingPair} ${cm.title} (${cm.year})`,
+        top10RatingTitle: `#1 ${t10r.correctOrder[0].title} (★${t10r.correctOrder[0].rating})`,
+        top10YearTitle: `#1 ${t10y.correctOrder[0].title} (${t10y.correctOrder[0].year})`,
         boPattern: bo.join(' • ')
       });
     }
@@ -157,7 +164,7 @@ export function DailyGamesAnswers() {
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-1">
-              {formattedHeadlineDate} &bull; Inspect exact answers and puzzle details across all 6 daily games for any past, current, or future date.
+              {formattedHeadlineDate} &bull; Inspect exact answers and puzzle details across all 8 daily games for any past, current, or future date.
             </p>
           </div>
 
@@ -645,6 +652,49 @@ export function DailyGamesAnswers() {
         </div>
       </div>
 
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+          {[
+            { num: 7, title: '7. Top 10: IMDb Rating', data: top10Rating, isRating: true, border: 'border-amber-500/35', badge: 'text-amber-300 border-amber-500/40 bg-amber-500/15' },
+            { num: 8, title: '8. Top 10: Release Year', data: top10Year, isRating: false, border: 'border-sky-500/35', badge: 'text-sky-300 border-sky-500/40 bg-sky-500/15' }
+          ].map((block) => (
+            <div key={block.num} className={`rounded-2xl border ${block.border} bg-cinema-card p-5 shadow-xl space-y-4`}>
+              <div className="flex items-center justify-between border-b border-cinema-border/60 pb-3">
+                <div className="flex items-center gap-2.5">
+                  <div className={`flex h-9 w-9 items-center justify-center rounded-xl border ${block.badge}`}>
+                    {block.isRating ? <Star className="h-4 w-4" /> : <Calendar className="h-4 w-4" />}
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-extrabold text-white">{block.title}</h3>
+                    <span className="text-[11px] text-slate-400 font-mono">{selectedDate} &bull; {block.data.theme}</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(`top10_${block.num}`, block.data.correctOrder.map((m, i) => `#${i + 1} ${m.title} (${block.isRating ? m.rating : m.year})`).join('\n'))}
+                  className="flex items-center gap-1 rounded-lg border border-cinema-border bg-cinema-surface px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:border-gold/50 hover:text-gold transition"
+                >
+                  {copiedKey === `top10_${block.num}` ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                  <span>{copiedKey === `top10_${block.num}` ? 'Copied' : 'Copy Top 10'}</span>
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                {block.data.correctOrder.map((m, idx) => (
+                  <div key={m.id} className="flex items-center justify-between gap-2 rounded-lg border border-cinema-border/70 bg-[#0b0e17] px-2.5 py-1.5 text-xs">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="font-mono text-[10px] font-black text-gold w-5 shrink-0">#{idx + 1}</span>
+                      <span className="font-bold text-white truncate">{m.title}</span>
+                    </div>
+                    <span className="font-mono text-[11px] font-extrabold text-emerald-300 shrink-0">
+                      {block.isRating ? `★ ${m.rating.toFixed(1)}` : m.year}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
       <div className="rounded-2xl border border-cinema-border/80 bg-cinema-card overflow-hidden shadow-xl">
         <div className="px-5 py-4 border-b border-cinema-border/70 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -665,6 +715,8 @@ export function DailyGamesAnswers() {
                 <th className="py-3 px-4">Frame Sleuth</th>
                 <th className="py-3 px-4">Timecode</th>
                 <th className="py-3 px-4">CineMoji</th>
+                <th className="py-3 px-4">IMDb Top 10</th>
+                <th className="py-3 px-4">Year Top 10</th>
                 <th className="py-3 px-4">Box Office (R1–R5)</th>
               </tr>
             </thead>
@@ -693,6 +745,8 @@ export function DailyGamesAnswers() {
                   <td className="py-3 px-4 font-semibold text-slate-200">{row.frameTitle}</td>
                   <td className="py-3 px-4 font-semibold text-slate-200">{row.timecodeTitle}</td>
                   <td className="py-3 px-4 font-semibold text-pink-200">{row.cinemojiTitle}</td>
+                  <td className="py-3 px-4 font-semibold text-amber-200">{row.top10RatingTitle}</td>
+                  <td className="py-3 px-4 font-semibold text-sky-200">{row.top10YearTitle}</td>
                   <td className="py-3 px-4 font-mono text-[11px] font-bold text-emerald-300 whitespace-nowrap">
                     {row.boPattern}
                   </td>

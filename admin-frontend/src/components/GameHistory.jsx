@@ -19,7 +19,8 @@ import {
   Film,
   Camera,
   TrendingUp,
-  Smile
+  Smile,
+  Star
 } from 'lucide-react';
 import { fetchGameHistory, fetchUsersList, getTmdbImageUrl } from '../api/adminClient';
 
@@ -153,6 +154,8 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
             <option value="frame-sleuth">Frame Sleuth (Zoom &amp; Stills)</option>
             <option value="timecode">Timecode (Script Timeline)</option>
             <option value="cinemoji">CineMoji (7 Story Emojis)</option>
+            <option value="top10-rating">Top 10: IMDb Rating</option>
+            <option value="top10-year">Top 10: Release Year</option>
             <option value="spotle">Spotle (Movie Mystery)</option>
             <option value="box-office">Box Office Clash</option>
             <option value="duel">1v1 Live Duel</option>
@@ -295,6 +298,16 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
                             <Smile className="h-3 w-3" />
                             <span>CineMoji</span>
                           </span>
+                        ) : s.gameMode === 'top10-rating' ? (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-500/15 border border-amber-500/35 text-amber-300">
+                            <Star className="h-3 w-3" />
+                            <span>IMDb Top 10</span>
+                          </span>
+                        ) : s.gameMode === 'top10-year' ? (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-sky-500/15 border border-sky-500/35 text-sky-300">
+                            <Clock className="h-3 w-3" />
+                            <span>Year Top 10</span>
+                          </span>
                         ) : s.gameMode === 'spotle' ? (
                           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-500/15 border border-amber-500/30 text-amber-300">
                             <Film className="h-3 w-3" />
@@ -354,6 +367,15 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
                             </span>
                             <span className="text-[10px] text-slate-400">
                               ({s.hops || s.moves || '—'}/6 attempts)
+                            </span>
+                          </div>
+                        ) : (s.gameMode === 'top10-rating' || s.gameMode === 'top10-year') ? (
+                          <div className="flex items-center gap-2">
+                            <span className="font-extrabold text-white text-xs">
+                              {s.gameMode === 'top10-rating' ? '⭐' : '📅'} {s.targetMovie?.title || s.targetMovieTitle || 'Top 10 Challenge'}
+                            </span>
+                            <span className="text-[10px] text-slate-400">
+                              ({s.hops || s.moves || '—'}/3 attempts)
                             </span>
                           </div>
                         ) : s.gameMode === 'spotle' ? (
@@ -529,7 +551,11 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
                         ? 'Timecode (Script Timeline)'
                         : selectedMatch.gameMode === 'cinemoji'
                           ? 'CineMoji (7 Story Emojis)'
-                          : selectedMatch.gameMode === 'spotle'
+                          : selectedMatch.gameMode === 'top10-rating'
+                            ? 'Top 10: IMDb Rating'
+                            : selectedMatch.gameMode === 'top10-year'
+                              ? 'Top 10: Release Year'
+                              : selectedMatch.gameMode === 'spotle'
                         ? 'Spotle (Movie Mystery)'
                         : selectedMatch.gameMode === 'duel'
                           ? '1v1 Live Duel'
@@ -538,6 +564,8 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
               </div>
 
               {(selectedMatch.gameMode === 'cinemoji' ||
+                selectedMatch.gameMode === 'top10-rating' ||
+                selectedMatch.gameMode === 'top10-year' ||
                 selectedMatch.gameMode === 'spotle' ||
                 selectedMatch.gameMode === 'frame-sleuth' ||
                 selectedMatch.gameMode === 'timecode' ||

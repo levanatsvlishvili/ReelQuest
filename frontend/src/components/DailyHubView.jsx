@@ -11,7 +11,9 @@ import {
   TrendingUp,
   GitFork,
   Clock,
-  Smile
+  Smile,
+  Star,
+  Calendar
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { calculateGameStreak } from '../api/auth';
@@ -31,7 +33,9 @@ const MODE_ICONS = {
   timecode: Clock,
   cinemoji: Smile,
   spotle: Film,
-  'box-office': TrendingUp
+  'box-office': TrendingUp,
+  'top10-rating': Star,
+  'top10-year': Calendar
 };
 
 export function DailyHubView({
@@ -67,7 +71,9 @@ export function DailyHubView({
     calculateGameStreak('timecode', user?.id, todayStr),
     calculateGameStreak('cinemoji', user?.id, todayStr),
     calculateGameStreak('spotle', user?.id, todayStr),
-    calculateGameStreak('box-office', user?.id, todayStr)
+    calculateGameStreak('box-office', user?.id, todayStr),
+    calculateGameStreak('top10-rating', user?.id, todayStr),
+    calculateGameStreak('top10-year', user?.id, todayStr)
   );
 
   return (
@@ -80,7 +86,7 @@ export function DailyHubView({
           Today&apos;s Cinema Reel
         </h1>
         <p className="text-sm text-cinema-muted max-w-lg mx-auto">
-          Six quick daily movie challenges. Play solo, keep your streak alive, or duel a friend.
+          Eight daily movie challenges. Play solo, keep your streak alive, or duel a friend.
         </p>
 
         <div className="pt-2 flex items-center justify-center">
@@ -136,7 +142,7 @@ export function DailyHubView({
                     <h2 className="text-lg font-extrabold text-white tracking-tight">
                       {game.name}
                     </h2>
-                    {game.id === 'cinemoji' && (
+                    {(game.id === 'top10-rating' || game.id === 'top10-year') && (
                       <span className="rounded-full bg-gold/15 border border-gold/30 px-2 py-0.5 text-[10px] font-extrabold text-gold uppercase tracking-wider">
                         New
                       </span>

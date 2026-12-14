@@ -16,7 +16,9 @@ import {
   Sparkles,
   Info,
   Clock,
-  Smile
+  Smile,
+  Star,
+  Calendar
 } from 'lucide-react';
 
 export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
@@ -30,6 +32,8 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
     { id: 'frame-sleuth', label: 'Frame Sleuth', icon: Image },
     { id: 'timecode', label: 'Timecode', icon: Clock },
     { id: 'cinemoji', label: 'CineMoji', icon: Smile },
+    { id: 'top10-rating', label: 'IMDb Top 10', icon: Star },
+    { id: 'top10-year', label: 'Year Top 10', icon: Calendar },
     { id: 'spotle', label: 'Spotle', icon: Search },
     { id: 'box-office', label: 'Box Office Clash', icon: TrendingUp },
     { id: 'progression', label: 'XP & Streaks', icon: Award }
@@ -250,6 +254,54 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
                     <ChevronRight className="h-3 w-3" />
                   </span>
                 </div>
+
+                <div
+                  onClick={() => setActiveTab('top10-rating')}
+                  className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-2 cursor-pointer hover:border-gold/50 transition group"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                        <Star className="h-4 w-4" />
+                      </div>
+                      <span className="font-bold text-white group-hover:text-amber-300 transition">Top 10: IMDb</span>
+                    </div>
+                    <span className="rounded bg-cinema-card px-2 py-0.5 text-[10px] text-cinema-muted font-mono">
+                      3 Attempts
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted leading-relaxed">
+                    Rank 10 curated films from highest (#1) to lowest (#10) IMDb rating. Exact slots lock in green.
+                  </p>
+                  <span className="text-[10px] font-bold text-amber-300 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                    <span>Read detailed rules</span>
+                    <ChevronRight className="h-3 w-3" />
+                  </span>
+                </div>
+
+                <div
+                  onClick={() => setActiveTab('top10-year')}
+                  className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-2 cursor-pointer hover:border-gold/50 transition group"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                        <Calendar className="h-4 w-4" />
+                      </div>
+                      <span className="font-bold text-white group-hover:text-sky-300 transition">Top 10: Release</span>
+                    </div>
+                    <span className="rounded bg-cinema-card px-2 py-0.5 text-[10px] text-cinema-muted font-mono">
+                      3 Attempts
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted leading-relaxed">
+                    Order 10 curated films from newest (#1) to oldest (#10) release year across 3 attempts.
+                  </p>
+                  <span className="text-[10px] font-bold text-sky-300 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                    <span>Read detailed rules</span>
+                    <ChevronRight className="h-3 w-3" />
+                  </span>
+                </div>
               </div>
 
               <div className="rounded-xl border border-cinema-border/70 bg-cinema-surface/40 p-3 flex items-center justify-between text-[11px] text-cinema-muted">
@@ -465,6 +517,51 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
                   </div>
                   <p className="text-[11px] text-cinema-muted pl-7 leading-relaxed">
                     Once the round concludes, every single emoji (#1 through #7) is revealed alongside its exact plot and scene meaning!
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {(activeTab === 'top10-rating' || activeTab === 'top10-year') && (
+            <div className="space-y-4">
+              <div className={`rounded-2xl border p-4 ${
+                activeTab === 'top10-rating'
+                  ? 'border-amber-500/30 bg-amber-500/10'
+                  : 'border-sky-500/30 bg-sky-500/10'
+              }`}>
+                <strong className={`font-bold uppercase tracking-wider block mb-1 ${
+                  activeTab === 'top10-rating' ? 'text-amber-300' : 'text-sky-300'
+                }`}>
+                  {activeTab === 'top10-rating'
+                    ? '⭐ Objective: Rank 10 Films by IMDb Rating'
+                    : '📅 Objective: Order 10 Films by Release Year'}
+                </strong>
+                <p className="text-xs text-slate-200 leading-relaxed">
+                  {activeTab === 'top10-rating'
+                    ? 'Arrange all 10 curated films in descending order from highest IMDb rating (#1) to lowest (#10) within 3 attempts.'
+                    : 'Arrange all 10 curated films in descending order from newest release year (#1) to oldest (#10) within 3 attempts.'}
+                </p>
+              </div>
+
+              <div className="space-y-2.5">
+                <div className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-white">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold/20 text-gold text-[11px]">1</span>
+                    <span>Reorder by Drag, Swap, or Arrows</span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted pl-7 leading-relaxed">
+                    Drag cards, tap two cards to swap them, or use the ↑/↓ buttons on each row.
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-white">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold/20 text-gold text-[11px]">2</span>
+                    <span>Exact Ranks Lock Green</span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted pl-7 leading-relaxed">
+                    Submitting an attempt locks every film placed in its exact rank and reveals its true value, while misplaced films show whether they belong higher or lower.
                   </p>
                 </div>
               </div>

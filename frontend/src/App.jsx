@@ -22,6 +22,7 @@ import { SpotleGameView } from './components/SpotleGameView';
 import { FrameSleuthGameView } from './components/FrameSleuthGameView';
 import { TimecodeGameView } from './components/TimecodeGameView';
 import { CinemojiGameView } from './components/CinemojiGameView';
+import { TopTenGameView } from './components/TopTenGameView';
 import { BoxOfficeClashView } from './components/BoxOfficeClashView';
 import { CheckoutSuccessModal } from './components/CheckoutSuccessModal';
 import { useAuth } from './context/AuthContext';
@@ -59,6 +60,12 @@ function parseRouteFromLocation() {
   }
   if (path === '/cinemoji') {
     return { view: 'game', mode: 'cinemoji', duel: false, profileTab: 'overview', targetUserId: null };
+  }
+  if (path === '/top-10-rating') {
+    return { view: 'game', mode: 'top10-rating', duel: false, profileTab: 'overview', targetUserId: null };
+  }
+  if (path === '/top-10-year') {
+    return { view: 'game', mode: 'top10-year', duel: false, profileTab: 'overview', targetUserId: null };
   }
   if (path === '/box-office') {
     return { view: 'game', mode: 'box-office', duel: false, profileTab: 'overview', targetUserId: null };
@@ -167,6 +174,10 @@ export default function App() {
       targetPath = '/timecode';
     } else if (activeMode === 'cinemoji') {
       targetPath = '/cinemoji';
+    } else if (activeMode === 'top10-rating') {
+      targetPath = '/top-10-rating';
+    } else if (activeMode === 'top10-year') {
+      targetPath = '/top-10-year';
     } else if (activeMode === 'box-office') {
       targetPath = '/box-office';
     } else if (activeMode === 'custom-path') {
@@ -373,6 +384,11 @@ export default function App() {
             onOpenAuth={() => setIsAuthOpen(true)}
             onSelectGame={navigateToGame}
             onOpenLeaderboard={openLeaderboardView}
+          />
+        ) : (activeMode === 'top10-rating' || activeMode === 'top10-year') ? (
+          <TopTenGameView
+            mode={activeMode}
+            onSelectGame={navigateToGame}
           />
         ) : activeMode === 'box-office' ? (
           <BoxOfficeClashView

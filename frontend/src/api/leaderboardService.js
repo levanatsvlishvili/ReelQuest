@@ -13,6 +13,9 @@ function getMetricLabel(gameMode) {
       return 'Probes';
     case 'cinemoji':
       return 'Attempts';
+    case 'top10-rating':
+    case 'top10-year':
+      return 'Attempts';
     case 'box-office':
       return 'Score / Streak';
     case 'global-xp':
@@ -43,6 +46,9 @@ function formatMetricValue(item, gameMode, scope) {
   }
   if (gameMode === 'cinemoji') {
     return `Attempt ${hops}`;
+  }
+  if (gameMode === 'top10-rating' || gameMode === 'top10-year') {
+    return `Attempt ${hops}/3`;
   }
   if (gameMode === 'box-office') {
     return `${hops}/5 Correct`;
@@ -138,6 +144,8 @@ export async function syncLocalScoresToBackend(currentUser) {
     const framePrefix = `reelquest_framesleuth_user_${uid}_`;
     const timecodePrefix = `reelquest_timecode_user_${uid}_`;
     const cinemojiPrefix = `reelquest_cinemoji_user_${uid}_`;
+    const topRatingPrefix = `reelquest_top10_rating_user_${uid}_`;
+    const topYearPrefix = `reelquest_top10_year_user_${uid}_`;
     const boPrefix = `reelquest_bo_daily_user_${uid}_`;
 
     for (let i = 0; i < localStorage.length; i++) {
@@ -186,6 +194,16 @@ export async function syncLocalScoresToBackend(currentUser) {
           const dur = parsed.timerSeconds || 30;
           const score = Math.max(160, 1000 - (hops - 1) * 140);
           addCandidate('cinemoji', dateStr, hops, score, dur);
+        }
+      } else if (k.startsWith(topRatingPrefix) || k.startsWith(topYearPrefix)) {
+        const isRating = k.startsWith(topRatingPrefix);
+        const dateStr = k.slice((isRating ? topRatingPrefix : topYearPrefix).length);
+        const parsed = JSON.parse(localStorage.getItem(k) || 'null');
+        if (parsed && parsed.status === 'WON' && Array.isArray(parsed.attempts) && parsed.attempts.length > 0) {
+          const hops = parsed.attempts.length;
+          const dur = parsed.timerSeconds || 40;
+          const score = Math.max(600, 1000 - (hops - 1) * 200);
+          addCandidate(isRating ? 'top10-rating' : 'top10-year', dateStr, hops, score, dur);
         }
       } else if (k.startsWith(boPrefix)) {
         const dateStr = k.slice(boPrefix.length);
@@ -450,7 +468,9 @@ export async function fetchMultiGameLeaderboard(gameMode = 'six-degrees', scope 
               ? Math.max(120, 1000 - (h - 1) * 140 - (m.usedHint ? 150 : 0))
               : gameMode === 'cinemoji'
                 ? Math.max(160, 1000 - (h - 1) * 140)
-                : gameMode === 'box-office'
+                : (gameMode === 'top10-rating' || gameMode === 'top10-year')
+                  ? Math.max(600, 1000 - (h - 1) * 200)
+                  : gameMode === 'box-office'
               ? (m.boxOfficeScore ?? h) * 200
               : Math.max(100, 10000 - Math.max(0, h - 1) * 1200 - Math.min(d * 20, 4000));
       };

@@ -42,7 +42,7 @@ export function Sidebar({ currentTab, onSelectTab, mobileOpen, onCloseMobile }) 
       id: 'daily-answers',
       label: 'Daily Games & Answers',
       icon: Sparkles,
-      badge: '6 Games'
+      badge: '8 Games'
     },
     {
       id: 'scheduler',

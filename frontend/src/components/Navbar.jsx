@@ -95,7 +95,7 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-white/[0.07] bg-cinema-black/90 backdrop-blur-md">
-      <div className="mx-auto flex h-14 sm:h-[60px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 sm:h-[60px] max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         <a
           href="/"
           onClick={(e) => {
@@ -124,7 +124,7 @@ export function Navbar({
               e.preventDefault();
               handleLogoClick();
             }}
-            className={`relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition whitespace-nowrap ${
+            className={`relative flex items-center gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold transition whitespace-nowrap ${
               currentView === 'hub'
                 ? 'bg-white/[0.06] text-white'
                 : 'text-cinema-muted hover:text-white hover:bg-white/[0.04]'
@@ -149,7 +149,7 @@ export function Navbar({
                   e.preventDefault();
                   onSelectGame?.(game.id);
                 }}
-                className={`relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition whitespace-nowrap ${
+                className={`relative flex items-center gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold transition whitespace-nowrap ${
                   active
                     ? 'bg-white/[0.06] text-white'
                     : 'text-cinema-muted hover:text-white hover:bg-white/[0.04]'

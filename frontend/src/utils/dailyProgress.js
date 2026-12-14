@@ -43,6 +43,20 @@ export const DAILY_GAMES = [
     name: 'Box Office Clash',
     shortName: 'Box Office',
     tagline: 'Guess which blockbuster grossed more worldwide across 5 rounds.'
+  },
+  {
+    id: 'top10-rating',
+    path: '/top-10-rating',
+    name: 'Top 10: IMDb',
+    shortName: 'IMDb Top 10',
+    tagline: 'Rank 10 curated films from highest to lowest IMDb rating.'
+  },
+  {
+    id: 'top10-year',
+    path: '/top-10-year',
+    name: 'Top 10: Release',
+    shortName: 'Year Top 10',
+    tagline: 'Order 10 curated films from newest to oldest release year.'
   }
 ];
 
@@ -81,7 +95,9 @@ export function getDailyGamesStatus(userId = null, todayStr = new Date().toISOSt
     timecode: { done: false, won: false, started: false, summary: null },
     cinemoji: { done: false, won: false, started: false, summary: null },
     spotle: { done: false, won: false, started: false, summary: null },
-    'box-office': { done: false, won: false, started: false, summary: null }
+    'box-office': { done: false, won: false, started: false, summary: null },
+    'top10-rating': { done: false, won: false, started: false, summary: null },
+    'top10-year': { done: false, won: false, started: false, summary: null }
   };
 
   if (typeof window === 'undefined') return status;
@@ -172,6 +188,21 @@ export function getDailyGamesStatus(userId = null, todayStr = new Date().toISOSt
     };
   }
 
+  for (const topMode of ['top10-rating', 'top10-year']) {
+    const prefix = topMode === 'top10-rating' ? 'reelquest_top10_rating' : 'reelquest_top10_year';
+    const topSession = safeParse(getScopedGameKey(prefix, todayStr, userId));
+    if (topSession && (topSession.status === 'WON' || topSession.status === 'LOST')) {
+      const won = topSession.status === 'WON';
+      const count = Array.isArray(topSession.attempts) ? topSession.attempts.length : 1;
+      status[topMode] = {
+        done: true,
+        won,
+        started: true,
+        summary: won ? `Attempt ${count}/3` : `${topSession.exactCount || 0}/10 Exact`
+      };
+    }
+  }
+
   if (userId && !String(userId).startsWith('guest')) {
     const history = getStoredMatchHistory(userId);
     for (const m of history) {
@@ -192,7 +223,9 @@ export function getDailyGamesStatus(userId = null, todayStr = new Date().toISOSt
                 ? (m.won ? `Solved in ${m.hops || 1}/10` : 'Completed')
                 : mode === 'box-office'
                   ? `Score ${m.boxOfficeScore ?? m.hops ?? 0}/5`
-                  : (m.won ? `Solved in ${m.hops || 2} hops` : 'Completed')
+                  : (mode === 'top10-rating' || mode === 'top10-year')
+                    ? (m.won ? `Attempt ${m.hops || 1}/3` : 'Completed')
+                    : (m.won ? `Solved in ${m.hops || 2} hops` : 'Completed')
         };
       }
     }

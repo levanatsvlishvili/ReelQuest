@@ -19,7 +19,7 @@ import confetti from 'canvas-confetti';
 import { useAuth } from '../context/AuthContext';
 import { getTmdbImageUrl } from '../api/client';
 import { saveDetailedMatch, getStoredMatchHistory } from '../api/matchHistory';
-import { recordLeaderboardScore } from '../api/leaderboardService';
+import { recordScoreToLeaderboard } from '../api/leaderboardService';
 import { CINEMOJI_MOVIES, getCinemojiMovieForDate } from '../data/cinemojiMovies';
 import { SPOTLE_MOVIES } from '../data/spotleMovies';
 import { CinemojiArchiveModal } from './CinemojiArchiveModal';
@@ -273,7 +273,7 @@ export function CinemojiGameView({ onSelectGame, onOpenLeaderboard }) {
     });
 
     if (won && user?.id) {
-      recordLeaderboardScore('cinemoji', {
+      recordScoreToLeaderboard('cinemoji', {
         userId: user.id,
         username: user.username,
         isPro: user.isPro,
@@ -556,12 +556,6 @@ export function CinemojiGameView({ onSelectGame, onOpenLeaderboard }) {
             );
           })}
         </div>
-
-        <p className="text-center text-xs text-cinema-muted">
-          {gameStatus === 'PLAYING'
-            ? 'Emojis follow the film’s key scenes and story pillars from left to right. Every wrong guess or skip unlocks the next emoji.'
-            : 'Scroll below to read the exact scene meaning behind all 7 emojis.'}
-        </p>
       </div>
 
       {gameStatus === 'PLAYING' ? (

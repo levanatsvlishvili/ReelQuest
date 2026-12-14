@@ -21,6 +21,7 @@ import {
   Camera,
   TrendingUp,
   Smile,
+  Star,
   Shield,
   ShieldCheck,
   Save,
@@ -77,6 +78,7 @@ const ICON_COMPONENTS = {
   Camera,
   TrendingUp,
   Smile,
+  Star,
   ShieldCheck
 };
 
@@ -255,6 +257,8 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
       { id: 'frame-sleuth', label: 'Frame Sleuth', streak: calculateGameStreak('frame-sleuth', profileUser.id, todayStr, historyArg), accent: 'text-violet-300 border-violet-500/30 bg-violet-500/10' },
       { id: 'timecode', label: 'Timecode', streak: calculateGameStreak('timecode', profileUser.id, todayStr, historyArg), accent: 'text-amber-300 border-amber-500/30 bg-amber-500/10' },
       { id: 'cinemoji', label: 'CineMoji', streak: calculateGameStreak('cinemoji', profileUser.id, todayStr, historyArg), accent: 'text-pink-300 border-pink-500/30 bg-pink-500/10' },
+      { id: 'top10-rating', label: 'IMDb Top 10', streak: calculateGameStreak('top10-rating', profileUser.id, todayStr, historyArg), accent: 'text-amber-300 border-amber-500/30 bg-amber-500/10' },
+      { id: 'top10-year', label: 'Year Top 10', streak: calculateGameStreak('top10-year', profileUser.id, todayStr, historyArg), accent: 'text-sky-300 border-sky-500/30 bg-sky-500/10' },
       { id: 'spotle', label: 'Spotle', streak: calculateGameStreak('spotle', profileUser.id, todayStr, historyArg), accent: 'text-cyan-300 border-cyan-500/30 bg-cyan-500/10' },
       { id: 'box-office', label: 'Box Office', streak: calculateGameStreak('box-office', profileUser.id, todayStr, historyArg), accent: 'text-emerald-300 border-emerald-500/30 bg-emerald-500/10' }
     ];
@@ -299,6 +303,8 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
       if (historyFilter === 'frame-sleuth') return m.gameMode === 'frame-sleuth';
       if (historyFilter === 'timecode') return m.gameMode === 'timecode';
       if (historyFilter === 'cinemoji') return m.gameMode === 'cinemoji';
+      if (historyFilter === 'top10-rating') return m.gameMode === 'top10-rating';
+      if (historyFilter === 'top10-year') return m.gameMode === 'top10-year';
       if (historyFilter === 'box-office') return m.gameMode === 'box-office';
       if (historyFilter === 'archive') return m.gameMode === 'six-degrees' && (m.subMode === 'archive' || m.subMode === 'custom');
       if (historyFilter === 'duels') return m.gameMode === 'duels';
@@ -814,6 +820,10 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                               <Clock className="h-4 w-4 text-amber-300" />
                             ) : m.gameMode === 'cinemoji' ? (
                               <Smile className="h-4 w-4 text-pink-300" />
+                            ) : m.gameMode === 'top10-rating' ? (
+                              <Star className="h-4 w-4 text-amber-300" />
+                            ) : m.gameMode === 'top10-year' ? (
+                              <Calendar className="h-4 w-4 text-sky-300" />
                             ) : m.gameMode === 'box-office' ? (
                               <TrendingUp className="h-4 w-4 text-emerald-400" />
                             ) : (
@@ -830,6 +840,10 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                                 ? (m.targetMovie?.title ? `Timecode: ${m.targetMovie.title}` : `Timecode Daily (${m.hops || 1}/6 probes)`)
                                 : m.gameMode === 'cinemoji'
                                 ? (m.targetMovie?.title ? `CineMoji: ${m.targetMovie.title}` : `CineMoji Daily (${m.hops || 1}/6 attempts)`)
+                                : m.gameMode === 'top10-rating'
+                                ? (m.targetMovie?.title ? `IMDb Top 10: ${m.targetMovie.title}` : `IMDb Top 10 (${m.hops || 1}/3 attempts)`)
+                                : m.gameMode === 'top10-year'
+                                ? (m.targetMovie?.title ? `Year Top 10: ${m.targetMovie.title}` : `Year Top 10 (${m.hops || 1}/3 attempts)`)
                                 : m.gameMode === 'box-office'
                                 ? `Box Office Clash (${m.boxOfficeScore ?? m.hops ?? 0}/5)`
                                 : (m.startActor?.name && m.targetActor?.name
@@ -1002,6 +1016,8 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                 { id: 'frame-sleuth', label: 'Frame Sleuth' },
                 { id: 'timecode', label: 'Timecode' },
                 { id: 'cinemoji', label: 'CineMoji' },
+                { id: 'top10-rating', label: 'IMDb Top 10' },
+                { id: 'top10-year', label: 'Year Top 10' },
                 { id: 'spotle', label: 'Spotle' },
                 { id: 'box-office', label: 'Box Office Clash' },
                 { id: 'duels', label: '1v1 Duels' },
@@ -1034,6 +1050,8 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                 const isFrameSleuth = m.gameMode === 'frame-sleuth';
                 const isTimecode = m.gameMode === 'timecode';
                 const isCinemoji = m.gameMode === 'cinemoji';
+                const isTop10Rating = m.gameMode === 'top10-rating';
+                const isTop10Year = m.gameMode === 'top10-year';
                 const isBoxOffice = m.gameMode === 'box-office';
                 const isDuel = m.gameMode === 'duels';
                 const isArchive = m.subMode === 'archive' || m.subMode === 'custom';
@@ -1068,6 +1086,16 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                           <span className="flex items-center gap-1 rounded-full bg-pink-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-pink-300 border border-pink-500/30">
                             <Smile className="h-3 w-3 text-pink-300" />
                             CINEMOJI {m.subMode === 'archive' ? 'ARCHIVE' : 'DAILY'}
+                          </span>
+                        ) : isTop10Rating ? (
+                          <span className="flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-300 border border-amber-500/30">
+                            <Star className="h-3 w-3 text-amber-300" />
+                            IMDB TOP 10 {m.subMode === 'archive' ? 'ARCHIVE' : 'DAILY'}
+                          </span>
+                        ) : isTop10Year ? (
+                          <span className="flex items-center gap-1 rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-sky-300 border border-sky-500/30">
+                            <Calendar className="h-3 w-3 text-sky-300" />
+                            YEAR TOP 10 {m.subMode === 'archive' ? 'ARCHIVE' : 'DAILY'}
                           </span>
                         ) : isSpotle ? (
                           <span className="flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-300 border border-amber-500/30">
@@ -1126,7 +1154,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                           </span>
                         </div>
                       </div>
-                    ) : (isSpotle || isFrameSleuth || isTimecode || isCinemoji) ? (
+                    ) : (isSpotle || isFrameSleuth || isTimecode || isCinemoji || isTop10Rating || isTop10Year) ? (
                       <div className="mt-3 flex items-center justify-between gap-3 bg-cinema-black/40 rounded-xl p-3 border border-cinema-border/30">
                         <div className="flex items-center gap-3 min-w-0">
                           {m.targetMovie?.posterPath ? (
@@ -1141,16 +1169,18 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                                 ? 'bg-violet-500/20 border-violet-500/30 text-violet-400'
                                 : isCinemoji
                                   ? 'bg-pink-500/20 border-pink-500/30 text-pink-300'
-                                  : 'bg-amber-500/20 border-amber-500/30 text-gold'
+                                  : isTop10Year
+                                    ? 'bg-sky-500/20 border-sky-500/30 text-sky-300'
+                                    : 'bg-amber-500/20 border-amber-500/30 text-gold'
                             }`}>
-                              {isFrameSleuth ? <Camera className="h-5 w-5" /> : isTimecode ? <Clock className="h-5 w-5" /> : isCinemoji ? <Smile className="h-5 w-5" /> : <Film className="h-5 w-5" />}
+                              {isFrameSleuth ? <Camera className="h-5 w-5" /> : isTimecode ? <Clock className="h-5 w-5" /> : isCinemoji ? <Smile className="h-5 w-5" /> : isTop10Rating ? <Star className="h-5 w-5" /> : isTop10Year ? <Calendar className="h-5 w-5" /> : <Film className="h-5 w-5" />}
                             </div>
                           )}
                           <div className="min-w-0">
                             <h4 className="text-xs font-bold text-white truncate">
                               {m.targetMovie?.title
                                 ? `${m.targetMovie.title} ${m.targetMovie.year ? `(${m.targetMovie.year})` : ''}`
-                                : (isFrameSleuth ? 'Daily 6-Frame Mystery' : isTimecode ? 'Daily Timecode Script' : isCinemoji ? 'Daily Emoji Storyboard' : 'Daily Mystery Film')}
+                                : (isFrameSleuth ? 'Daily 6-Frame Mystery' : isTimecode ? 'Daily Timecode Script' : isCinemoji ? 'Daily Emoji Storyboard' : isTop10Rating ? 'IMDb Top 10' : isTop10Year ? 'Release Year Top 10' : 'Daily Mystery Film')}
                             </h4>
                             {m.targetMovie?.director ? (
                               <span className="text-[11px] text-cinema-muted truncate block">
@@ -1166,14 +1196,16 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
 
                         <div className="text-right shrink-0">
                           <span className="text-[11px] uppercase font-bold text-cinema-muted block">
-                            {isFrameSleuth ? 'Frames' : isTimecode ? 'Probes' : isCinemoji ? 'Attempts' : 'Guesses'}
+                            {isFrameSleuth ? 'Frames' : isTimecode ? 'Probes' : (isCinemoji || isTop10Rating || isTop10Year) ? 'Attempts' : 'Guesses'}
                           </span>
                           <span className="text-xs font-black text-gold">
                             {isFrameSleuth
                               ? `${m.framesUsed || m.hops || 1}/6`
-                              : (isTimecode || isCinemoji)
-                                ? `${m.hops || 1}/6`
-                                : `${m.hops || 1}/10`}
+                              : (isTop10Rating || isTop10Year)
+                                ? `${m.hops || 1}/3`
+                                : (isTimecode || isCinemoji)
+                                  ? `${m.hops || 1}/6`
+                                  : `${m.hops || 1}/10`}
                           </span>
                         </div>
                       </div>
