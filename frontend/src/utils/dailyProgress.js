@@ -7,56 +7,56 @@ export const DAILY_GAMES = [
     path: '/beat-otara',
     name: 'Beat Otara',
     shortName: 'Beat Otara',
-    tagline: 'Connect two mystery Hollywood stars in the fewest film hops.'
+    tagline: 'Link two mystery stars through shared movies in fewer hops than Otara.'
   },
   {
     id: 'frame-sleuth',
     path: '/frame-sleuth',
     name: 'Frame Sleuth',
     shortName: 'Frame Sleuth',
-    tagline: 'Identify today’s mystery film across 6 progressive camera zoom-outs.'
+    tagline: 'Can you name the movie from one zoomed-in camera shot?'
   },
   {
     id: 'timecode',
     path: '/timecode',
     name: 'Timecode',
     shortName: 'Timecode',
-    tagline: 'Dial any timestamp to read that scene’s dialogue and deduce the film.'
+    tagline: 'Jump to any minute of the screenplay and catch the dialogue!'
   },
   {
     id: 'cinemoji',
     path: '/cinemoji',
     name: 'CineMoji',
     shortName: 'CineMoji',
-    tagline: 'Decode today’s secret film across 7 progressive story emojis.'
+    tagline: 'Crack the movie plot from a trail of scene emojis.'
   },
   {
     id: 'spotle',
     path: '/spotle',
     name: 'Spotle',
     shortName: 'Spotle',
-    tagline: 'Deduce the secret movie in 10 guesses using attribute clues.'
+    tagline: 'Guess the mystery film using director, cast, and year clues.'
   },
   {
     id: 'box-office',
     path: '/box-office',
     name: 'Box Office Clash',
     shortName: 'Box Office',
-    tagline: 'Guess which blockbuster grossed more worldwide across 5 rounds.'
+    tagline: 'Which blockbuster earned more at the worldwide box office?'
   },
   {
     id: 'top10-rating',
     path: '/top-10-rating',
     name: 'Top 10: IMDb',
     shortName: 'IMDb Top 10',
-    tagline: 'Rank 10 curated films from highest to lowest IMDb rating.'
+    tagline: 'Put 10 iconic movies in order from highest rated to lowest.'
   },
   {
     id: 'top10-year',
     path: '/top-10-year',
     name: 'Top 10: Release',
     shortName: 'Year Top 10',
-    tagline: 'Order 10 curated films from newest to oldest release year.'
+    tagline: 'Sort 10 classics from newest premiere to oldest.'
   }
 ];
 

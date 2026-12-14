@@ -186,7 +186,7 @@ export function LeaderboardView({
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-5 animate-fade-in pb-10">
+    <div className="mx-auto max-w-6xl space-y-5 animate-fade-in pb-10">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
@@ -248,8 +248,8 @@ export function LeaderboardView({
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-cinema-surface p-1 overflow-x-auto scrollbar-none max-w-full">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1 rounded-xl border border-white/[0.08] bg-cinema-surface p-1">
           {GAME_MODES.map((mode) => {
             const Icon = mode.icon;
             const isSelected = selectedGameMode === mode.id;
