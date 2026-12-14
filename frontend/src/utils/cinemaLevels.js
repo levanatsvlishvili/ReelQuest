@@ -138,6 +138,10 @@ export function calculateCinemaLevel(stats = {}, matchHistory = []) {
         xp += 90;
         if (!m.usedHint) xp += 60;
         if (m.hops === 1) xp += 90;
+      } else if (m.gameMode === 'cinemoji') {
+        xp += 85;
+        if (m.hops === 1) xp += 105;
+        else if (m.hops && m.hops <= 3) xp += 45;
       } else if (m.gameMode === 'box-office') {
         xp += 25 * Math.min(10, m.hops || 1);
         if (m.subMode === 'daily' && m.hops === 5) xp += 100;

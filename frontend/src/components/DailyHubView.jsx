@@ -10,7 +10,8 @@ import {
   Film,
   TrendingUp,
   GitFork,
-  Clock
+  Clock,
+  Smile
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { calculateGameStreak } from '../api/auth';
@@ -28,6 +29,7 @@ const MODE_ICONS = {
   'six-degrees': GitFork,
   'frame-sleuth': Camera,
   timecode: Clock,
+  cinemoji: Smile,
   spotle: Film,
   'box-office': TrendingUp
 };
@@ -63,6 +65,7 @@ export function DailyHubView({
     calculateGameStreak('six-degrees', user?.id, todayStr),
     calculateGameStreak('frame-sleuth', user?.id, todayStr),
     calculateGameStreak('timecode', user?.id, todayStr),
+    calculateGameStreak('cinemoji', user?.id, todayStr),
     calculateGameStreak('spotle', user?.id, todayStr),
     calculateGameStreak('box-office', user?.id, todayStr)
   );
@@ -77,7 +80,7 @@ export function DailyHubView({
           Today&apos;s Cinema Reel
         </h1>
         <p className="text-sm text-cinema-muted max-w-lg mx-auto">
-          Five quick daily movie challenges. Play solo, keep your streak alive, or duel a friend.
+          Six quick daily movie challenges. Play solo, keep your streak alive, or duel a friend.
         </p>
 
         <div className="pt-2 flex items-center justify-center">
@@ -116,7 +119,7 @@ export function DailyHubView({
               key={game.id}
               className={`group relative flex flex-col justify-between rounded-2xl border p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 ${
                 isOtara
-                  ? 'md:col-span-2 border-gold/30 bg-gradient-to-br from-gold/[0.06] via-cinema-surface to-cinema-surface hover:border-gold/50'
+                  ? 'border-gold/30 bg-gradient-to-br from-gold/[0.06] via-cinema-surface to-cinema-surface hover:border-gold/50'
                   : 'border-white/[0.08] bg-cinema-surface hover:border-white/20'
               }`}
             >
@@ -133,7 +136,7 @@ export function DailyHubView({
                     <h2 className="text-lg font-extrabold text-white tracking-tight">
                       {game.name}
                     </h2>
-                    {game.id === 'timecode' && (
+                    {game.id === 'cinemoji' && (
                       <span className="rounded-full bg-gold/15 border border-gold/30 px-2 py-0.5 text-[10px] font-extrabold text-gold uppercase tracking-wider">
                         New
                       </span>
@@ -216,7 +219,9 @@ export function DailyHubView({
                         ? 'Smart 3.8× → 1.0× camera zoom'
                         : game.id === 'timecode'
                           ? '6 timestamp probes'
-                          : 'Daily 5-Round + Endless'}
+                          : game.id === 'cinemoji'
+                            ? '7 story emojis + breakdown'
+                            : 'Daily 5-Round + Endless'}
                   </span>
                 )}
 

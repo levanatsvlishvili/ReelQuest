@@ -21,6 +21,7 @@ import { OtaraHintModal } from './components/OtaraHintModal';
 import { SpotleGameView } from './components/SpotleGameView';
 import { FrameSleuthGameView } from './components/FrameSleuthGameView';
 import { TimecodeGameView } from './components/TimecodeGameView';
+import { CinemojiGameView } from './components/CinemojiGameView';
 import { BoxOfficeClashView } from './components/BoxOfficeClashView';
 import { CheckoutSuccessModal } from './components/CheckoutSuccessModal';
 import { useAuth } from './context/AuthContext';
@@ -55,6 +56,9 @@ function parseRouteFromLocation() {
   }
   if (path === '/timecode') {
     return { view: 'game', mode: 'timecode', duel: false, profileTab: 'overview', targetUserId: null };
+  }
+  if (path === '/cinemoji') {
+    return { view: 'game', mode: 'cinemoji', duel: false, profileTab: 'overview', targetUserId: null };
   }
   if (path === '/box-office') {
     return { view: 'game', mode: 'box-office', duel: false, profileTab: 'overview', targetUserId: null };
@@ -161,6 +165,8 @@ export default function App() {
       targetPath = '/frame-sleuth';
     } else if (activeMode === 'timecode') {
       targetPath = '/timecode';
+    } else if (activeMode === 'cinemoji') {
+      targetPath = '/cinemoji';
     } else if (activeMode === 'box-office') {
       targetPath = '/box-office';
     } else if (activeMode === 'custom-path') {
@@ -319,7 +325,7 @@ export default function App() {
             onSelectDate={(d) => loadDateChallenge(d)}
             onOpenAuth={() => setIsAuthOpen(true)}
             onPlayChallenge={(d, mode) => {
-              if (mode && ['six-degrees', 'spotle', 'frame-sleuth', 'timecode', 'box-office'].includes(mode)) {
+              if (mode && ['six-degrees', 'spotle', 'frame-sleuth', 'timecode', 'cinemoji', 'box-office'].includes(mode)) {
                 setActiveMode(mode);
                 setIsDuelMode(false);
               }
@@ -356,6 +362,13 @@ export default function App() {
           />
         ) : activeMode === 'timecode' ? (
           <TimecodeGameView
+            onOpenPro={() => setIsProModalOpen(true)}
+            onOpenAuth={() => setIsAuthOpen(true)}
+            onSelectGame={navigateToGame}
+            onOpenLeaderboard={openLeaderboardView}
+          />
+        ) : activeMode === 'cinemoji' ? (
+          <CinemojiGameView
             onOpenPro={() => setIsProModalOpen(true)}
             onOpenAuth={() => setIsAuthOpen(true)}
             onSelectGame={navigateToGame}

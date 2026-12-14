@@ -20,7 +20,9 @@ import {
   Calendar,
   Camera,
   TrendingUp,
+  Smile,
   Shield,
+  ShieldCheck,
   Save,
   CheckCircle2,
   Edit3,
@@ -73,7 +75,9 @@ const ICON_COMPONENTS = {
   Flame,
   Award,
   Camera,
-  TrendingUp
+  TrendingUp,
+  Smile,
+  ShieldCheck
 };
 
 export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialTabRequest = null }) {
@@ -250,6 +254,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
       { id: 'six-degrees', label: 'Beat Otara', streak: calculateGameStreak('six-degrees', profileUser.id, todayStr, historyArg), accent: 'text-gold border-gold/30 bg-gold/10' },
       { id: 'frame-sleuth', label: 'Frame Sleuth', streak: calculateGameStreak('frame-sleuth', profileUser.id, todayStr, historyArg), accent: 'text-violet-300 border-violet-500/30 bg-violet-500/10' },
       { id: 'timecode', label: 'Timecode', streak: calculateGameStreak('timecode', profileUser.id, todayStr, historyArg), accent: 'text-amber-300 border-amber-500/30 bg-amber-500/10' },
+      { id: 'cinemoji', label: 'CineMoji', streak: calculateGameStreak('cinemoji', profileUser.id, todayStr, historyArg), accent: 'text-pink-300 border-pink-500/30 bg-pink-500/10' },
       { id: 'spotle', label: 'Spotle', streak: calculateGameStreak('spotle', profileUser.id, todayStr, historyArg), accent: 'text-cyan-300 border-cyan-500/30 bg-cyan-500/10' },
       { id: 'box-office', label: 'Box Office', streak: calculateGameStreak('box-office', profileUser.id, todayStr, historyArg), accent: 'text-emerald-300 border-emerald-500/30 bg-emerald-500/10' }
     ];
@@ -293,6 +298,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
       if (historyFilter === 'spotle') return m.gameMode === 'spotle';
       if (historyFilter === 'frame-sleuth') return m.gameMode === 'frame-sleuth';
       if (historyFilter === 'timecode') return m.gameMode === 'timecode';
+      if (historyFilter === 'cinemoji') return m.gameMode === 'cinemoji';
       if (historyFilter === 'box-office') return m.gameMode === 'box-office';
       if (historyFilter === 'archive') return m.gameMode === 'six-degrees' && (m.subMode === 'archive' || m.subMode === 'custom');
       if (historyFilter === 'duels') return m.gameMode === 'duels';
@@ -806,6 +812,8 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                               <Camera className="h-4 w-4 text-violet-400" />
                             ) : m.gameMode === 'timecode' ? (
                               <Clock className="h-4 w-4 text-amber-300" />
+                            ) : m.gameMode === 'cinemoji' ? (
+                              <Smile className="h-4 w-4 text-pink-300" />
                             ) : m.gameMode === 'box-office' ? (
                               <TrendingUp className="h-4 w-4 text-emerald-400" />
                             ) : (
@@ -820,6 +828,8 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                                 ? (m.targetMovie?.title ? `Frame Sleuth: ${m.targetMovie.title}` : `Frame Sleuth Daily (${m.framesUsed || m.hops || 1}/6 frames)`)
                                 : m.gameMode === 'timecode'
                                 ? (m.targetMovie?.title ? `Timecode: ${m.targetMovie.title}` : `Timecode Daily (${m.hops || 1}/6 probes)`)
+                                : m.gameMode === 'cinemoji'
+                                ? (m.targetMovie?.title ? `CineMoji: ${m.targetMovie.title}` : `CineMoji Daily (${m.hops || 1}/6 attempts)`)
                                 : m.gameMode === 'box-office'
                                 ? `Box Office Clash (${m.boxOfficeScore ?? m.hops ?? 0}/5)`
                                 : (m.startActor?.name && m.targetActor?.name
@@ -991,6 +1001,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                 { id: 'daily', label: 'Beat Otara Daily' },
                 { id: 'frame-sleuth', label: 'Frame Sleuth' },
                 { id: 'timecode', label: 'Timecode' },
+                { id: 'cinemoji', label: 'CineMoji' },
                 { id: 'spotle', label: 'Spotle' },
                 { id: 'box-office', label: 'Box Office Clash' },
                 { id: 'duels', label: '1v1 Duels' },
@@ -1022,6 +1033,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                 const isSpotle = m.gameMode === 'spotle';
                 const isFrameSleuth = m.gameMode === 'frame-sleuth';
                 const isTimecode = m.gameMode === 'timecode';
+                const isCinemoji = m.gameMode === 'cinemoji';
                 const isBoxOffice = m.gameMode === 'box-office';
                 const isDuel = m.gameMode === 'duels';
                 const isArchive = m.subMode === 'archive' || m.subMode === 'custom';
@@ -1051,6 +1063,11 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                           <span className="flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-gold border border-gold/30">
                             <Clock className="h-3 w-3 text-gold" />
                             TIMECODE {m.subMode === 'archive' ? 'ARCHIVE' : 'DAILY'}
+                          </span>
+                        ) : isCinemoji ? (
+                          <span className="flex items-center gap-1 rounded-full bg-pink-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-pink-300 border border-pink-500/30">
+                            <Smile className="h-3 w-3 text-pink-300" />
+                            CINEMOJI {m.subMode === 'archive' ? 'ARCHIVE' : 'DAILY'}
                           </span>
                         ) : isSpotle ? (
                           <span className="flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-300 border border-amber-500/30">
@@ -1109,7 +1126,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                           </span>
                         </div>
                       </div>
-                    ) : (isSpotle || isFrameSleuth || isTimecode) ? (
+                    ) : (isSpotle || isFrameSleuth || isTimecode || isCinemoji) ? (
                       <div className="mt-3 flex items-center justify-between gap-3 bg-cinema-black/40 rounded-xl p-3 border border-cinema-border/30">
                         <div className="flex items-center gap-3 min-w-0">
                           {m.targetMovie?.posterPath ? (
@@ -1122,16 +1139,18 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                             <div className={`flex h-10 w-10 items-center justify-center rounded-xl border shrink-0 ${
                               isFrameSleuth
                                 ? 'bg-violet-500/20 border-violet-500/30 text-violet-400'
-                                : 'bg-amber-500/20 border-amber-500/30 text-gold'
+                                : isCinemoji
+                                  ? 'bg-pink-500/20 border-pink-500/30 text-pink-300'
+                                  : 'bg-amber-500/20 border-amber-500/30 text-gold'
                             }`}>
-                              {isFrameSleuth ? <Camera className="h-5 w-5" /> : isTimecode ? <Clock className="h-5 w-5" /> : <Film className="h-5 w-5" />}
+                              {isFrameSleuth ? <Camera className="h-5 w-5" /> : isTimecode ? <Clock className="h-5 w-5" /> : isCinemoji ? <Smile className="h-5 w-5" /> : <Film className="h-5 w-5" />}
                             </div>
                           )}
                           <div className="min-w-0">
                             <h4 className="text-xs font-bold text-white truncate">
                               {m.targetMovie?.title
                                 ? `${m.targetMovie.title} ${m.targetMovie.year ? `(${m.targetMovie.year})` : ''}`
-                                : (isFrameSleuth ? 'Daily 6-Frame Mystery' : isTimecode ? 'Daily Timecode Script' : 'Daily Mystery Film')}
+                                : (isFrameSleuth ? 'Daily 6-Frame Mystery' : isTimecode ? 'Daily Timecode Script' : isCinemoji ? 'Daily Emoji Storyboard' : 'Daily Mystery Film')}
                             </h4>
                             {m.targetMovie?.director ? (
                               <span className="text-[11px] text-cinema-muted truncate block">
@@ -1147,12 +1166,12 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
 
                         <div className="text-right shrink-0">
                           <span className="text-[11px] uppercase font-bold text-cinema-muted block">
-                            {isFrameSleuth ? 'Frames' : isTimecode ? 'Probes' : 'Guesses'}
+                            {isFrameSleuth ? 'Frames' : isTimecode ? 'Probes' : isCinemoji ? 'Attempts' : 'Guesses'}
                           </span>
                           <span className="text-xs font-black text-gold">
                             {isFrameSleuth
                               ? `${m.framesUsed || m.hops || 1}/6`
-                              : isTimecode
+                              : (isTimecode || isCinemoji)
                                 ? `${m.hops || 1}/6`
                                 : `${m.hops || 1}/10`}
                           </span>

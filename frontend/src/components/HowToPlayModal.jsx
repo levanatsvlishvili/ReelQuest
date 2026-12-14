@@ -15,7 +15,8 @@ import {
   ChevronRight,
   Sparkles,
   Info,
-  Clock
+  Clock,
+  Smile
 } from 'lucide-react';
 
 export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
@@ -28,6 +29,7 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
     { id: 'beat-otara', label: 'Beat Otara', icon: Zap },
     { id: 'frame-sleuth', label: 'Frame Sleuth', icon: Image },
     { id: 'timecode', label: 'Timecode', icon: Clock },
+    { id: 'cinemoji', label: 'CineMoji', icon: Smile },
     { id: 'spotle', label: 'Spotle', icon: Search },
     { id: 'box-office', label: 'Box Office Clash', icon: TrendingUp },
     { id: 'progression', label: 'XP & Streaks', icon: Award }
@@ -195,6 +197,30 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
                     Enter any exact timestamp within the film&apos;s runtime to read the screenplay dialogue spoken at that moment across 6 probes.
                   </p>
                   <span className="text-[10px] font-bold text-gold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                    <span>Read detailed rules</span>
+                    <ChevronRight className="h-3 w-3" />
+                  </span>
+                </div>
+
+                <div
+                  onClick={() => setActiveTab('cinemoji')}
+                  className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-2 cursor-pointer hover:border-gold/50 transition group"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-pink-500/20 text-pink-300 border border-pink-500/30">
+                        <Smile className="h-4 w-4" />
+                      </div>
+                      <span className="font-bold text-white group-hover:text-pink-300 transition">CineMoji</span>
+                    </div>
+                    <span className="rounded bg-cinema-card px-2 py-0.5 text-[10px] text-cinema-muted font-mono">
+                      7 Story Emojis
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted leading-relaxed">
+                    Decode the movie from a curated 7-emoji story sequence. Starts with 2 opening emojis and unlocks 1 more per attempt, plus full scene breakdowns after finishing.
+                  </p>
+                  <span className="text-[10px] font-bold text-pink-300 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                     <span>Read detailed rules</span>
                     <ChevronRight className="h-3 w-3" />
                   </span>
@@ -395,6 +421,51 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
                       </span>
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'cinemoji' && (
+            <div className="space-y-4">
+              <div className="rounded-2xl border border-pink-500/30 bg-pink-500/10 p-4">
+                <strong className="text-pink-300 font-bold uppercase tracking-wider block mb-1">
+                  😀 Objective: Decode the 7-Emoji Film Storyboard
+                </strong>
+                <p className="text-xs text-slate-200 leading-relaxed">
+                  Identify the secret movie in up to <strong>6 attempts</strong> from 7 chronologically curated story emojis representing memorable scenes, turning points, and signature elements.
+                </p>
+              </div>
+
+              <div className="space-y-2.5">
+                <div className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-white">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-pink-500/20 text-pink-300 text-[11px]">1</span>
+                    <span>2 Opening Emojis Unlocked on Attempt 1</span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted pl-7 leading-relaxed">
+                    Every puzzle begins with Emojis <strong>#1</strong> and <strong>#2</strong> already revealed so you immediately see the film&apos;s opening hook.
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-white">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-pink-500/20 text-pink-300 text-[11px]">2</span>
+                    <span>+1 Story Emoji &amp; Progressive Hints</span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted pl-7 leading-relaxed">
+                    Each wrong guess or <strong>Next Emoji</strong> skip unlocks the next story emoji up to all 7 emojis. Bonus clues unlock automatically: <strong>Era &amp; Genre</strong> (Attempt 3), <strong>Tagline</strong> (Attempt 4), <strong>Director</strong> (Attempt 5), and <strong>Lead Star</strong> (Attempt 6).
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-white">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-pink-500/20 text-pink-300 text-[11px]">3</span>
+                    <span>Full Post-Game Scene Breakdown</span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted pl-7 leading-relaxed">
+                    Once the round concludes, every single emoji (#1 through #7) is revealed alongside its exact plot and scene meaning!
+                  </p>
                 </div>
               </div>
             </div>

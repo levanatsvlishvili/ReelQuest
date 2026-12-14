@@ -116,7 +116,7 @@ export function Navbar({
           </span>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Daily Games">
+        <nav className="hidden lg:flex items-center gap-0.5" aria-label="Daily Games">
           <a
             href="/"
             onClick={(e) => {
@@ -124,7 +124,7 @@ export function Navbar({
               e.preventDefault();
               handleLogoClick();
             }}
-            className={`relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-semibold transition ${
+            className={`relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition whitespace-nowrap ${
               currentView === 'hub'
                 ? 'bg-white/[0.06] text-white'
                 : 'text-cinema-muted hover:text-white hover:bg-white/[0.04]'
@@ -133,7 +133,7 @@ export function Navbar({
             <LayoutGrid className="h-3.5 w-3.5" />
             <span>Today</span>
             {currentView === 'hub' && (
-              <span className="absolute -bottom-[14px] left-3 right-3 h-[2px] rounded-full bg-gold" />
+              <span className="absolute -bottom-[14px] left-2.5 right-2.5 h-[2px] rounded-full bg-gold" />
             )}
           </a>
 
@@ -149,7 +149,7 @@ export function Navbar({
                   e.preventDefault();
                   onSelectGame?.(game.id);
                 }}
-                className={`relative flex items-center gap-2 rounded-lg px-3 py-1.5 text-[13px] font-semibold transition ${
+                className={`relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition whitespace-nowrap ${
                   active
                     ? 'bg-white/[0.06] text-white'
                     : 'text-cinema-muted hover:text-white hover:bg-white/[0.04]'
@@ -163,7 +163,7 @@ export function Navbar({
                 />
                 <span>{game.shortName}</span>
                 {active && (
-                  <span className="absolute -bottom-[14px] left-3 right-3 h-[2px] rounded-full bg-gold" />
+                  <span className="absolute -bottom-[14px] left-2.5 right-2.5 h-[2px] rounded-full bg-gold" />
                 )}
               </a>
             );

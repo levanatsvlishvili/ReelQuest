@@ -48,7 +48,9 @@ export function NextDailyGameBar({ currentMode, onSelectGame, onOpenLeaderboard,
         )}
         <div className="min-w-0">
           <span className="text-[11px] font-bold uppercase tracking-wider text-gold block leading-tight">
-            {nextGame ? `Daily Progress • ${completedCount}/4` : 'Daily Sweep • 4/4 Complete'}
+            {nextGame
+              ? `Daily Progress • ${completedCount}/${DAILY_GAMES.length}`
+              : `Daily Sweep • ${DAILY_GAMES.length}/${DAILY_GAMES.length} Complete`}
           </span>
           <p className="text-xs font-semibold text-slate-200 truncate">
             {nextGame

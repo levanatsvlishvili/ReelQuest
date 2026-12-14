@@ -11,6 +11,8 @@ function getMetricLabel(gameMode) {
       return 'Frame';
     case 'timecode':
       return 'Probes';
+    case 'cinemoji':
+      return 'Attempts';
     case 'box-office':
       return 'Score / Streak';
     case 'global-xp':
@@ -38,6 +40,9 @@ function formatMetricValue(item, gameMode, scope) {
   }
   if (gameMode === 'timecode') {
     return `Probe ${hops}`;
+  }
+  if (gameMode === 'cinemoji') {
+    return `Attempt ${hops}`;
   }
   if (gameMode === 'box-office') {
     return `${hops}/5 Correct`;
@@ -109,7 +114,9 @@ export async function syncLocalScoresToBackend(currentUser) {
           ? Math.max(50, 110 - hops * 15)
           : mode === 'timecode'
             ? Math.max(120, 1000 - (hops - 1) * 140 - (m.usedHint ? 150 : 0))
-            : mode === 'box-office'
+            : mode === 'cinemoji'
+              ? Math.max(160, 1000 - (hops - 1) * 140)
+              : mode === 'box-office'
             ? (m.boxOfficeScore ?? hops) * 200
             : Math.max(100, 10000 - Math.max(0, hops - 1) * 1200 - Math.min(dur * 20, 4000));
       addCandidate(mode, m.date, hops, score, dur, {
@@ -130,6 +137,7 @@ export async function syncLocalScoresToBackend(currentUser) {
     const spotlePrefix = `reelquest_spotle_user_${uid}_`;
     const framePrefix = `reelquest_framesleuth_user_${uid}_`;
     const timecodePrefix = `reelquest_timecode_user_${uid}_`;
+    const cinemojiPrefix = `reelquest_cinemoji_user_${uid}_`;
     const boPrefix = `reelquest_bo_daily_user_${uid}_`;
 
     for (let i = 0; i < localStorage.length; i++) {
@@ -169,6 +177,15 @@ export async function syncLocalScoresToBackend(currentUser) {
           const usedHint = Boolean(parsed.everRevealedNames);
           const score = Math.max(120, 1000 - (hops - 1) * 140 - (usedHint ? 150 : 0));
           addCandidate('timecode', dateStr, hops, score, dur, { usedHint });
+        }
+      } else if (k.startsWith(cinemojiPrefix)) {
+        const dateStr = k.slice(cinemojiPrefix.length);
+        const parsed = JSON.parse(localStorage.getItem(k) || 'null');
+        if (parsed && parsed.status === 'WON' && Array.isArray(parsed.guesses) && parsed.guesses.length > 0) {
+          const hops = parsed.guesses.length;
+          const dur = parsed.timerSeconds || 30;
+          const score = Math.max(160, 1000 - (hops - 1) * 140);
+          addCandidate('cinemoji', dateStr, hops, score, dur);
         }
       } else if (k.startsWith(boPrefix)) {
         const dateStr = k.slice(boPrefix.length);
@@ -431,7 +448,9 @@ export async function fetchMultiGameLeaderboard(gameMode = 'six-degrees', scope 
             ? Math.max(50, 110 - h * 15)
             : gameMode === 'timecode'
               ? Math.max(120, 1000 - (h - 1) * 140 - (m.usedHint ? 150 : 0))
-              : gameMode === 'box-office'
+              : gameMode === 'cinemoji'
+                ? Math.max(160, 1000 - (h - 1) * 140)
+                : gameMode === 'box-office'
               ? (m.boxOfficeScore ?? h) * 200
               : Math.max(100, 10000 - Math.max(0, h - 1) * 1200 - Math.min(d * 20, 4000));
       };

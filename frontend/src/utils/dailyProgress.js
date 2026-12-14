@@ -24,6 +24,13 @@ export const DAILY_GAMES = [
     tagline: 'Dial any timestamp to read that scene’s dialogue and deduce the film.'
   },
   {
+    id: 'cinemoji',
+    path: '/cinemoji',
+    name: 'CineMoji',
+    shortName: 'CineMoji',
+    tagline: 'Decode today’s secret film across 7 progressive story emojis.'
+  },
+  {
     id: 'spotle',
     path: '/spotle',
     name: 'Spotle',
@@ -72,6 +79,7 @@ export function getDailyGamesStatus(userId = null, todayStr = new Date().toISOSt
     'six-degrees': { done: false, won: false, started: false, summary: null },
     'frame-sleuth': { done: false, won: false, started: false, summary: null },
     timecode: { done: false, won: false, started: false, summary: null },
+    cinemoji: { done: false, won: false, started: false, summary: null },
     spotle: { done: false, won: false, started: false, summary: null },
     'box-office': { done: false, won: false, started: false, summary: null }
   };
@@ -127,6 +135,18 @@ export function getDailyGamesStatus(userId = null, todayStr = new Date().toISOSt
     };
   }
 
+  const cinemojiSession = safeParse(getScopedGameKey('reelquest_cinemoji', todayStr, userId));
+  if (cinemojiSession && (cinemojiSession.status === 'WON' || cinemojiSession.status === 'LOST')) {
+    const won = cinemojiSession.status === 'WON';
+    const count = Array.isArray(cinemojiSession.guesses) ? cinemojiSession.guesses.length : 1;
+    status.cinemoji = {
+      done: true,
+      won,
+      started: true,
+      summary: won ? `Attempt ${count}/6` : 'Missed (6/6)'
+    };
+  }
+
   const spotleSession = safeParse(getScopedGameKey('reelquest_spotle', todayStr, userId));
   if (spotleSession && (spotleSession.status === 'WON' || spotleSession.status === 'LOST')) {
     const won = spotleSession.status === 'WON';
@@ -166,7 +186,9 @@ export function getDailyGamesStatus(userId = null, todayStr = new Date().toISOSt
             ? (m.won ? `Frame ${m.framesUsed || m.hops || 1}/6` : 'Completed')
             : mode === 'timecode'
               ? (m.won ? `Probe ${m.hops || 1}/6` : 'Completed')
-              : mode === 'spotle'
+              : mode === 'cinemoji'
+                ? (m.won ? `Attempt ${m.hops || 1}/6` : 'Completed')
+                : mode === 'spotle'
                 ? (m.won ? `Solved in ${m.hops || 1}/10` : 'Completed')
                 : mode === 'box-office'
                   ? `Score ${m.boxOfficeScore ?? m.hops ?? 0}/5`

@@ -104,7 +104,7 @@ export function DashboardOverview({ onNavigateTab }) {
             onClick={() => onNavigateTab('daily-answers')}
             className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold to-amber-500 text-xs font-extrabold text-cinema-black shadow-gold-glow hover:opacity-95 transition"
           >
-            <span>All 5 Daily Answers</span>
+            <span>All 6 Daily Answers</span>
             <ArrowUpRight className="h-4 w-4" />
           </button>
           <button

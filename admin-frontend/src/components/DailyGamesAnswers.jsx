@@ -16,12 +16,14 @@ import {
   ArrowRight,
   ArrowUpCircle,
   ArrowDownCircle,
-  Sparkles
+  Sparkles,
+  Smile
 } from 'lucide-react';
 import { fetchAdminDailyOtara, getTmdbImageUrl } from '../api/adminClient';
 import { getSpotleMovieForDate } from '../../../frontend/src/data/spotleCuratedDaily';
 import { getFrameSleuthMovieForDate, getFrameImageUrl } from '../../../frontend/src/data/frameSleuthMovies';
 import { getTimecodeMovieForDate } from '../../../frontend/src/data/timecodeMovies';
+import { getCinemojiMovieForDate } from '../../../frontend/src/data/cinemojiMovies';
 import {
   getDailyBoxOfficeMatchups,
   formatFullRevenue,
@@ -73,6 +75,7 @@ export function DailyGamesAnswers() {
   const spotleMovie = useMemo(() => getSpotleMovieForDate(selectedDate), [selectedDate]);
   const frameSleuthMovie = useMemo(() => getFrameSleuthMovieForDate(selectedDate), [selectedDate]);
   const timecodeMovie = useMemo(() => getTimecodeMovieForDate(selectedDate), [selectedDate]);
+  const cinemojiMovie = useMemo(() => getCinemojiMovieForDate(selectedDate), [selectedDate]);
   const boxOfficeRounds = useMemo(() => getDailyBoxOfficeMatchups(selectedDate), [selectedDate]);
 
   const quickDates = useMemo(() => {
@@ -98,9 +101,11 @@ export function DailyGamesAnswers() {
       const sp = getSpotleMovieForDate(dStr);
       const fs = getFrameSleuthMovieForDate(dStr);
       const tc = getTimecodeMovieForDate(dStr);
+      const cm = getCinemojiMovieForDate(dStr);
       const bo = getDailyBoxOfficeMatchups(dStr).map((r) =>
         r.movieB.revenue >= r.movieA.revenue ? 'H' : 'L'
       );
+      const openingPair = (cm.clues || []).slice(0, 2).map((c) => c.emoji).join('');
       rows.push({
         dateStr: dStr,
         isToday: dStr === todayStr,
@@ -108,6 +113,7 @@ export function DailyGamesAnswers() {
         spotleTitle: `${sp.title} (${sp.year})`,
         frameTitle: `${fs.title} (${fs.year})`,
         timecodeTitle: `${tc.title} (${tc.year})`,
+        cinemojiTitle: `${openingPair} ${cm.title} (${cm.year})`,
         boPattern: bo.join(' • ')
       });
     }
@@ -151,7 +157,7 @@ export function DailyGamesAnswers() {
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-1">
-              {formattedHeadlineDate} &bull; Inspect exact answers and puzzle details across all 5 daily games for any past, current, or future date.
+              {formattedHeadlineDate} &bull; Inspect exact answers and puzzle details across all 6 daily games for any past, current, or future date.
             </p>
           </div>
 
@@ -492,6 +498,81 @@ export function DailyGamesAnswers() {
             </div>
           </div>
         </div>
+
+        <div className="rounded-2xl border border-pink-500/35 bg-cinema-card p-5 shadow-xl space-y-4 xl:col-span-2">
+          <div className="flex items-center justify-between border-b border-cinema-border/60 pb-3">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-pink-500/15 border border-pink-500/40 text-pink-300">
+                <Smile className="h-4 w-4" />
+              </div>
+              <div>
+                <h3 className="text-sm font-extrabold text-white">5. CineMoji (7 Story Emojis &amp; Scene Breakdown)</h3>
+                <span className="text-[11px] text-slate-400 font-mono">{selectedDate}</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleCopy('cinemoji', cinemojiMovie.title)}
+              className="flex items-center gap-1 rounded-lg border border-cinema-border bg-cinema-surface px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:border-gold/50 hover:text-gold transition"
+            >
+              {copiedKey === 'cinemoji' ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+              <span>{copiedKey === 'cinemoji' ? 'Copied' : 'Copy Answer'}</span>
+            </button>
+          </div>
+
+          <div className="flex flex-col lg:flex-row lg:items-start gap-4">
+            <div className="flex items-start gap-3.5 lg:w-80 shrink-0">
+              <img
+                src={getTmdbImageUrl(cinemojiMovie.posterPath)}
+                alt={cinemojiMovie.title}
+                className="h-28 w-20 rounded-xl object-cover border border-pink-500/30 shrink-0"
+              />
+              <div className="min-w-0 flex-1 space-y-1.5 text-xs">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="rounded bg-emerald-500/20 border border-emerald-500/40 px-2 py-0.5 text-[10px] font-black text-emerald-300 uppercase">
+                    Answer
+                  </span>
+                  <h4 className="text-base font-black text-white">
+                    {cinemojiMovie.title} ({cinemojiMovie.year})
+                  </h4>
+                </div>
+                <p className="text-slate-300">
+                  Dir. <strong className="text-white">{cinemojiMovie.director}</strong> &bull; ★ {cinemojiMovie.rating}
+                </p>
+                <div className="flex flex-wrap gap-1">
+                  {(cinemojiMovie.genres || []).map((g) => (
+                    <span key={g} className="rounded-md bg-cinema-surface border border-cinema-border/70 px-2 py-0.5 text-[10px] font-bold text-pink-200">
+                      {g}
+                    </span>
+                  ))}
+                </div>
+                <p className="text-[11px] text-slate-400">
+                  <strong className="text-slate-300">Opening Pair:</strong>{' '}
+                  {(cinemojiMovie.clues || []).slice(0, 2).map((c) => c.emoji).join(' ')}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-2">
+              {(cinemojiMovie.clues || []).map((clue, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl border border-cinema-border/80 bg-[#0b0e17] p-2.5 flex flex-col justify-between gap-1.5"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] font-extrabold text-pink-300">
+                      #{idx + 1} {idx < 2 ? '(Start)' : `(Att ${idx})`}
+                    </span>
+                    <span className="text-xl leading-none">{clue.emoji}</span>
+                  </div>
+                  <p className="text-[11px] text-slate-300 leading-snug">
+                    {clue.meaning}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="rounded-2xl border border-emerald-500/35 bg-cinema-card p-5 shadow-xl space-y-4">
@@ -501,7 +582,7 @@ export function DailyGamesAnswers() {
               <TrendingUp className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="text-sm font-extrabold text-white">5. Box Office Clash (All 5 Daily Rounds &amp; Winning Choices)</h3>
+              <h3 className="text-sm font-extrabold text-white">6. Box Office Clash (All 5 Daily Rounds &amp; Winning Choices)</h3>
               <span className="text-[11px] text-slate-400 font-mono">{selectedDate}</span>
             </div>
           </div>
@@ -583,6 +664,7 @@ export function DailyGamesAnswers() {
                 <th className="py-3 px-4">Spotle</th>
                 <th className="py-3 px-4">Frame Sleuth</th>
                 <th className="py-3 px-4">Timecode</th>
+                <th className="py-3 px-4">CineMoji</th>
                 <th className="py-3 px-4">Box Office (R1–R5)</th>
               </tr>
             </thead>
@@ -610,6 +692,7 @@ export function DailyGamesAnswers() {
                   <td className="py-3 px-4 font-semibold text-white">{row.spotleTitle}</td>
                   <td className="py-3 px-4 font-semibold text-slate-200">{row.frameTitle}</td>
                   <td className="py-3 px-4 font-semibold text-slate-200">{row.timecodeTitle}</td>
+                  <td className="py-3 px-4 font-semibold text-pink-200">{row.cinemojiTitle}</td>
                   <td className="py-3 px-4 font-mono text-[11px] font-bold text-emerald-300 whitespace-nowrap">
                     {row.boPattern}
                   </td>
