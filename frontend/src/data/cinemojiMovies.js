@@ -17,7 +17,7 @@ export const CINEMOJI_MOVIES = [
       "Cole Hauser",
       "Ludacris"
     ],
-    "rating": 6.5,
+    "rating": 6,
     "runtime": 108,
     "posterPath": "/6nDZExrDKIXvSAghsFKVFRVJuSf.jpg",
     "tagline": "How fast do you like it?",
@@ -69,7 +69,7 @@ export const CINEMOJI_MOVIES = [
       "Martin Sheen",
       "Nathalie Baye"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 141,
     "posterPath": "/ctjEj2xM32OvBXCq8zAdK3ZrsAj.jpg",
     "tagline": "The true story of a real fake.",
@@ -122,7 +122,7 @@ export const CINEMOJI_MOVIES = [
       "Oliver Reed",
       "Richard Harris"
     ],
-    "rating": 8.2,
+    "rating": 8.5,
     "runtime": 155,
     "posterPath": "/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg",
     "tagline": "What we do in life echoes in eternity.",
@@ -174,7 +174,7 @@ export const CINEMOJI_MOVIES = [
       "Kathy Bates",
       "Frances Fisher"
     ],
-    "rating": 7.9,
+    "rating": 8,
     "runtime": 194,
     "posterPath": "/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
     "tagline": "Nothing on earth could come between them.",
@@ -226,7 +226,7 @@ export const CINEMOJI_MOVIES = [
       "Hugo Weaving",
       "Gloria Foster"
     ],
-    "rating": 8.3,
+    "rating": 8.7,
     "runtime": 136,
     "posterPath": "/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg",
     "tagline": "Believe the unbelievable.",
@@ -279,7 +279,7 @@ export const CINEMOJI_MOVIES = [
       "Tom Hardy",
       "Elliot Page"
     ],
-    "rating": 8.4,
+    "rating": 8.8,
     "runtime": 148,
     "posterPath": "/xlaY2zyzMfkhk0HSC5VUwzoZPU1.jpg",
     "tagline": "Your mind is the scene of the crime.",
@@ -384,7 +384,7 @@ export const CINEMOJI_MOVIES = [
       "William Sadler",
       "Clancy Brown"
     ],
-    "rating": 8.7,
+    "rating": 9.3,
     "runtime": 142,
     "posterPath": "/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
     "tagline": "Fear can hold you prisoner. Hope can set you free.",
@@ -437,7 +437,7 @@ export const CINEMOJI_MOVIES = [
       "Sally Field",
       "Mykelti Williamson"
     ],
-    "rating": 8.5,
+    "rating": 8.8,
     "runtime": 142,
     "posterPath": "/saHP97rTPS5eLmrLQEcANmKrsFl.jpg",
     "tagline": "The world will never be the same once you've seen it through the eyes of Forrest Gump.",
@@ -490,7 +490,7 @@ export const CINEMOJI_MOVIES = [
       "Nathan Lane",
       "Ernie Sabella"
     ],
-    "rating": 8.3,
+    "rating": 8.5,
     "runtime": 89,
     "posterPath": "/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg",
     "tagline": "The greatest adventure of all is finding our place in the Circle of Life.",
@@ -542,7 +542,7 @@ export const CINEMOJI_MOVIES = [
       "Richard Attenborough",
       "Bob Peck"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 127,
     "posterPath": "/d9mtMGQDLANKieb9PbD3yK7xxzo.jpg",
     "tagline": "An adventure 65 million years in the making.",
@@ -594,7 +594,7 @@ export const CINEMOJI_MOVIES = [
       "John Heard",
       "Roberts Blossom"
     ],
-    "rating": 7.5,
+    "rating": 7.8,
     "runtime": 103,
     "posterPath": "/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg",
     "tagline": "A family comedy without the family.",
@@ -648,7 +648,7 @@ export const CINEMOJI_MOVIES = [
       "Brian Dennehy",
       "Peter Sohn"
     ],
-    "rating": 7.8,
+    "rating": 8.1,
     "runtime": 111,
     "posterPath": "/t3vaWRPSf6WjDSamIkKDs1iQWna.jpg",
     "tagline": "He's dying to become a chef.",
@@ -701,7 +701,7 @@ export const CINEMOJI_MOVIES = [
       "Michael Caine",
       "Maggie Gyllenhaal"
     ],
-    "rating": 8.5,
+    "rating": 9.1,
     "runtime": 152,
     "posterPath": "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
     "tagline": "Welcome to a world without rules.",
@@ -753,7 +753,7 @@ export const CINEMOJI_MOVIES = [
       "Meat Loaf",
       "Jared Leto"
     ],
-    "rating": 8.4,
+    "rating": 8.8,
     "runtime": 139,
     "posterPath": "/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg",
     "tagline": "Mischief. Mayhem. Soap.",
@@ -805,7 +805,7 @@ export const CINEMOJI_MOVIES = [
       "Robert Duvall",
       "Richard S. Castellano"
     ],
-    "rating": 8.7,
+    "rating": 9.2,
     "runtime": 175,
     "posterPath": "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
     "tagline": "An offer you can't refuse.",
@@ -858,7 +858,7 @@ export const CINEMOJI_MOVIES = [
       "Jessica Chastain",
       "Casey Affleck"
     ],
-    "rating": 8.5,
+    "rating": 8.7,
     "runtime": 169,
     "posterPath": "/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
     "tagline": "Mankind was born on Earth. It was never meant to die here.",
@@ -911,7 +911,7 @@ export const CINEMOJI_MOVIES = [
       "Willem Dafoe",
       "Geoffrey Rush"
     ],
-    "rating": 7.8,
+    "rating": 8.2,
     "runtime": 100,
     "posterPath": "/eHuGQ10FUzK1mdOY69wF5pGgEf5.jpg",
     "tagline": "There are 3.7 trillion fish in the ocean. They're looking for one.",
@@ -965,7 +965,7 @@ export const CINEMOJI_MOVIES = [
       "Bob Peterson",
       "Delroy Lindo"
     ],
-    "rating": 8,
+    "rating": 8.3,
     "runtime": 96,
     "posterPath": "/mFvoEwSfLqbcWwFsDjQebn9bzFe.jpg",
     "tagline": "Change is in the air.",
@@ -1018,7 +1018,7 @@ export const CINEMOJI_MOVIES = [
       "Lorraine Gary",
       "Murray Hamilton"
     ],
-    "rating": 7.7,
+    "rating": 8.1,
     "runtime": 124,
     "posterPath": "/lxM6kqilAdpdhqUl2biYp5frUxE.jpg",
     "tagline": "The terrifying motion picture from the terrifying No. 1 best seller.",
@@ -1071,7 +1071,7 @@ export const CINEMOJI_MOVIES = [
       "Bruce Willis",
       "Ving Rhames"
     ],
-    "rating": 8.5,
+    "rating": 8.8,
     "runtime": 154,
     "posterPath": "/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg",
     "tagline": "You won’t know the facts until you’ve seen the fiction.",
@@ -1124,7 +1124,7 @@ export const CINEMOJI_MOVIES = [
       "Lea Thompson",
       "Claudia Wells"
     ],
-    "rating": 8.3,
+    "rating": 8.5,
     "runtime": 116,
     "posterPath": "/vN5B5WgYscRGcQpVhHl6p9DDTP0.jpg",
     "tagline": "He was never in time for his classes... He wasn't in time for his dinner... Then one day... he wasn't in his time at all.",
@@ -1177,7 +1177,7 @@ export const CINEMOJI_MOVIES = [
       "Matthew McConaughey",
       "Kyle Chandler"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 180,
     "posterPath": "/kW9LmvYHAaS9iA0tHmZVq8hQYoq.jpg",
     "tagline": "Earn. Spend. Party.",
@@ -1232,7 +1232,7 @@ export const CINEMOJI_MOVIES = [
       "John Lithgow",
       "Vincent Cassel"
     ],
-    "rating": 7.8,
+    "rating": 7.9,
     "runtime": 90,
     "posterPath": "/iB64vpL3dIObOtMZgX3RqdVdQDc.jpg",
     "tagline": "The greatest fairy tale never told.",
@@ -1284,7 +1284,7 @@ export const CINEMOJI_MOVIES = [
       "James Franco",
       "Cliff Robertson"
     ],
-    "rating": 7.4,
+    "rating": 7.5,
     "runtime": 121,
     "posterPath": "/or6XJBVpcEbIkma0V9zshnbEtx4.jpg",
     "tagline": "Go for the ultimate spin.",
@@ -1388,7 +1388,7 @@ export const CINEMOJI_MOVIES = [
       "Jenifer Lewis",
       "Geoffrey Blake"
     ],
-    "rating": 7.7,
+    "rating": 7.8,
     "runtime": 143,
     "posterPath": "/7lLJgKnAicAcR5UEuo8xhSMj18w.jpg",
     "tagline": "At the edge of the world, his journey begins.",
@@ -1439,7 +1439,7 @@ export const CINEMOJI_MOVIES = [
       "Carl Weathers",
       "Burgess Meredith"
     ],
-    "rating": 7.8,
+    "rating": 8.1,
     "runtime": 120,
     "posterPath": "/raayaQ9WTUGolsYHPWc2bGonu58.jpg",
     "tagline": "His whole life was a million-to-one shot.",
@@ -1492,7 +1492,7 @@ export const CINEMOJI_MOVIES = [
       "Robert Patrick",
       "Earl Boen"
     ],
-    "rating": 8.2,
+    "rating": 8.6,
     "runtime": 137,
     "posterPath": "/jFTVD4XoWQTcg7wdyJKa8PEds5q.jpg",
     "tagline": "It's nothing personal.",
@@ -1545,7 +1545,7 @@ export const CINEMOJI_MOVIES = [
       "Melissa Benoist",
       "Austin Stowell"
     ],
-    "rating": 8.4,
+    "rating": 8.5,
     "runtime": 107,
     "posterPath": "/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
     "tagline": "Do your best, he said…",
@@ -1597,7 +1597,7 @@ export const CINEMOJI_MOVIES = [
       "Kerry Washington",
       "Samuel L. Jackson"
     ],
-    "rating": 8.2,
+    "rating": 8.5,
     "runtime": 165,
     "posterPath": "/7oWY8VDWW7thTzWh3OKYRkWUlD5.jpg",
     "tagline": "Life, liberty, and the pursuit of vengeance.",
@@ -1651,7 +1651,7 @@ export const CINEMOJI_MOVIES = [
       "Jim Varney",
       "Wallace Shawn"
     ],
-    "rating": 8,
+    "rating": 8.3,
     "runtime": 81,
     "posterPath": "/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",
     "tagline": "Hang on for the comedy that goes to infinity and beyond!",
@@ -1704,7 +1704,7 @@ export const CINEMOJI_MOVIES = [
       "Fred Willard",
       "John Ratzenberger"
     ],
-    "rating": 8.1,
+    "rating": 8.4,
     "runtime": 98,
     "posterPath": "/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg",
     "tagline": "After 700 years of doing what he was built for, he'll discover what he was meant for.",
@@ -1758,7 +1758,7 @@ export const CINEMOJI_MOVIES = [
       "Alanna Ubach",
       "Renée Victor"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 105,
     "posterPath": "/6Ryitt95xrO8KXuqRGm1fUuNwqF.jpg",
     "tagline": "The celebration of a lifetime.",
@@ -1810,7 +1810,7 @@ export const CINEMOJI_MOVIES = [
       "Bonnie Bedelia",
       "Reginald VelJohnson"
     ],
-    "rating": 7.8,
+    "rating": 8.2,
     "runtime": 132,
     "posterPath": "/7Bjd8kfmDSOzpmhySpEhkUyK2oH.jpg",
     "tagline": "40 stories of sheer adventure!",
@@ -1862,7 +1862,7 @@ export const CINEMOJI_MOVIES = [
       "Harry Dean Stanton",
       "John Hurt"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 117,
     "posterPath": "/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg",
     "tagline": "In space no one can hear you scream.",
@@ -1914,7 +1914,7 @@ export const CINEMOJI_MOVIES = [
       "Scatman Crothers",
       "Barry Nelson"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 144,
     "posterPath": "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
     "tagline": "A masterpiece of modern horror.",
@@ -1967,7 +1967,7 @@ export const CINEMOJI_MOVIES = [
       "Ted Levine",
       "Anthony Heald"
     ],
-    "rating": 8.3,
+    "rating": 8.6,
     "runtime": 119,
     "posterPath": "/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg",
     "tagline": "To enter the mind of a killer she must challenge the mind of a madman.",
@@ -2020,7 +2020,7 @@ export const CINEMOJI_MOVIES = [
       "John Cassini",
       "Peter Crombie"
     ],
-    "rating": 8.4,
+    "rating": 8.6,
     "runtime": 127,
     "posterPath": "/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg",
     "tagline": "Gluttony. Greed. Sloth. Envy. Wrath. Pride. Lust.",
@@ -2073,7 +2073,7 @@ export const CINEMOJI_MOVIES = [
       "Keira Knightley",
       "Jack Davenport"
     ],
-    "rating": 7.8,
+    "rating": 8.1,
     "runtime": 143,
     "posterPath": "/poHwCZeWzJCShH7tOjg8RIoyjcw.jpg",
     "tagline": "Prepare to be blown out of the water.",
@@ -2125,7 +2125,7 @@ export const CINEMOJI_MOVIES = [
       "Richard Harris",
       "Tom Felton"
     ],
-    "rating": 7.9,
+    "rating": 7.7,
     "runtime": 152,
     "posterPath": "/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg",
     "tagline": "Let the magic begin.",
@@ -2178,7 +2178,7 @@ export const CINEMOJI_MOVIES = [
       "Sean Astin",
       "Ian Holm"
     ],
-    "rating": 8.4,
+    "rating": 8.9,
     "runtime": 179,
     "posterPath": "/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
     "tagline": "One ring to rule them all.",
@@ -2231,7 +2231,7 @@ export const CINEMOJI_MOVIES = [
       "Stephen Lang",
       "Michelle Rodriguez"
     ],
-    "rating": 7.6,
+    "rating": 7.9,
     "runtime": 162,
     "posterPath": "/gKY6q7SjCkAU6FqvqWybDYgUKIF.jpg",
     "tagline": "Enter the world of Pandora.",
@@ -2336,7 +2336,7 @@ export const CINEMOJI_MOVIES = [
       "Robert Downey Jr.",
       "Florence Pugh"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 181,
     "posterPath": "/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
     "tagline": "The world forever changes.",
@@ -2389,7 +2389,7 @@ export const CINEMOJI_MOVIES = [
       "Ariana Greenblatt",
       "Issa Rae"
     ],
-    "rating": 6.9,
+    "rating": 6.7,
     "runtime": 114,
     "posterPath": "/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg",
     "tagline": "She's everything. He's just Ken.",
@@ -2492,7 +2492,7 @@ export const CINEMOJI_MOVIES = [
       "Justin Bartha",
       "Heather Graham"
     ],
-    "rating": 7.3,
+    "rating": 7.7,
     "runtime": 100,
     "posterPath": "/A0uS9rHR56FeBtpjVki16M5xxSW.jpg",
     "tagline": "Some guys just can't handle Vegas.",
@@ -2545,7 +2545,7 @@ export const CINEMOJI_MOVIES = [
       "Hugh Keays-Byrne",
       "Josh Helman"
     ],
-    "rating": 7.6,
+    "rating": 8.1,
     "runtime": 121,
     "posterPath": "/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg",
     "tagline": "The future belongs to the mad.",
@@ -2597,7 +2597,7 @@ export const CINEMOJI_MOVIES = [
       "Jason Momoa",
       "Stellan Skarsgård"
     ],
-    "rating": 7.8,
+    "rating": 8,
     "runtime": 155,
     "posterPath": "/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
     "tagline": "It begins.",
@@ -2650,7 +2650,7 @@ export const CINEMOJI_MOVIES = [
       "Frances Conroy",
       "Brett Cullen"
     ],
-    "rating": 8.1,
+    "rating": 8.3,
     "runtime": 122,
     "posterPath": "/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg",
     "tagline": "Put on a happy face.",
@@ -2703,7 +2703,7 @@ export const CINEMOJI_MOVIES = [
       "Bradley Whitford",
       "Caleb Landry Jones"
     ],
-    "rating": 7.6,
+    "rating": 7.8,
     "runtime": 104,
     "posterPath": "/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg",
     "tagline": "Just because you're invited, doesn't mean you're welcome.",
@@ -2756,7 +2756,7 @@ export const CINEMOJI_MOVIES = [
       "Jamie Lee Curtis",
       "Michael Shannon"
     ],
-    "rating": 7.8,
+    "rating": 7.9,
     "runtime": 131,
     "posterPath": "/pThyQovXQrw2m0s9x82twj48Jq4.jpg",
     "tagline": "Hell, any of them could have done it.",
@@ -2809,7 +2809,7 @@ export const CINEMOJI_MOVIES = [
       "Rosemarie DeWitt",
       "Finn Wittrock"
     ],
-    "rating": 7.9,
+    "rating": 8,
     "runtime": 129,
     "posterPath": "/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
     "tagline": "Here's to the fools who dream.",
@@ -2862,7 +2862,7 @@ export const CINEMOJI_MOVIES = [
       "Jeff Daniels",
       "Michael Peña"
     ],
-    "rating": 7.7,
+    "rating": 8,
     "runtime": 141,
     "posterPath": "/5BHuvQ6p9kfc091Z8RiFNhCwL4b.jpg",
     "tagline": "Bring him home.",
@@ -2915,7 +2915,7 @@ export const CINEMOJI_MOVIES = [
       "Noah Jupe",
       "Cade Woodward"
     ],
-    "rating": 7.4,
+    "rating": 7.5,
     "runtime": 91,
     "posterPath": "/nAU74GmpUk7t5iklEp3bufwDq4n.jpg",
     "tagline": "If they hear you, they hunt you.",
@@ -3021,7 +3021,7 @@ export const CINEMOJI_MOVIES = [
       "Piper Perabo",
       "Rebecca Hall"
     ],
-    "rating": 8.2,
+    "rating": 8.5,
     "runtime": 131,
     "posterPath": "/Ag2B2KHKQPukjH7WutmgnnSNurZ.jpg",
     "tagline": "Are you watching closely?",
@@ -3073,7 +3073,7 @@ export const CINEMOJI_MOVIES = [
       "Lorraine Bracco",
       "Paul Sorvino"
     ],
-    "rating": 8.5,
+    "rating": 8.7,
     "runtime": 145,
     "posterPath": "/9OkCLM73MIU2CrKZbqiT8Ln1wY2.jpg",
     "tagline": "Three decades of life in the mafia.",
@@ -3125,7 +3125,7 @@ export const CINEMOJI_MOVIES = [
       "Matt Damon",
       "Julia Roberts"
     ],
-    "rating": 7.5,
+    "rating": 7.7,
     "runtime": 116,
     "posterPath": "/hQQCdZrsHtZyR6NbKH2YyCqd2fR.jpg",
     "tagline": "Are you in or out?",
@@ -3178,7 +3178,7 @@ export const CINEMOJI_MOVIES = [
       "Judi Dench",
       "Jeffrey Wright"
     ],
-    "rating": 7.6,
+    "rating": 8,
     "runtime": 144,
     "posterPath": "/lMrxYKKhd4lqRzwUHAy5gcx9PSO.jpg",
     "tagline": "Everyone has a past. Every legend has a beginning.",
@@ -3231,7 +3231,7 @@ export const CINEMOJI_MOVIES = [
       "Gwyneth Paltrow",
       "Leslie Bibb"
     ],
-    "rating": 7.7,
+    "rating": 7.9,
     "runtime": 126,
     "posterPath": "/78lPtwv72eTNqFW9COBYI0dWDJa.jpg",
     "tagline": "Heroes aren't born. They're built.",
@@ -3284,7 +3284,7 @@ export const CINEMOJI_MOVIES = [
       "Chris Hemsworth",
       "Scarlett Johansson"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 181,
     "posterPath": "/bR8ISy1O9XQxqiy0fQFw2BX72RQ.jpg",
     "tagline": "Avenge the fallen.",
@@ -3392,7 +3392,7 @@ export const CINEMOJI_MOVIES = [
       "Spencer Fox",
       "Jason Lee"
     ],
-    "rating": 7.7,
+    "rating": 8,
     "runtime": 115,
     "posterPath": "/2LqaLgk4Z226KkgPJuiOQ58wvrm.jpg",
     "tagline": "Super strength can’t carry a family.",
@@ -3446,7 +3446,7 @@ export const CINEMOJI_MOVIES = [
       "Steve Buscemi",
       "James Coburn"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 92,
     "posterPath": "/wFSpyMsp7H0ttERbxY7Trlv8xry.jpg",
     "tagline": "It's nothing personal. It's just their job.",
@@ -3501,7 +3501,7 @@ export const CINEMOJI_MOVIES = [
       "Bill Hader",
       "Lewis Black"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 95,
     "posterPath": "/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg",
     "tagline": "Meet the little voices inside your head.",
@@ -3555,7 +3555,7 @@ export const CINEMOJI_MOVIES = [
       "Josh Gad",
       "Santino Fontana"
     ],
-    "rating": 7.2,
+    "rating": 7.4,
     "runtime": 102,
     "posterPath": "/itAKcobTYGpYT8Phwjd8c9hleTo.jpg",
     "tagline": "Who will save the day? The ice guy? The nice guy? The snow man? Or no man?",
@@ -3609,7 +3609,7 @@ export const CINEMOJI_MOVIES = [
       "Jenny Slate",
       "Nate Torrence"
     ],
-    "rating": 7.8,
+    "rating": 8,
     "runtime": 109,
     "posterPath": "/hlK0e0wAQ3VLuJcsfIYPvb4JVud.jpg",
     "tagline": "Welcome to the urban jungle.",
@@ -3664,7 +3664,7 @@ export const CINEMOJI_MOVIES = [
       "Jonathan Freeman",
       "Gilbert Gottfried"
     ],
-    "rating": 7.7,
+    "rating": 8,
     "runtime": 91,
     "posterPath": "/eLFfl7vS8dkeG1hKp5mwbm37V83.jpg",
     "tagline": "Imagine if you had three wishes, three hopes, three dreams and they all could come true.",
@@ -3718,7 +3718,7 @@ export const CINEMOJI_MOVIES = [
       "Ian McShane",
       "Seth Rogen"
     ],
-    "rating": 7.3,
+    "rating": 7.6,
     "runtime": 90,
     "posterPath": "/wWt4JYXTg5Wr3xBW2phBrMKgp3x.jpg",
     "tagline": "Prepare for awesomeness.",
@@ -3772,7 +3772,7 @@ export const CINEMOJI_MOVIES = [
       "America Ferrera",
       "Jonah Hill"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 98,
     "posterPath": "/ygGmAO60t8GyqUo9xYeYxSZAR3b.jpg",
     "tagline": "What started as fire and fury will become friendship.",
@@ -3825,7 +3825,7 @@ export const CINEMOJI_MOVIES = [
       "Takashi Naito",
       "Yasuko Sawaguchi"
     ],
-    "rating": 8.5,
+    "rating": 8.6,
     "runtime": 125,
     "posterPath": "/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
     "tagline": "Prepare to be spirited away.",
@@ -3878,7 +3878,7 @@ export const CINEMOJI_MOVIES = [
       "Michael Clarke Duncan",
       "James Cromwell"
     ],
-    "rating": 8.5,
+    "rating": 8.6,
     "runtime": 189,
     "posterPath": "/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg",
     "tagline": "Paul Edgecomb didn't believe in miracles. Until the day he met one.",
@@ -3931,7 +3931,7 @@ export const CINEMOJI_MOVIES = [
       "Barry Pepper",
       "Adam Goldberg"
     ],
-    "rating": 8.2,
+    "rating": 8.6,
     "runtime": 169,
     "posterPath": "/uqx37cS8cpHg8U35f9U5IBlrCV3.jpg",
     "tagline": "The mission is a man.",
@@ -3984,7 +3984,7 @@ export const CINEMOJI_MOVIES = [
       "Andrew Scott",
       "Richard Madden"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 119,
     "posterPath": "/iZf0KyrE25z1sage4SYFLCCrMi9.jpg",
     "tagline": "Time is the enemy.",
@@ -4037,7 +4037,7 @@ export const CINEMOJI_MOVIES = [
       "Patrick McGoohan",
       "Angus Macfadyen"
     ],
-    "rating": 7.9,
+    "rating": 8.3,
     "runtime": 178,
     "posterPath": "/or1gBugydmjToAEq7OZY0owwFk.jpg",
     "tagline": "Every man dies, not every man really lives.",
@@ -4090,7 +4090,7 @@ export const CINEMOJI_MOVIES = [
       "David Wenham",
       "Vincent Regan"
     ],
-    "rating": 7.2,
+    "rating": 7.6,
     "runtime": 117,
     "posterPath": "/h7Lcio0c9ohxPhSZg42eTlKIVVY.jpg",
     "tagline": "Prepare for glory!",
@@ -4143,7 +4143,7 @@ export const CINEMOJI_MOVIES = [
       "Mark Wahlberg",
       "Martin Sheen"
     ],
-    "rating": 8.2,
+    "rating": 8.5,
     "runtime": 151,
     "posterPath": "/nT97ifVT2J1yMQmeq20Qblg61T.jpg",
     "tagline": "Cops or criminals. When you’re facing a loaded gun, what’s the difference?",
@@ -4196,7 +4196,7 @@ export const CINEMOJI_MOVIES = [
       "Mary Elizabeth Mastrantonio",
       "Robert Loggia"
     ],
-    "rating": 8.2,
+    "rating": 8.3,
     "runtime": 170,
     "posterPath": "/iQ5ztdjvteGeboxtmRdXEChJOHh.jpg",
     "tagline": "He loved the American Dream. With a vengeance.",
@@ -4249,7 +4249,7 @@ export const CINEMOJI_MOVIES = [
       "Woody Harrelson",
       "Kelly Macdonald"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 122,
     "posterPath": "/6d5XOczc226jECq0LIX0siKtgHR.jpg",
     "tagline": "There are no clean getaways.",
@@ -4302,7 +4302,7 @@ export const CINEMOJI_MOVIES = [
       "Maria Bello",
       "Terrence Howard"
     ],
-    "rating": 8.1,
+    "rating": 8.2,
     "runtime": 153,
     "posterPath": "/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg",
     "tagline": "How far would you go to protect your child?",
@@ -4354,7 +4354,7 @@ export const CINEMOJI_MOVIES = [
       "Adrien Brody",
       "Willem Dafoe"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 100,
     "posterPath": "/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg",
     "tagline": "A murder case of Madam D. with enormous wealth and the most outrageous events surrounding her sudden death!",
@@ -4406,7 +4406,7 @@ export const CINEMOJI_MOVIES = [
       "John Rhys-Davies",
       "Ronald Lacey"
     ],
-    "rating": 7.9,
+    "rating": 8.4,
     "runtime": 115,
     "posterPath": "/ceG9VzoRAVGwivFU403Wc3AHRys.jpg",
     "tagline": "The return of the great adventure.",
@@ -4459,7 +4459,7 @@ export const CINEMOJI_MOVIES = [
       "Peter Coyote",
       "Dee Wallace"
     ],
-    "rating": 7.5,
+    "rating": 7.9,
     "runtime": 115,
     "posterPath": "/an0nD6uq6byfxXCfk6lQBzdL2J1.jpg",
     "tagline": "He is afraid. He is totally alone. He is 3,000,000 light years from home.",
@@ -4513,7 +4513,7 @@ export const CINEMOJI_MOVIES = [
       "Vincent D'Onofrio",
       "Rip Torn"
     ],
-    "rating": 7.2,
+    "rating": 7.3,
     "runtime": 98,
     "posterPath": "/uLOmOF5IzWoyrgIF5MfUnh5pa1X.jpg",
     "tagline": "Protecting the Earth from the scum of the universe.",
@@ -4565,7 +4565,7 @@ export const CINEMOJI_MOVIES = [
       "Sigourney Weaver",
       "Rick Moranis"
     ],
-    "rating": 7.5,
+    "rating": 7.8,
     "runtime": 105,
     "posterPath": "/7E8nLijS9AwwUEPu2oFYOVKhdFA.jpg",
     "tagline": "They're here to save the world.",
@@ -4617,7 +4617,7 @@ export const CINEMOJI_MOVIES = [
       "Stanley Tucci",
       "Simon Baker"
     ],
-    "rating": 7.4,
+    "rating": 7,
     "runtime": 109,
     "posterPath": "/8912AsVuS7Sj915apArUFbv6F9L.jpg",
     "tagline": "Meet Andy Sachs. A million girls would kill to have her job. She's not one of them.",
@@ -4669,7 +4669,7 @@ export const CINEMOJI_MOVIES = [
       "Lacey Chabert",
       "Amanda Seyfried"
     ],
-    "rating": 7.2,
+    "rating": 7.1,
     "runtime": 97,
     "posterPath": "/2ZkuQXvVhh45uSvkBej4S7Ix1NJ.jpg",
     "tagline": "Watch your back.",
@@ -4720,7 +4720,7 @@ export const CINEMOJI_MOVIES = [
       "Justin Timberlake",
       "Rooney Mara"
     ],
-    "rating": 7.4,
+    "rating": 7.8,
     "runtime": 121,
     "posterPath": "/n0ybibhJtQ5icDqTp8eRytcIHJx.jpg",
     "tagline": "You don't get to 500 million friends without making a few enemies.",
@@ -4773,7 +4773,7 @@ export const CINEMOJI_MOVIES = [
       "Caitríona Balfe",
       "Josh Lucas"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 153,
     "posterPath": "/dR1Ju50iudrOh3YgfwkAU1g2HZe.jpg",
     "tagline": "They took the American dream for a ride.",
@@ -4825,7 +4825,7 @@ export const CINEMOJI_MOVIES = [
       "Bill Paxton",
       "Jonas Armstrong"
     ],
-    "rating": 7.6,
+    "rating": 7.9,
     "runtime": 114,
     "posterPath": "/nBM9MMa2WCwvMG4IJ3eiGUdbPe6.jpg",
     "tagline": "Live. Die. Repeat.",
@@ -4878,7 +4878,7 @@ export const CINEMOJI_MOVIES = [
       "Michael Stuhlbarg",
       "Mark O'Brien"
     ],
-    "rating": 7.6,
+    "rating": 7.9,
     "runtime": 116,
     "posterPath": "/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg",
     "tagline": "Why are they here?",
@@ -4930,7 +4930,7 @@ export const CINEMOJI_MOVIES = [
       "Dave Bautista",
       "Robin Wright"
     ],
-    "rating": 7.6,
+    "rating": 8,
     "runtime": 164,
     "posterPath": "/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg",
     "tagline": "The key to the future is finally unearthed.",
@@ -4981,7 +4981,7 @@ export const CINEMOJI_MOVIES = [
       "Sylvaine Strike",
       "Elizabeth Mkandawie"
     ],
-    "rating": 7.5,
+    "rating": 7.9,
     "runtime": 112,
     "posterPath": "/tuGlQkqLxnodDSk6mp5c2wvxUEd.jpg",
     "tagline": "You are not welcome here.",
@@ -5033,7 +5033,7 @@ export const CINEMOJI_MOVIES = [
       "Sonoya Mizuno",
       "Corey Johnson"
     ],
-    "rating": 7.6,
+    "rating": 7.7,
     "runtime": 108,
     "posterPath": "/dmJW8IAKHKxFNiUnoDR7JfsK7Rp.jpg",
     "tagline": "There is nothing more human than the will to survive.",
@@ -5086,7 +5086,7 @@ export const CINEMOJI_MOVIES = [
       "Olivia Williams",
       "Trevor Morgan"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 107,
     "posterPath": "/vOyfUXNFSnaTk7Vk5AjpsKTUWsu.jpg",
     "tagline": "Not every gift is a blessing.",
@@ -5136,7 +5136,7 @@ export const CINEMOJI_MOVIES = [
       "Dennis Hopper",
       "Sandra Bullock"
     ],
-    "rating": 7.2,
+    "rating": 7.3,
     "runtime": 137,
     "posterPath": "/82PkCE4R95KhHICUDF7G4Ly2z3l.jpg",
     "tagline": "",
@@ -5189,7 +5189,7 @@ export const CINEMOJI_MOVIES = [
       "Henry Czerny",
       "Jean Reno"
     ],
-    "rating": 7,
+    "rating": 7.2,
     "runtime": 111,
     "posterPath": "/l5uxY5m5OInWpcExIpKG6AR3rgL.jpg",
     "tagline": "Expect the impossible.",
@@ -5242,7 +5242,7 @@ export const CINEMOJI_MOVIES = [
       "Clive Owen",
       "Brian Cox"
     ],
-    "rating": 7.5,
+    "rating": 7.8,
     "runtime": 119,
     "posterPath": "/aP8swke3gmowbkfZ6lmNidu0y9p.jpg",
     "tagline": "He was the perfect weapon until he became the target.",
@@ -5295,7 +5295,7 @@ export const CINEMOJI_MOVIES = [
       "Jon Voight",
       "Tom Sizemore"
     ],
-    "rating": 7.9,
+    "rating": 8.3,
     "runtime": 170,
     "posterPath": "/umSVjVdbVwtx5ryCA2QXL44Durm.jpg",
     "tagline": "A Los Angeles crime saga.",
@@ -5348,7 +5348,7 @@ export const CINEMOJI_MOVIES = [
       "Barbara Hershey",
       "Winona Ryder"
     ],
-    "rating": 7.7,
+    "rating": 8,
     "runtime": 108,
     "posterPath": "/viWheBd44bouiLCHgNMvahLThqx.jpg",
     "tagline": "Perfection is not what it seems.",
@@ -5400,7 +5400,7 @@ export const CINEMOJI_MOVIES = [
       "Maureen Lipman",
       "Emilia Fox"
     ],
-    "rating": 8.4,
+    "rating": 8.5,
     "runtime": 150,
     "posterPath": "/2hFvxCCWrTmCYwfy7yum0GKRi3Y.jpg",
     "tagline": "Music was his passion. Survival was his masterpiece.",
@@ -5453,7 +5453,7 @@ export const CINEMOJI_MOVIES = [
       "Caroline Goodall",
       "Jonathan Sagall"
     ],
-    "rating": 8.6,
+    "rating": 9,
     "runtime": 195,
     "posterPath": "/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg",
     "tagline": "Whoever saves one life, saves the world entire.",
@@ -5505,7 +5505,7 @@ export const CINEMOJI_MOVIES = [
       "Giustino Durano",
       "Sergio Bini Bustric"
     ],
-    "rating": 8.4,
+    "rating": 8.6,
     "runtime": 116,
     "posterPath": "/74hLDKjD5aGYOotO6esUVaeISa2.jpg",
     "tagline": "An unforgettable fable that proves love, family and imagination conquer all.",
@@ -5557,7 +5557,7 @@ export const CINEMOJI_MOVIES = [
       "Mark Boone Junior",
       "Russ Fega"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 113,
     "posterPath": "/nzlv62aC0octS5AklAiWpXLX9Z0.jpg",
     "tagline": "Some memories are best forgotten.",
@@ -5610,7 +5610,7 @@ export const CINEMOJI_MOVIES = [
       "Mark Ruffalo",
       "Elijah Wood"
     ],
-    "rating": 8.1,
+    "rating": 8.3,
     "runtime": 108,
     "posterPath": "/5MwkWH9tYHv3mV9OdYTMR5qreIz.jpg",
     "tagline": "You can erase someone from your mind. Getting them out of your heart is another story.",
@@ -5663,7 +5663,7 @@ export const CINEMOJI_MOVIES = [
       "Lisa Renee Pitts",
       "Gabe Gomez"
     ],
-    "rating": 7.8,
+    "rating": 7.9,
     "runtime": 126,
     "posterPath": "/eCOtqtfvn7mxGl6nfmq4b1exJRc.jpg",
     "tagline": "A Spike Jonze love story.",
@@ -5770,7 +5770,7 @@ export const CINEMOJI_MOVIES = [
       "Miguel Ferrer",
       "Harvey Fierstein"
     ],
-    "rating": 7.9,
+    "rating": 7.7,
     "runtime": 88,
     "posterPath": "/jAbexAtB0aSfP5Ay4TpWHARyVnG.jpg",
     "tagline": "The flower that blooms in adversity is the most rare and beautiful of all.",
@@ -5820,7 +5820,7 @@ export const CINEMOJI_MOVIES = [
       "Robby Benson",
       "Richard White"
     ],
-    "rating": 7.7,
+    "rating": 8,
     "runtime": 131,
     "posterPath": "/hUJ0UvQ5tgE2Z9WpfuduVSdiCiU.jpg",
     "tagline": "",
@@ -5873,7 +5873,7 @@ export const CINEMOJI_MOVIES = [
       "Orto Ignatiussen",
       "Phaldut Sharma"
     ],
-    "rating": 7.2,
+    "rating": 7.6,
     "runtime": 91,
     "posterPath": "/kZ2nZw8D681aphje8NJi8EfbL1U.jpg",
     "tagline": "Don't let go.",
@@ -5926,7 +5926,7 @@ export const CINEMOJI_MOVIES = [
       "Kenneth Branagh",
       "Cillian Murphy"
     ],
-    "rating": 7.5,
+    "rating": 7.8,
     "runtime": 107,
     "posterPath": "/b4Oe15CGLL61Ped0RAS9JpqdmCt.jpg",
     "tagline": "When 400,000 men couldn't get home, home came for them.",
@@ -5975,7 +5975,7 @@ export const CINEMOJI_MOVIES = [
       "Jonah Hill",
       "Philip Seymour Hoffman"
     ],
-    "rating": 7.3,
+    "rating": 7.6,
     "runtime": 143,
     "posterPath": "/4yIQq1e6iOcaZ5rLDG3lZBP3j7a.jpg",
     "tagline": "",
@@ -6024,7 +6024,7 @@ export const CINEMOJI_MOVIES = [
       "Michael Cera",
       "Christopher Mintz-Plasse"
     ],
-    "rating": 7.3,
+    "rating": 7.6,
     "runtime": 132,
     "posterPath": "/ek8e8txUyUwd2BNqj6lFEerJfbq.jpg",
     "tagline": "",
@@ -6077,7 +6077,7 @@ export const CINEMOJI_MOVIES = [
       "Arnold Vosloo",
       "Patricia Velásquez"
     ],
-    "rating": 7,
+    "rating": 7.1,
     "runtime": 124,
     "posterPath": "/yhIsVvcUm7QxzLfT6HW2wLf5ajY.jpg",
     "tagline": "The sands will rise. The heavens will part. The power will be unleashed.",
@@ -6130,7 +6130,7 @@ export const CINEMOJI_MOVIES = [
       "Mark Strong",
       "Eddie Marsan"
     ],
-    "rating": 7.2,
+    "rating": 7.5,
     "runtime": 129,
     "posterPath": "/momkKuWburNTqKBF6ez7rvhYVhE.jpg",
     "tagline": "Nothing escapes him.",
@@ -6180,7 +6180,7 @@ export const CINEMOJI_MOVIES = [
       "Diane Kruger",
       "Justin Bartha"
     ],
-    "rating": 6.7,
+    "rating": 6.9,
     "runtime": 132,
     "posterPath": "/jKbZBMRFpF2EfFuvrsDZ2uQYsEQ.jpg",
     "tagline": "",
@@ -6233,7 +6233,7 @@ export const CINEMOJI_MOVIES = [
       "Mary McDonnell",
       "Judd Hirsch"
     ],
-    "rating": 6.9,
+    "rating": 7,
     "runtime": 145,
     "posterPath": "/p0BPQGSPoSa8Ml0DAf2mB2kCU0R.jpg",
     "tagline": "The question of whether or not we are alone in the universe has been answered.",
@@ -6285,7 +6285,7 @@ export const CINEMOJI_MOVIES = [
       "Paul Bettany",
       "Christopher Plummer"
     ],
-    "rating": 7.9,
+    "rating": 8.2,
     "runtime": 135,
     "posterPath": "/rEIg5yJdNOt9fmX4P8gU9LeNoTQ.jpg",
     "tagline": "He saw the world in a way no one could have imagined.",
@@ -6338,7 +6338,7 @@ export const CINEMOJI_MOVIES = [
       "T.J. Miller",
       "Gina Carano"
     ],
-    "rating": 7.6,
+    "rating": 8,
     "runtime": 108,
     "posterPath": "/3E53WEZJqP6aM84D8CckXx4pIHw.jpg",
     "tagline": "Feel the love.",
@@ -6391,7 +6391,7 @@ export const CINEMOJI_MOVIES = [
       "Vin Diesel",
       "Bradley Cooper"
     ],
-    "rating": 7.9,
+    "rating": 8,
     "runtime": 121,
     "posterPath": "/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg",
     "tagline": "You're Welcome.",
@@ -6444,7 +6444,7 @@ export const CINEMOJI_MOVIES = [
       "Danai Gurira",
       "Martin Freeman"
     ],
-    "rating": 7.4,
+    "rating": 7.3,
     "runtime": 135,
     "posterPath": "/uxzzxijgPIY7slzFvMotPv8wjKA.jpg",
     "tagline": "Long live the king.",
@@ -6497,7 +6497,7 @@ export const CINEMOJI_MOVIES = [
       "Elizabeth Rodriguez",
       "Boyd Holbrook"
     ],
-    "rating": 7.8,
+    "rating": 8.1,
     "runtime": 137,
     "posterPath": "/fnbjcRDYn6YviCcePDnGdyAkYsB.jpg",
     "tagline": "Someone has come along.",
@@ -6550,7 +6550,7 @@ export const CINEMOJI_MOVIES = [
       "Ralph Fiennes",
       "Naomie Harris"
     ],
-    "rating": 7.3,
+    "rating": 7.8,
     "runtime": 143,
     "posterPath": "/d0IVecFQvsGdSbnMAHqiYsNYaJT.jpg",
     "tagline": "Think on your sins.",
@@ -6600,7 +6600,7 @@ export const CINEMOJI_MOVIES = [
       "Sharon Stone",
       "Joe Pesci"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 123,
     "posterPath": "/gziIkUSnYuj9ChCi8qOu2ZunpSC.jpg",
     "tagline": "",
@@ -6649,7 +6649,7 @@ export const CINEMOJI_MOVIES = [
       "Paul Dano",
       "Kevin J. O'Connor"
     ],
-    "rating": 8.1,
+    "rating": 8.2,
     "runtime": 133,
     "posterPath": "/fa0RDkAlCec0STeMNAhPaF89q6U.jpg",
     "tagline": "",
@@ -6702,7 +6702,7 @@ export const CINEMOJI_MOVIES = [
       "Eli Roth",
       "Michael Fassbender"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 153,
     "posterPath": "/aupnPtagH9JVBuMrGEanf4iqXEQ.jpg",
     "tagline": "Once upon a time in Nazi occupied France...",
@@ -6754,7 +6754,7 @@ export const CINEMOJI_MOVIES = [
       "Daryl Hannah",
       "David Carradine"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 111,
     "posterPath": "/v7TaX8kXMXs5yFFGR41guUDNcnB.jpg",
     "tagline": "Here comes the bride.",
@@ -6807,7 +6807,7 @@ export const CINEMOJI_MOVIES = [
       "Peter Cushing",
       "Alec Guinness"
     ],
-    "rating": 8.2,
+    "rating": 8.6,
     "runtime": 121,
     "posterPath": "/fai0rspsNeJCS69wHNjOdWxcI7P.jpg",
     "tagline": "A long time ago in a galaxy far, far away...",
@@ -6860,7 +6860,7 @@ export const CINEMOJI_MOVIES = [
       "Billy Dee Williams",
       "Anthony Daniels"
     ],
-    "rating": 8.4,
+    "rating": 8.7,
     "runtime": 124,
     "posterPath": "/nNAeTmF4CtdSgMDplXTDPOpYzsX.jpg",
     "tagline": "The Star Wars saga continues.",
@@ -6966,7 +6966,7 @@ export const CINEMOJI_MOVIES = [
       "Vincent D'Onofrio",
       "Ty Simpkins"
     ],
-    "rating": 6.7,
+    "rating": 6.9,
     "runtime": 124,
     "posterPath": "/rhr4y79GpxQF9IsfJItRXVaoGs4.jpg",
     "tagline": "The park is open.",
@@ -7019,7 +7019,7 @@ export const CINEMOJI_MOVIES = [
       "Jordana Brewster",
       "Rick Yune"
     ],
-    "rating": 7,
+    "rating": 6.8,
     "runtime": 106,
     "posterPath": "/gqY0ITBgT7A82poL9jv851qdnIb.jpg",
     "tagline": "If you have what it takes, you can have it all.",
@@ -7072,7 +7072,7 @@ export const CINEMOJI_MOVIES = [
       "Michelle Rodriguez",
       "Tyrese Gibson"
     ],
-    "rating": 7.2,
+    "rating": 7.1,
     "runtime": 138,
     "posterPath": "/wurKlC3VKUgcfsn0K51MJYEleS2.jpg",
     "tagline": "Vengeance hits home.",
@@ -7179,7 +7179,7 @@ export const CINEMOJI_MOVIES = [
       "Peter Facinelli",
       "Ashley Greene"
     ],
-    "rating": 6.3,
+    "rating": 5.4,
     "runtime": 122,
     "posterPath": "/3Gkb6jm6962ADUPaCBqzz9CTbn9.jpg",
     "tagline": "When you can live forever, what do you live for?",
@@ -7233,7 +7233,7 @@ export const CINEMOJI_MOVIES = [
       "Ki Hong Lee",
       "Will Poulter"
     ],
-    "rating": 7.2,
+    "rating": 6.8,
     "runtime": 113,
     "posterPath": "/ode14q7WtDugFDp78fo9lCsmay9.jpg",
     "tagline": "Get ready to run.",
@@ -7286,7 +7286,7 @@ export const CINEMOJI_MOVIES = [
       "James Badge Dale",
       "Ludi Boeken"
     ],
-    "rating": 6.9,
+    "rating": 7,
     "runtime": 116,
     "posterPath": "/aCnVdvExw6UWSeQfr0tUH3jr4qG.jpg",
     "tagline": "There will come a day when the world we know will end.",
@@ -7393,7 +7393,7 @@ export const CINEMOJI_MOVIES = [
       "Don Lee",
       "Choi Woo-shik"
     ],
-    "rating": 7.8,
+    "rating": 7.6,
     "runtime": 118,
     "posterPath": "/vNVFt6dtcqnI7hqa6LFBUibuFiw.jpg",
     "tagline": "Life-or-death survival begins.",
@@ -7445,7 +7445,7 @@ export const CINEMOJI_MOVIES = [
       "Lucy Davis",
       "Dylan Moran"
     ],
-    "rating": 7.5,
+    "rating": 7.8,
     "runtime": 99,
     "posterPath": "/dgXPhzNJH8HFTBjXPB177yNx6RI.jpg",
     "tagline": "A romantic comedy. With zombies.",
@@ -7498,7 +7498,7 @@ export const CINEMOJI_MOVIES = [
       "Paddy Considine",
       "Rafe Spall"
     ],
-    "rating": 7.6,
+    "rating": 7.8,
     "runtime": 121,
     "posterPath": "/zPib4ukTSdXvHP9pxGkFCe34f3y.jpg",
     "tagline": "Big cops. Small town. Moderate violence.",
@@ -7551,7 +7551,7 @@ export const CINEMOJI_MOVIES = [
       "Dave Franco",
       "Rob Riggle"
     ],
-    "rating": 6.9,
+    "rating": 7.2,
     "runtime": 109,
     "posterPath": "/8v3Sqv9UcIUC4ebmpKWROqPBINZ.jpg",
     "tagline": "The only thing getting blown tonight is their cover.",
@@ -7603,7 +7603,7 @@ export const CINEMOJI_MOVIES = [
       "Joel McHale",
       "Giovanni Ribisi"
     ],
-    "rating": 6.5,
+    "rating": 6.9,
     "runtime": 107,
     "posterPath": "/1QVZXQQHCEIj8lyUhdBYd2qOYtq.jpg",
     "tagline": "Ted is coming.",
@@ -7653,7 +7653,7 @@ export const CINEMOJI_MOVIES = [
       "Sally Field",
       "Lisa Jakub"
     ],
-    "rating": 7.2,
+    "rating": 7.1,
     "runtime": 126,
     "posterPath": "/shHrSmXS5140o6sQzgzXxn3KqSm.jpg",
     "tagline": "",
@@ -7706,7 +7706,7 @@ export const CINEMOJI_MOVIES = [
       "Stephen Tobolowsky",
       "Brian Doyle-Murray"
     ],
-    "rating": 7.6,
+    "rating": 8,
     "runtime": 101,
     "posterPath": "/gCgt1WARPZaXnq523ySQEUKinCs.jpg",
     "tagline": "He’s having the worst day of his life… Over and over again.",
@@ -7810,7 +7810,7 @@ export const CINEMOJI_MOVIES = [
       "Courteney Cox",
       "Sean Young"
     ],
-    "rating": 6.6,
+    "rating": 6.9,
     "runtime": 114,
     "posterPath": "/pqiRuETmuSybfnVZ7qyeoXhQyN1.jpg",
     "tagline": "",
@@ -7862,7 +7862,7 @@ export const CINEMOJI_MOVIES = [
       "Philip Baker Hall",
       "Catherine Bell"
     ],
-    "rating": 6.7,
+    "rating": 6.8,
     "runtime": 101,
     "posterPath": "/wqkWrOFtYnZSvIMu8Lsmz7WIvKC.jpg",
     "tagline": "In Bruce we trust?",
@@ -7916,7 +7916,7 @@ export const CINEMOJI_MOVIES = [
       "Helena Bonham Carter",
       "Noah Taylor"
     ],
-    "rating": 7,
+    "rating": 6.7,
     "runtime": 115,
     "posterPath": "/iKP6wg3c6COUe8gYutoGG7qcPnO.jpg",
     "tagline": "Prepare for a taste of adventure.",
@@ -7969,7 +7969,7 @@ export const CINEMOJI_MOVIES = [
       "Anthony Michael Hall",
       "Kathy Baker"
     ],
-    "rating": 7.7,
+    "rating": 7.8,
     "runtime": 105,
     "posterPath": "/e0FqKFvGPdQNWG8tF9cZBtev9Em.jpg",
     "tagline": "Innocence is what he knows. Beauty is what she sees.",
@@ -8022,7 +8022,7 @@ export const CINEMOJI_MOVIES = [
       "Mickey Rooney",
       "Bill Cobbs"
     ],
-    "rating": 6.6,
+    "rating": 6.5,
     "runtime": 108,
     "posterPath": "/pDsAAYf6Zn0yiAGJ6lYGs6hoZ4E.jpg",
     "tagline": "Where history comes to life.",
@@ -8075,7 +8075,7 @@ export const CINEMOJI_MOVIES = [
       "Bonnie Hunt",
       "Jonathan Hyde"
     ],
-    "rating": 7.3,
+    "rating": 7.1,
     "runtime": 104,
     "posterPath": "/bdHG5Mo83VPobeZZdlSz0Y7HQHB.jpg",
     "tagline": "It's a jungle in here.",
@@ -8125,7 +8125,7 @@ export const CINEMOJI_MOVIES = [
       "Pat Morita",
       "Elisabeth Shue"
     ],
-    "rating": 7.2,
+    "rating": 7.4,
     "runtime": 122,
     "posterPath": "/1mp4ViklKvA0WXXsNvNx0RBuiit.jpg",
     "tagline": "",
@@ -8174,7 +8174,7 @@ export const CINEMOJI_MOVIES = [
       "Sylvester Stallone",
       "Tessa Thompson"
     ],
-    "rating": 7.4,
+    "rating": 7.6,
     "runtime": 127,
     "posterPath": "/1BfTsk5VWuw8FCocAhCyqnRbEzq.jpg",
     "tagline": "",
@@ -8225,7 +8225,7 @@ export const CINEMOJI_MOVIES = [
       "Jay Baruchel",
       "Mike Colter"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 132,
     "posterPath": "/jcfEqKdWF1zeyvECPqp3mkWLct2.jpg",
     "tagline": "Beyond his silence, there is a past. Beyond her dreams, there is a feeling. Beyond hope, there is a memory. Beyond their journey, there is a love.",
@@ -8275,7 +8275,7 @@ export const CINEMOJI_MOVIES = [
       "Bill Paxton",
       "Kevin Bacon"
     ],
-    "rating": 7.5,
+    "rating": 7.7,
     "runtime": 147,
     "posterPath": "/tVeKscCm2fY1xDXZk8PgnZ87h9S.jpg",
     "tagline": "",
@@ -8328,7 +8328,7 @@ export const CINEMOJI_MOVIES = [
       "Anthony Edwards",
       "Tom Skerritt"
     ],
-    "rating": 7.1,
+    "rating": 7,
     "runtime": 110,
     "posterPath": "/xUuHj3CgmZQ9P2cMaqQs4J0d4Zc.jpg",
     "tagline": "Up there with the best of the best.",
@@ -8381,7 +8381,7 @@ export const CINEMOJI_MOVIES = [
       "Paul Winfield",
       "Lance Henriksen"
     ],
-    "rating": 7.7,
+    "rating": 8.1,
     "runtime": 108,
     "posterPath": "/qvktm0BHcnmDpul4Hz01GIazWPr.jpg",
     "tagline": "Your future is in its hands.",
@@ -8431,7 +8431,7 @@ export const CINEMOJI_MOVIES = [
       "Nancy Allen",
       "Dan O'Herlihy"
     ],
-    "rating": 7.4,
+    "rating": 7.6,
     "runtime": 134,
     "posterPath": "/hHtOgGb3NihlyRATHlKPaFApbrd.jpg",
     "tagline": "",
@@ -8485,7 +8485,7 @@ export const CINEMOJI_MOVIES = [
       "Elpidia Carrillo",
       "Bill Duke"
     ],
-    "rating": 7.6,
+    "rating": 7.8,
     "runtime": 107,
     "posterPath": "/k3mW4qfJo6SKqe6laRyNGnbB9n5.jpg",
     "tagline": "Soon the hunt will begin.",
@@ -8591,7 +8591,7 @@ export const CINEMOJI_MOVIES = [
       "Max von Sydow",
       "Lois Smith"
     ],
-    "rating": 7.4,
+    "rating": 7.6,
     "runtime": 145,
     "posterPath": "/qtgFcnwh9dAFLocsDk2ySDVS8UF.jpg",
     "tagline": "Everybody runs.",
@@ -8644,7 +8644,7 @@ export const CINEMOJI_MOVIES = [
       "Stephen Fry",
       "John Hurt"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 132,
     "posterPath": "/1avD1JeaRiJX5M4ahPdZPypGoGN.jpg",
     "tagline": "People should not be afraid of their governments. Governments should be afraid of their people.",
@@ -8697,7 +8697,7 @@ export const CINEMOJI_MOVIES = [
       "Matthew Goode",
       "Jackie Earle Haley"
     ],
-    "rating": 7.4,
+    "rating": 7.6,
     "runtime": 163,
     "posterPath": "/aVURelN3pM56lFM7Dgfs5TixcIf.jpg",
     "tagline": "Justice is coming to all of us. No matter what we do.",
@@ -8749,7 +8749,7 @@ export const CINEMOJI_MOVIES = [
       "Mickey Rourke",
       "Rutger Hauer"
     ],
-    "rating": 7.5,
+    "rating": 8,
     "runtime": 124,
     "posterPath": "/i66G50wATMmPrvpP95f0XP6ZdVS.jpg",
     "tagline": "There is no justice without sin.",
@@ -8801,7 +8801,7 @@ export const CINEMOJI_MOVIES = [
       "Abigail Breslin",
       "Amber Heard"
     ],
-    "rating": 7.3,
+    "rating": 7.5,
     "runtime": 88,
     "posterPath": "/dUkAmAyPVqubSBNRjRqCgHggZcK.jpg",
     "tagline": "Nut up or shut up.",
@@ -8853,7 +8853,7 @@ export const CINEMOJI_MOVIES = [
       "Dave Franco",
       "Mark Ruffalo"
     ],
-    "rating": 7.3,
+    "rating": 7.2,
     "runtime": 116,
     "posterPath": "/tWsNYbrqy1p1w6K9zRk0mSchztT.jpg",
     "tagline": "The closer you look, the less you’ll see.",
@@ -8905,7 +8905,7 @@ export const CINEMOJI_MOVIES = [
       "Jon Hamm",
       "Jamie Foxx"
     ],
-    "rating": 7.4,
+    "rating": 7.5,
     "runtime": 113,
     "posterPath": "/tYzFuYXmT8LOYASlFCkaPiAFAl0.jpg",
     "tagline": "All you need is one killer track.",
@@ -8958,7 +8958,7 @@ export const CINEMOJI_MOVIES = [
       "Albert Brooks",
       "Oscar Isaac"
     ],
-    "rating": 7.6,
+    "rating": 7.8,
     "runtime": 100,
     "posterPath": "/602vevIURmpDfzbnv5Ubi6wIkQm.jpg",
     "tagline": "There are no clean getaways.",
@@ -9011,7 +9011,7 @@ export const CINEMOJI_MOVIES = [
       "Bill Paxton",
       "Kevin Rahm"
     ],
-    "rating": 7.7,
+    "rating": 7.8,
     "runtime": 118,
     "posterPath": "/j9HrX8f7GbZQm1BrBiR40uFQZSb.jpg",
     "tagline": "The city shines brightest at night.",
@@ -9064,7 +9064,7 @@ export const CINEMOJI_MOVIES = [
       "Tyler Perry",
       "Carrie Coon"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 149,
     "posterPath": "/ts996lKsxvjkO2yiYG0ht4qAicO.jpg",
     "tagline": "You don't know what you've got 'til it's...",
@@ -9114,7 +9114,7 @@ export const CINEMOJI_MOVIES = [
       "Rooney Mara",
       "Christopher Plummer"
     ],
-    "rating": 7.4,
+    "rating": 7.8,
     "runtime": 130,
     "posterPath": "/8bokS83zGdhaXgN9tjidUKmAftW.jpg",
     "tagline": "",
@@ -9167,7 +9167,7 @@ export const CINEMOJI_MOVIES = [
       "Robert Downey Jr.",
       "Chloë Sevigny"
     ],
-    "rating": 7.5,
+    "rating": 7.7,
     "runtime": 157,
     "posterPath": "/6YmeO4pB7XTh8P8F960O1uA14JO.jpg",
     "tagline": "There's more than one way to lose your life to a killer.",
@@ -9219,7 +9219,7 @@ export const CINEMOJI_MOVIES = [
       "Anil Kapoor",
       "Mahesh Manjrekar"
     ],
-    "rating": 7.7,
+    "rating": 8,
     "runtime": 121,
     "posterPath": "/5leCCi7ZF0CawAfM5Qo2ECKPprc.jpg",
     "tagline": "What does it take to find a lost love?",
@@ -9271,7 +9271,7 @@ export const CINEMOJI_MOVIES = [
       "Gautam Belur",
       "Adil Hussain"
     ],
-    "rating": 7.4,
+    "rating": 7.9,
     "runtime": 127,
     "posterPath": "/iLgRu4hhSr6V1uManX6ukDriiSc.jpg",
     "tagline": "Take the journey of a lifetime.",
@@ -9324,7 +9324,7 @@ export const CINEMOJI_MOVIES = [
       "Julia Ormond",
       "Jason Flemyng"
     ],
-    "rating": 7.6,
+    "rating": 7.8,
     "runtime": 166,
     "posterPath": "/26wEWZYt6yJkwRVkjcbwJEFh9IS.jpg",
     "tagline": "Life isn't measured in minutes, but in moments.",
@@ -9374,7 +9374,7 @@ export const CINEMOJI_MOVIES = [
       "Albert Finney",
       "Billy Crudup"
     ],
-    "rating": 7.7,
+    "rating": 7.9,
     "runtime": 133,
     "posterPath": "/tjK063yCgaBAluVU72rZ6PKPH2l.jpg",
     "tagline": "",
@@ -9425,7 +9425,7 @@ export const CINEMOJI_MOVIES = [
       "Brian Howe",
       "James Karen"
     ],
-    "rating": 7.9,
+    "rating": 8,
     "runtime": 117,
     "posterPath": "/lBYOKAMcxIvuk9s9hMuecB9dPBV.jpg",
     "tagline": "For his son, one man will reach for the impossible.",
@@ -9476,7 +9476,7 @@ export const CINEMOJI_MOVIES = [
       "Stellan Skarsgård",
       "Minnie Driver"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 127,
     "posterPath": "/z2FnLKpFi1HPO7BEJxdkv6hpJSU.jpg",
     "tagline": "Some people can never believe in themselves, until someone believes in them.",
@@ -9527,7 +9527,7 @@ export const CINEMOJI_MOVIES = [
       "Josh Charles",
       "Gale Hansen"
     ],
-    "rating": 8.3,
+    "rating": 8.1,
     "runtime": 129,
     "posterPath": "/erzbMlcNHOdx24AXOcn2ZKA7R1q.jpg",
     "tagline": "He was their inspiration. He made their lives extraordinary.",
@@ -9579,7 +9579,7 @@ export const CINEMOJI_MOVIES = [
       "Anthony Michael Hall",
       "Ally Sheedy"
     ],
-    "rating": 7.7,
+    "rating": 7.8,
     "runtime": 98,
     "posterPath": "/gp4zlj7wgbiofLMNsTPndMuO3PN.jpg",
     "tagline": "They only met once, but it changed their lives forever.",
@@ -9628,7 +9628,7 @@ export const CINEMOJI_MOVIES = [
       "Alan Ruck",
       "Mia Sara"
     ],
-    "rating": 7.6,
+    "rating": 7.8,
     "runtime": 116,
     "posterPath": "/9LTQNCvoLsKXP0LtaKAaYVtRaQL.jpg",
     "tagline": "",
@@ -9680,7 +9680,7 @@ export const CINEMOJI_MOVIES = [
       "Serge Merlin",
       "Jamel Debbouze"
     ],
-    "rating": 7.9,
+    "rating": 8.2,
     "runtime": 122,
     "posterPath": "/nSxDa3M9aMvGVLoItzWTepQ5h5d.jpg",
     "tagline": "She’ll change your life.",
@@ -9730,7 +9730,7 @@ export const CINEMOJI_MOVIES = [
       "Jacques Perrin",
       "Marco Leonardi"
     ],
-    "rating": 8.4,
+    "rating": 8.5,
     "runtime": 148,
     "posterPath": "/9JhfVOveaY00o8njQu2Xrp4YWud.jpg",
     "tagline": "",
@@ -9783,7 +9783,7 @@ export const CINEMOJI_MOVIES = [
       "Aoi Yuki",
       "Nobunaga Shimazaki"
     ],
-    "rating": 8.5,
+    "rating": 8.4,
     "runtime": 106,
     "posterPath": "/vfJFJPepRKapMd5G2ro7klIRysq.jpg",
     "tagline": "Separated by distance, connected by fate.",
@@ -9888,7 +9888,7 @@ export const CINEMOJI_MOVIES = [
       "Kim Byeong-ok",
       "Ji Dae-han"
     ],
-    "rating": 8.2,
+    "rating": 8.3,
     "runtime": 120,
     "posterPath": "/pWDtjs568ZfOTMbURQBYuT4Qxka.jpg",
     "tagline": "15 years of imprisonment, five days of vengeance.",
@@ -9988,7 +9988,7 @@ export const CINEMOJI_MOVIES = [
       "Michelle Yeoh",
       "Zhang Ziyi"
     ],
-    "rating": 7.4,
+    "rating": 7.8,
     "runtime": 136,
     "posterPath": "/iNDVBFNz4XyYzM9Lwip6atSTFqf.jpg",
     "tagline": "",
@@ -10041,7 +10041,7 @@ export const CINEMOJI_MOVIES = [
       "Doug Jones",
       "Ariadna Gil"
     ],
-    "rating": 7.8,
+    "rating": 8.2,
     "runtime": 118,
     "posterPath": "/khBQ6nN5FLfg9XgPXIZDkABJjqo.jpg",
     "tagline": "Innocence has a power evil cannot imagine.",
@@ -10091,7 +10091,7 @@ export const CINEMOJI_MOVIES = [
       "Richard Ng Man-Tat",
       "Zhao Wei"
     ],
-    "rating": 7.2,
+    "rating": 7.3,
     "runtime": 127,
     "posterPath": "/z6ZQqwoxWy9muIxwUP4K2zWw7BU.jpg",
     "tagline": "",
@@ -10194,7 +10194,7 @@ export const CINEMOJI_MOVIES = [
       "Taika Waititi",
       "Sam Rockwell"
     ],
-    "rating": 8,
+    "rating": 7.9,
     "runtime": 108,
     "posterPath": "/1mqL7VG4Ix8wmxwypmCA1HTHBky.jpg",
     "tagline": "An anti-hate satire.",
@@ -10247,7 +10247,7 @@ export const CINEMOJI_MOVIES = [
       "Drew Barrymore",
       "Beth Grant"
     ],
-    "rating": 7.8,
+    "rating": 8,
     "runtime": 114,
     "posterPath": "/j2AtZFsflxiluaNtajMTI0Avm8C.jpg",
     "tagline": "28 days, 6 hours, 42 minutes, 12 seconds... that is when the world will end.",
@@ -10298,7 +10298,7 @@ export const CINEMOJI_MOVIES = [
       "Marlon Wayans",
       "Christopher McDonald"
     ],
-    "rating": 8,
+    "rating": 8.3,
     "runtime": 102,
     "posterPath": "/9BTwsLaMVHOGFlmsSlx5QYCaXb.jpg",
     "tagline": "A look into addiction and how it overcomes the mind and body.",
@@ -10349,7 +10349,7 @@ export const CINEMOJI_MOVIES = [
       "E.G. Marshall",
       "Jack Klugman"
     ],
-    "rating": 8.6,
+    "rating": 9,
     "runtime": 97,
     "posterPath": "/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
     "tagline": "It explodes like 12 sticks of dynamite!",
@@ -10402,7 +10402,7 @@ export const CINEMOJI_MOVIES = [
       "John Gavin",
       "Martin Balsam"
     ],
-    "rating": 8.4,
+    "rating": 8.5,
     "runtime": 109,
     "posterPath": "/yz4QVqPx3h1hD1DfqqQkCq3rmxW.jpg",
     "tagline": "A new and altogether different screen excitement!!!",
@@ -10452,7 +10452,7 @@ export const CINEMOJI_MOVIES = [
       "Grace Kelly",
       "Wendell Corey"
     ],
-    "rating": 8.3,
+    "rating": 8.4,
     "runtime": 106,
     "posterPath": "/ILVF0eJxHMddjxeQhswFtpMtqx.jpg",
     "tagline": "",
@@ -10504,7 +10504,7 @@ export const CINEMOJI_MOVIES = [
       "Harvey Keitel",
       "Peter Boyle"
     ],
-    "rating": 8.1,
+    "rating": 8.2,
     "runtime": 114,
     "posterPath": "/ekstpH614fwDX8DUln1a2Opz0N8.jpg",
     "tagline": "On every street in every city in this country, there's a nobody who dreams of being somebody. He's a lonely forgotten man desperate to prove that he's alive.",
@@ -10554,7 +10554,7 @@ export const CINEMOJI_MOVIES = [
       "Cathy Moriarty",
       "Joe Pesci"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 124,
     "posterPath": "/1WV7WlTS8LI1L5NkCgjWT9GSW3O.jpg",
     "tagline": "",
@@ -10607,7 +10607,7 @@ export const CINEMOJI_MOVIES = [
       "Kevin Pollak",
       "Kevin Spacey"
     ],
-    "rating": 8.2,
+    "rating": 8.5,
     "runtime": 106,
     "posterPath": "/99X2SgyFunJFXGAYnDv3sb9pnUD.jpg",
     "tagline": "Five criminals. One line up. No coincidence.",
@@ -10660,7 +10660,7 @@ export const CINEMOJI_MOVIES = [
       "Peter Stormare",
       "Harve Presnell"
     ],
-    "rating": 7.8,
+    "rating": 8.1,
     "runtime": 98,
     "posterPath": "/rt7cpEr1uP6RTZykBFhBTcRaKvG.jpg",
     "tagline": "A lot can happen in the middle of nowhere.",
@@ -10712,7 +10712,7 @@ export const CINEMOJI_MOVIES = [
       "Steve Buscemi",
       "David Huddleston"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 117,
     "posterPath": "/3bv6WAp6BSxxYvB5ozKFUYuRA8C.jpg",
     "tagline": "Times like these call for a Big Lebowski.",
@@ -10764,7 +10764,7 @@ export const CINEMOJI_MOVIES = [
       "Brad Pitt",
       "Dennis Farina"
     ],
-    "rating": 7.8,
+    "rating": 8.2,
     "runtime": 103,
     "posterPath": "/kIBMvdZ3qLUycHLbT6IFs7UtaCq.jpg",
     "tagline": "Stealin' stones and breakin' bones.",
@@ -10866,7 +10866,7 @@ export const CINEMOJI_MOVIES = [
       "Kevin McKidd",
       "Robert Carlyle"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 94,
     "posterPath": "/1jUC02qsqS2NxBMFarbIhcQtazV.jpg",
     "tagline": "Choose life.",
@@ -10916,7 +10916,7 @@ export const CINEMOJI_MOVIES = [
       "Rebecca Hall",
       "Javier Bardem"
     ],
-    "rating": 6.8,
+    "rating": 7.1,
     "runtime": 129,
     "posterPath": "/ekAIg0GSbbHTH7y1GPgWj0brLTW.jpg",
     "tagline": "",
@@ -11022,7 +11022,7 @@ export const CINEMOJI_MOVIES = [
       "Guy Pearce",
       "Timothy Spall"
     ],
-    "rating": 7.7,
+    "rating": 8,
     "runtime": 118,
     "posterPath": "/pVNKXVQFukBaCz6ML7GH3kiPlQP.jpg",
     "tagline": "Find your voice.",
@@ -11127,7 +11127,7 @@ export const CINEMOJI_MOVIES = [
       "Andrew Dice Clay",
       "Rafi Gavron"
     ],
-    "rating": 7.5,
+    "rating": 7.6,
     "runtime": 136,
     "posterPath": "/wrFpXMNBRj2PBiN4Z5kix51XaIZ.jpg",
     "tagline": "",
@@ -11227,7 +11227,7 @@ export const CINEMOJI_MOVIES = [
       "Catherine Zeta-Jones",
       "Richard Gere"
     ],
-    "rating": 7.1,
+    "rating": 7.2,
     "runtime": 133,
     "posterPath": "/3ED8cWCXY9zkx77Sd0N5qMbsdDP.jpg",
     "tagline": "",
@@ -11277,7 +11277,7 @@ export const CINEMOJI_MOVIES = [
       "Russell Crowe",
       "Amanda Seyfried"
     ],
-    "rating": 7.3,
+    "rating": 7.5,
     "runtime": 145,
     "posterPath": "/6CuzBs2Lb8At7qQr64mLXg2RYRb.jpg",
     "tagline": "",
@@ -11328,7 +11328,7 @@ export const CINEMOJI_MOVIES = [
       "Rebecca Ferguson",
       "Zendaya"
     ],
-    "rating": 7.9,
+    "rating": 7.5,
     "runtime": 105,
     "posterPath": "/b9CeobiihCx1uG1tpw8hXmpi7nm.jpg",
     "tagline": "The impossible comes true.",
@@ -11381,7 +11381,7 @@ export const CINEMOJI_MOVIES = [
       "Stephen Lang",
       "Kate Winslet"
     ],
-    "rating": 7.6,
+    "rating": 7.5,
     "runtime": 192,
     "posterPath": "/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
     "tagline": "Return to Pandora.",
@@ -11431,7 +11431,7 @@ export const CINEMOJI_MOVIES = [
       "Ewan McGregor",
       "Tom Sizemore"
     ],
-    "rating": 7.4,
+    "rating": 7.7,
     "runtime": 133,
     "posterPath": "/7fU5dSqKRL4XHeEUz62rCKBfYok.jpg",
     "tagline": "",
@@ -11484,7 +11484,7 @@ export const CINEMOJI_MOVIES = [
       "Teresa Palmer",
       "Luke Bracey"
     ],
-    "rating": 8.2,
+    "rating": 8.1,
     "runtime": 139,
     "posterPath": "/fnOMP6mjmOmZwmlC1n0K7ivrzt1.jpg",
     "tagline": "One of the greatest heroes in American history never fired a bullet.",
@@ -11537,7 +11537,7 @@ export const CINEMOJI_MOVIES = [
       "Michael Peña",
       "Jon Bernthal"
     ],
-    "rating": 7.5,
+    "rating": 7.6,
     "runtime": 135,
     "posterPath": "/pfte7wdMobMF4CVHuOxyu6oqeeA.jpg",
     "tagline": "War never ends quietly.",
@@ -11590,7 +11590,7 @@ export const CINEMOJI_MOVIES = [
       "Victor Garber",
       "Jon Bernthal"
     ],
-    "rating": 7.4,
+    "rating": 7.7,
     "runtime": 122,
     "posterPath": "/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg",
     "tagline": "The border is just another line to cross.",
@@ -11640,7 +11640,7 @@ export const CINEMOJI_MOVIES = [
       "Jeremy Renner",
       "Rebecca Hall"
     ],
-    "rating": 7.2,
+    "rating": 7.5,
     "runtime": 140,
     "posterPath": "/3NIzyXkfylsjflRKSz8Fts3lXzm.jpg",
     "tagline": "",
@@ -11690,7 +11690,7 @@ export const CINEMOJI_MOVIES = [
       "Clive Owen",
       "Jodie Foster"
     ],
-    "rating": 7.4,
+    "rating": 7.6,
     "runtime": 122,
     "posterPath": "/ffMUgkDZICNiyaws1Jkv8qG8uFW.jpg",
     "tagline": "",
@@ -11740,7 +11740,7 @@ export const CINEMOJI_MOVIES = [
       "Charlize Theron",
       "Edward Norton"
     ],
-    "rating": 6.8,
+    "rating": 7,
     "runtime": 111,
     "posterPath": "/eSkjK4kctyrWpFhxl35GPvSs6tI.jpg",
     "tagline": "",
@@ -11790,7 +11790,7 @@ export const CINEMOJI_MOVIES = [
       "Kate Mara",
       "Amber Tamblyn"
     ],
-    "rating": 7.1,
+    "rating": 7.5,
     "runtime": 121,
     "posterPath": "/h0RMdn0rfl9l5hWXz3tUh6QVkhi.jpg",
     "tagline": "",
@@ -11843,7 +11843,7 @@ export const CINEMOJI_MOVIES = [
       "Will Poulter",
       "Forrest Goodluck"
     ],
-    "rating": 7.5,
+    "rating": 8,
     "runtime": 157,
     "posterPath": "/ji3ecJphATlVgWNY0B0RVXZizdf.jpg",
     "tagline": "Blood lost. Life found.",
@@ -11895,7 +11895,7 @@ export const CINEMOJI_MOVIES = [
       "Edward Norton",
       "Andrea Riseborough"
     ],
-    "rating": 7.4,
+    "rating": 7.7,
     "runtime": 120,
     "posterPath": "/rHUg2AuIuLSIYMYFgavVwqt1jtc.jpg",
     "tagline": "How did we end up here?",
@@ -11947,7 +11947,7 @@ export const CINEMOJI_MOVIES = [
       "Liev Schreiber",
       "John Slattery"
     ],
-    "rating": 7.8,
+    "rating": 8.1,
     "runtime": 129,
     "posterPath": "/8DPGG400FgaFWaqcv11n8mRd2NG.jpg",
     "tagline": "Break the story. Break the silence.",
@@ -12050,7 +12050,7 @@ export const CINEMOJI_MOVIES = [
       "Marlee Matlin",
       "Troy Kotsur"
     ],
-    "rating": 7.9,
+    "rating": 8,
     "runtime": 153,
     "posterPath": "/BzVjmm8l23rPsijLiNLUzuQtyd.jpg",
     "tagline": "",
@@ -12203,7 +12203,7 @@ export const CINEMOJI_MOVIES = [
       "Emily Watson",
       "Simon McBurney"
     ],
-    "rating": 7.8,
+    "rating": 7.7,
     "runtime": 123,
     "posterPath": "/7kwcLFNt887saoQAL7EY0XnW7VI.jpg",
     "tagline": "His mind changed our world. Her love changed his.",
@@ -12255,7 +12255,7 @@ export const CINEMOJI_MOVIES = [
       "James Garner",
       "Joan Allen"
     ],
-    "rating": 7.9,
+    "rating": 7.8,
     "runtime": 123,
     "posterPath": "/rNzQyW4f8B8cQeg7Dgj3n6eT5k9.jpg",
     "tagline": "Behind every great love is a great story.",
@@ -12307,7 +12307,7 @@ export const CINEMOJI_MOVIES = [
       "Jason Alexander",
       "Laura San Giacomo"
     ],
-    "rating": 7.4,
+    "rating": 7.1,
     "runtime": 120,
     "posterPath": "/oVKX1Pt1q7jXTkTk51mu2S0sAB0.jpg",
     "tagline": "She walked off the street, into his life and stole his heart.",
@@ -12357,7 +12357,7 @@ export const CINEMOJI_MOVIES = [
       "Hugh Grant",
       "Gina McKee"
     ],
-    "rating": 7.3,
+    "rating": 7.2,
     "runtime": 119,
     "posterPath": "/hHRIf2XHeQMbyRb3HUx19SF5Ujw.jpg",
     "tagline": "",
@@ -12407,7 +12407,7 @@ export const CINEMOJI_MOVIES = [
       "Alan Rickman",
       "Emma Thompson"
     ],
-    "rating": 7.1,
+    "rating": 7.5,
     "runtime": 109,
     "posterPath": "/7QPeVsr9rcFU9Gl90yg0gTOTpVv.jpg",
     "tagline": "",
@@ -12460,7 +12460,7 @@ export const CINEMOJI_MOVIES = [
       "Larisa Oleynik",
       "David Krumholtz"
     ],
-    "rating": 7.6,
+    "rating": 7.4,
     "runtime": 97,
     "posterPath": "/ujERk3aKABXU3NDXOAxEQYTHe9A.jpg",
     "tagline": "How do I loathe thee? Let me count the ways.",
@@ -12510,7 +12510,7 @@ export const CINEMOJI_MOVIES = [
       "Stacey Dash",
       "Brittany Murphy"
     ],
-    "rating": 7.2,
+    "rating": 6.9,
     "runtime": 106,
     "posterPath": "/8AwVTcgpTnmeOs4TdTWqcFDXEsA.jpg",
     "tagline": "",
@@ -12560,7 +12560,7 @@ export const CINEMOJI_MOVIES = [
       "Henry Golding",
       "Michelle Yeoh"
     ],
-    "rating": 7,
+    "rating": 6.9,
     "runtime": 109,
     "posterPath": "/1XxL4LJ5WHdrcYcihEZUCgNCpAW.jpg",
     "tagline": "",
@@ -12613,7 +12613,7 @@ export const CINEMOJI_MOVIES = [
       "Don Rickles",
       "Wallace Shawn"
     ],
-    "rating": 7.8,
+    "rating": 8.3,
     "runtime": 103,
     "posterPath": "/AbbXspMOwdvwWZgVN0nabZq03Ec.jpg",
     "tagline": "No toy gets left behind.",
@@ -12667,7 +12667,7 @@ export const CINEMOJI_MOVIES = [
       "Larry the Cable Guy",
       "Cheech Marin"
     ],
-    "rating": 7.1,
+    "rating": 7.3,
     "runtime": 117,
     "posterPath": "/2Touk3m5gzsqr1VsvxypdyHY5ci.jpg",
     "tagline": "Ahhh... it's got that new movie smell.",
@@ -12722,7 +12722,7 @@ export const CINEMOJI_MOVIES = [
       "Saverio Raimondo",
       "Maya Rudolph"
     ],
-    "rating": 7.8,
+    "rating": 7.4,
     "runtime": 95,
     "posterPath": "/9x4i9uKGXt8IiiIF5Ey0DIoY738.jpg",
     "tagline": "Prepare for an unforgettable trip.",
@@ -12776,7 +12776,7 @@ export const CINEMOJI_MOVIES = [
       "Mauro Castillo",
       "Jess Darrow"
     ],
-    "rating": 7.6,
+    "rating": 7.2,
     "runtime": 102,
     "posterPath": "/4j0PNHkMr5ax3IA8tjtxcmPU3QT.jpg",
     "tagline": "There's a little magic in all of us...almost all of us.",
@@ -12829,7 +12829,7 @@ export const CINEMOJI_MOVIES = [
       "Ron Perlman",
       "M.C. Gainey"
     ],
-    "rating": 7.6,
+    "rating": 7.7,
     "runtime": 100,
     "posterPath": "/ym7Kst6a4uodryxqbGOxmewF235.jpg",
     "tagline": "They're taking adventure to new lengths.",
@@ -12883,7 +12883,7 @@ export const CINEMOJI_MOVIES = [
       "Jane Lynch",
       "Alan Tudyk"
     ],
-    "rating": 7.4,
+    "rating": 7.7,
     "runtime": 101,
     "posterPath": "/zWoIgZ7mgmPkaZjG0102BSKFIqQ.jpg",
     "tagline": "When the game is over, the fun begins.",
@@ -12938,7 +12938,7 @@ export const CINEMOJI_MOVIES = [
       "T.J. Miller",
       "Jamie Chung"
     ],
-    "rating": 7.7,
+    "rating": 7.8,
     "runtime": 102,
     "posterPath": "/2mxS4wUimwlLmI1xp6QW6NSU361.jpg",
     "tagline": "Drop everything. Save the world.",
@@ -12993,7 +12993,7 @@ export const CINEMOJI_MOVIES = [
       "Miranda Cosgrove",
       "Dana Gaier Ellis"
     ],
-    "rating": 7.3,
+    "rating": 7.6,
     "runtime": 95,
     "posterPath": "/b1BT309QWjtFUlJPLmXmrcHOWEL.jpg",
     "tagline": "Superbad. Superdad.",
@@ -13047,7 +13047,7 @@ export const CINEMOJI_MOVIES = [
       "Goran Višnjić",
       "Jack Black"
     ],
-    "rating": 7.4,
+    "rating": 7.5,
     "runtime": 81,
     "posterPath": "/gLhHHZUzeseRXShoDyC4VqLgsNv.jpg",
     "tagline": "Sub-zero heroes.",
@@ -13101,7 +13101,7 @@ export const CINEMOJI_MOVIES = [
       "Jada Pinkett Smith",
       "Sacha Baron Cohen"
     ],
-    "rating": 6.9,
+    "rating": 7,
     "runtime": 86,
     "posterPath": "/zMpJY5CJKUufG9OTw0In4eAFqPX.jpg",
     "tagline": "They weren't born in the wild... They were shipped there.",
@@ -13153,7 +13153,7 @@ export const CINEMOJI_MOVIES = [
       "Javier Bardem",
       "Josh Brolin"
     ],
-    "rating": 8.1,
+    "rating": 8.4,
     "runtime": 167,
     "posterPath": "/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
     "tagline": "Long live the fighters.",
@@ -13308,7 +13308,7 @@ export const CINEMOJI_MOVIES = [
       "Joseph Gordon-Levitt",
       "Anne Hathaway"
     ],
-    "rating": 7.8,
+    "rating": 8.4,
     "runtime": 165,
     "posterPath": "/hr0L2aueqlP2BYUblTTjmtn0hw4.jpg",
     "tagline": "The legend ends.",
@@ -13361,7 +13361,7 @@ export const CINEMOJI_MOVIES = [
       "Katie Holmes",
       "Gary Oldman"
     ],
-    "rating": 7.7,
+    "rating": 8.2,
     "runtime": 140,
     "posterPath": "/sPX89Td70IDDjVr85jdSBb4rWGr.jpg",
     "tagline": "Evil fears the knight.",
@@ -13415,7 +13415,7 @@ export const CINEMOJI_MOVIES = [
       "Cate Blanchett",
       "Idris Elba"
     ],
-    "rating": 7.6,
+    "rating": 7.9,
     "runtime": 131,
     "posterPath": "/rzRwTcFvttcN1ZpX2xv4j3tSdJu.jpg",
     "tagline": "No hammer. No problem.",
@@ -13468,7 +13468,7 @@ export const CINEMOJI_MOVIES = [
       "Benedict Wong",
       "Mads Mikkelsen"
     ],
-    "rating": 7.4,
+    "rating": 7.5,
     "runtime": 115,
     "posterPath": "/uGBVj3bEbCoZbDjjl9wTxcygko1.jpg",
     "tagline": "The impossibilities are endless.",
@@ -13574,7 +13574,7 @@ export const CINEMOJI_MOVIES = [
       "Sean Astin",
       "Andy Serkis"
     ],
-    "rating": 8.5,
+    "rating": 9,
     "runtime": 201,
     "posterPath": "/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg",
     "tagline": "The journey ends.",
@@ -13627,7 +13627,7 @@ export const CINEMOJI_MOVIES = [
       "Sean Astin",
       "Andy Serkis"
     ],
-    "rating": 8.4,
+    "rating": 8.8,
     "runtime": 179,
     "posterPath": "/5VTN0pR8gcqV3EPUHHfMGnJYN9L.jpg",
     "tagline": "The journey continues.",
@@ -13680,7 +13680,7 @@ export const CINEMOJI_MOVIES = [
       "Donnie Yen",
       "Jiang Wen"
     ],
-    "rating": 7.5,
+    "rating": 7.8,
     "runtime": 133,
     "posterPath": "/i0yw1mFbB7sNGHCs7EXZPzFkdA1.jpg",
     "tagline": "Empires are built on fear. Rebellions are built on hope.",
@@ -13782,7 +13782,7 @@ export const CINEMOJI_MOVIES = [
       "Simon Pegg",
       "Rebecca Ferguson"
     ],
-    "rating": 7.5,
+    "rating": 7.7,
     "runtime": 147,
     "posterPath": "/AkJQpZp9WoNdj7pLYSj1L0RcMMN.jpg",
     "tagline": "Some missions are not a choice.",
@@ -13835,7 +13835,7 @@ export const CINEMOJI_MOVIES = [
       "Famke Janssen",
       "Joe Don Baker"
     ],
-    "rating": 6.9,
+    "rating": 7.2,
     "runtime": 130,
     "posterPath": "/z0ljRnNxIO7CRBhLEO0DvLgAFPR.jpg",
     "tagline": "No limits. No fears. No substitutes.",
@@ -13888,7 +13888,7 @@ export const CINEMOJI_MOVIES = [
       "Mark Strong",
       "Sophie Cookson"
     ],
-    "rating": 7.6,
+    "rating": 7.7,
     "runtime": 129,
     "posterPath": "/r6q9wZK5a2K51KFj4LWVID6Ja1r.jpg",
     "tagline": "Manners maketh man.",
@@ -13941,7 +13941,7 @@ export const CINEMOJI_MOVIES = [
       "Matthew Macfadyen",
       "Dafne Keen"
     ],
-    "rating": 7.6,
+    "rating": 7.5,
     "runtime": 128,
     "posterPath": "/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
     "tagline": "Come together.",
@@ -13994,7 +13994,7 @@ export const CINEMOJI_MOVIES = [
       "Patrick Stewart",
       "Ian McKellen"
     ],
-    "rating": 7.5,
+    "rating": 7.9,
     "runtime": 132,
     "posterPath": "/tYfijzolzgoMOtegh1Y7j2Enorg.jpg",
     "tagline": "To save the future, they must alter the past.",
@@ -14047,7 +14047,7 @@ export const CINEMOJI_MOVIES = [
       "Robin Wright",
       "Danny Huston"
     ],
-    "rating": 7.2,
+    "rating": 7.3,
     "runtime": 141,
     "posterPath": "/v4ncgZjG2Zu8ZW5al1vIZTsSjqX.jpg",
     "tagline": "Power. Grace. Wisdom. Wonder.",
@@ -14100,7 +14100,7 @@ export const CINEMOJI_MOVIES = [
       "Colin Farrell",
       "Paul Dano"
     ],
-    "rating": 7.7,
+    "rating": 7.8,
     "runtime": 177,
     "posterPath": "/74xTEgt7R36Fpooo50r9T25onhq.jpg",
     "tagline": "Unmask the truth.",
@@ -14153,7 +14153,7 @@ export const CINEMOJI_MOVIES = [
       "Finn Wolfhard",
       "Chosen Jacobs"
     ],
-    "rating": 7.2,
+    "rating": 7.3,
     "runtime": 135,
     "posterPath": "/9E2y5Q7WlCVNEhP5GiVTjhEhx1o.jpg",
     "tagline": "You'll float too.",
@@ -14358,7 +14358,7 @@ export const CINEMOJI_MOVIES = [
       "Skeet Ulrich",
       "Rose McGowan"
     ],
-    "rating": 7.4,
+    "rating": 7.5,
     "runtime": 112,
     "posterPath": "/lr9ZIrmuwVmZhpZuTCW8D9g0ZJe.jpg",
     "tagline": "",
@@ -14411,7 +14411,7 @@ export const CINEMOJI_MOVIES = [
       "Danny Glover",
       "Ken Leung"
     ],
-    "rating": 7.4,
+    "rating": 7.6,
     "runtime": 103,
     "posterPath": "/rLNSOudrayDBo1uqXjrhxcjODIC.jpg",
     "tagline": "How much blood would you shed to stay alive?",
@@ -14461,7 +14461,7 @@ export const CINEMOJI_MOVIES = [
       "Jamie Lee Curtis",
       "Nancy Kyes"
     ],
-    "rating": 7.6,
+    "rating": 7.7,
     "runtime": 112,
     "posterPath": "/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg",
     "tagline": "",
@@ -14561,7 +14561,7 @@ export const CINEMOJI_MOVIES = [
       "Max von Sydow",
       "Lee J. Cobb"
     ],
-    "rating": 7.7,
+    "rating": 8.1,
     "runtime": 122,
     "posterPath": "/5x0CeVHJI8tcDx8tUUwYHQSNILq.jpg",
     "tagline": "Something almost beyond comprehension is happening to a girl on this street, in this house…And a man has been sent for as a last resort. This man is The Exorcist.",
@@ -14610,7 +14610,7 @@ export const CINEMOJI_MOVIES = [
       "Ali Larter",
       "Kerr Smith"
     ],
-    "rating": 6.6,
+    "rating": 6.7,
     "runtime": 133,
     "posterPath": "/1mXhlQMnlfvJ2frxTjZSQNnA9Vp.jpg",
     "tagline": "",
@@ -14664,7 +14664,7 @@ export const CINEMOJI_MOVIES = [
       "Dawn French",
       "Keith David"
     ],
-    "rating": 7.9,
+    "rating": 7.8,
     "runtime": 100,
     "posterPath": "/4jeFXQYytChdZYE9JYO7Un87IlW.jpg",
     "tagline": "Be careful what you wish for.",
@@ -14714,7 +14714,7 @@ export const CINEMOJI_MOVIES = [
       "Hugh Bonneville",
       "Sally Hawkins"
     ],
-    "rating": 7.1,
+    "rating": 7.3,
     "runtime": 135,
     "posterPath": "/wpchRGhRhvhtU083PfX2yixXtiw.jpg",
     "tagline": "",
@@ -14764,7 +14764,7 @@ export const CINEMOJI_MOVIES = [
       "Brad Pitt",
       "Tina Fey"
     ],
-    "rating": 7,
+    "rating": 7.3,
     "runtime": 99,
     "posterPath": "/uZ9ytt3sPTx62XTfN56ILSuYWRe.jpg",
     "tagline": "",
@@ -14814,7 +14814,7 @@ export const CINEMOJI_MOVIES = [
       "Harry Connick Jr.",
       "Vin Diesel"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 101,
     "posterPath": "/k1Cv5CHJvqGWK1xJDUJz8DojFEy.jpg",
     "tagline": "",
@@ -14864,7 +14864,7 @@ export const CINEMOJI_MOVIES = [
       "Anna Faris",
       "James Caan"
     ],
-    "rating": 6.7,
+    "rating": 6.9,
     "runtime": 106,
     "posterPath": "/qhOhIKf7QEyQ5dMrRUqs5eTX1Oq.jpg",
     "tagline": "",
@@ -14918,7 +14918,7 @@ export const CINEMOJI_MOVIES = [
       "Kevin James",
       "Fran Drescher"
     ],
-    "rating": 7,
+    "rating": 7.1,
     "runtime": 91,
     "posterPath": "/eJGvzGrsfe2sqTUPv5IwLWXjVuR.jpg",
     "tagline": "Where monsters go to get away from it all.",

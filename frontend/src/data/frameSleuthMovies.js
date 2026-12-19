@@ -16,7 +16,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Robert Duvall",
       "Richard S. Castellano"
     ],
-    "rating": 8.7,
+    "rating": 9.2,
     "runtime": 175,
     "posterPath": "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
     "tagline": "An offer you can't refuse.",
@@ -85,7 +85,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "William Sadler",
       "Clancy Brown"
     ],
-    "rating": 8.7,
+    "rating": 9.3,
     "runtime": 142,
     "posterPath": "/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
     "tagline": "Fear can hold you prisoner. Hope can set you free.",
@@ -153,7 +153,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "E.G. Marshall",
       "Jack Klugman"
     ],
-    "rating": 8.6,
+    "rating": 9,
     "runtime": 97,
     "posterPath": "/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
     "tagline": "It explodes like 12 sticks of dynamite!",
@@ -223,7 +223,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Caroline Goodall",
       "Jonathan Sagall"
     ],
-    "rating": 8.6,
+    "rating": 9,
     "runtime": 195,
     "posterPath": "/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg",
     "tagline": "Whoever saves one life, saves the world entire.",
@@ -292,7 +292,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Robert De Niro",
       "John Cazale"
     ],
-    "rating": 8.6,
+    "rating": 9,
     "runtime": 202,
     "posterPath": "/8a1lJs7mFyGhGhZZDT1azJUoQiZ.jpg",
     "tagline": "The rise and fall of the Corleone empire.",
@@ -361,7 +361,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Emilie De Roo",
       "Dirk van Dijck"
     ],
-    "rating": 8.6,
+    "rating": 7.8,
     "runtime": 99,
     "posterPath": "/iGCtYxfuvXfy0BD5m6p7vKuPOxS.jpg",
     "tagline": "",
@@ -431,7 +431,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Farida Jalal",
       "Anupam Kher"
     ],
-    "rating": 8.5,
+    "rating": 8,
     "runtime": 190,
     "posterPath": "/lfRkUr7DYdHldAqi3PwdQGBRBPM.jpg",
     "tagline": "Come… fall In love, all over again…",
@@ -501,7 +501,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Sally Field",
       "Mykelti Williamson"
     ],
-    "rating": 8.5,
+    "rating": 8.8,
     "runtime": 142,
     "posterPath": "/saHP97rTPS5eLmrLQEcANmKrsFl.jpg",
     "tagline": "The world will never be the same once you've seen it through the eyes of Forrest Gump.",
@@ -570,7 +570,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Lorraine Bracco",
       "Paul Sorvino"
     ],
-    "rating": 8.5,
+    "rating": 8.7,
     "runtime": 145,
     "posterPath": "/9OkCLM73MIU2CrKZbqiT8Ln1wY2.jpg",
     "tagline": "Three decades of life in the mafia.",
@@ -640,7 +640,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Tetsuro Tamba",
       "Masao Mishima"
     ],
-    "rating": 8.5,
+    "rating": 8.6,
     "runtime": 135,
     "posterPath": "/5konZnIbcAxZjP616Cz5o9bKEfW.jpg",
     "tagline": "What befalls others today, may be your own fate tomorrow.",
@@ -710,7 +710,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Jessica Chastain",
       "Casey Affleck"
     ],
-    "rating": 8.5,
+    "rating": 8.7,
     "runtime": 169,
     "posterPath": "/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
     "tagline": "Mankind was born on Earth. It was never meant to die here.",
@@ -850,7 +850,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Bruce Willis",
       "Ving Rhames"
     ],
-    "rating": 8.5,
+    "rating": 8.8,
     "runtime": 154,
     "posterPath": "/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg",
     "tagline": "You won’t know the facts until you’ve seen the fiction.",
@@ -920,7 +920,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Takashi Naito",
       "Yasuko Sawaguchi"
     ],
-    "rating": 8.5,
+    "rating": 8.6,
     "runtime": 125,
     "posterPath": "/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
     "tagline": "Prepare to be spirited away.",
@@ -990,7 +990,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Michael Caine",
       "Maggie Gyllenhaal"
     ],
-    "rating": 8.5,
+    "rating": 9.1,
     "runtime": 152,
     "posterPath": "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
     "tagline": "Welcome to a world without rules.",
@@ -1058,7 +1058,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Aldo Giuffrè",
       "Luigi Pistilli"
     ],
-    "rating": 8.5,
+    "rating": 8.8,
     "runtime": 161,
     "posterPath": "/bX2xnavhMYjWDoZp1VM6VnU1xwe.jpg",
     "tagline": "For three men the Civil War wasn't hell. It was practice.",
@@ -1128,7 +1128,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Michael Clarke Duncan",
       "James Cromwell"
     ],
-    "rating": 8.5,
+    "rating": 8.6,
     "runtime": 189,
     "posterPath": "/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg",
     "tagline": "Paul Edgecomb didn't believe in miracles. Until the day he met one.",
@@ -1198,7 +1198,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Sean Astin",
       "Andy Serkis"
     ],
-    "rating": 8.5,
+    "rating": 9,
     "runtime": 201,
     "posterPath": "/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg",
     "tagline": "The journey ends.",
@@ -1268,7 +1268,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Aoi Yuki",
       "Nobunaga Shimazaki"
     ],
-    "rating": 8.5,
+    "rating": 8.4,
     "runtime": 106,
     "posterPath": "/vfJFJPepRKapMd5G2ro7klIRysq.jpg",
     "tagline": "Separated by distance, connected by fate.",
@@ -1337,7 +1337,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Meat Loaf",
       "Jared Leto"
     ],
-    "rating": 8.4,
+    "rating": 8.8,
     "runtime": 139,
     "posterPath": "/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg",
     "tagline": "Mischief. Mayhem. Soap.",
@@ -1407,7 +1407,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Tatsuya Gashuin",
       "Ryunosuke Kamiki"
     ],
-    "rating": 8.4,
+    "rating": 8.2,
     "runtime": 119,
     "posterPath": "/13kOl2v0nD2OLbVSHnHk8GUFEhO.jpg",
     "tagline": "Love comes first.",
@@ -1477,7 +1477,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Tom Hardy",
       "Elliot Page"
     ],
-    "rating": 8.4,
+    "rating": 8.8,
     "runtime": 148,
     "posterPath": "/xlaY2zyzMfkhk0HSC5VUwzoZPU1.jpg",
     "tagline": "Your mind is the scene of the crime.",
@@ -1546,7 +1546,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Giustino Durano",
       "Sergio Bini Bustric"
     ],
-    "rating": 8.4,
+    "rating": 8.6,
     "runtime": 116,
     "posterPath": "/74hLDKjD5aGYOotO6esUVaeISa2.jpg",
     "tagline": "An unforgettable fable that proves love, family and imagination conquer all.",
@@ -1614,7 +1614,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Danny DeVito",
       "William Redfield"
     ],
-    "rating": 8.4,
+    "rating": 8.6,
     "runtime": 135,
     "posterPath": "/kjWsMh72V6d8KRLV4EOoSJLT1H7.jpg",
     "tagline": "In this clean, orderly, disciplined world, who needs guys like McMurphy? Everybody.",
@@ -1684,7 +1684,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "John Gavin",
       "Martin Balsam"
     ],
-    "rating": 8.4,
+    "rating": 8.5,
     "runtime": 109,
     "posterPath": "/yz4QVqPx3h1hD1DfqqQkCq3rmxW.jpg",
     "tagline": "A new and altogether different screen excitement!!!",
@@ -1754,7 +1754,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "John Cassini",
       "Peter Crombie"
     ],
-    "rating": 8.4,
+    "rating": 8.6,
     "runtime": 127,
     "posterPath": "/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg",
     "tagline": "Gluttony. Greed. Sloth. Envy. Wrath. Pride. Lust.",
@@ -1895,7 +1895,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Billy Dee Williams",
       "Anthony Daniels"
     ],
-    "rating": 8.4,
+    "rating": 8.7,
     "runtime": 124,
     "posterPath": "/nNAeTmF4CtdSgMDplXTDPOpYzsX.jpg",
     "tagline": "The Star Wars saga continues.",
@@ -1965,7 +1965,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Sean Astin",
       "Ian Holm"
     ],
-    "rating": 8.4,
+    "rating": 8.9,
     "runtime": 179,
     "posterPath": "/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
     "tagline": "One ring to rule them all.",
@@ -2035,7 +2035,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Sean Astin",
       "Andy Serkis"
     ],
-    "rating": 8.4,
+    "rating": 8.8,
     "runtime": 179,
     "posterPath": "/5VTN0pR8gcqV3EPUHHfMGnJYN9L.jpg",
     "tagline": "The journey continues.",
@@ -2104,7 +2104,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Maureen Lipman",
       "Emilia Fox"
     ],
-    "rating": 8.4,
+    "rating": 8.5,
     "runtime": 150,
     "posterPath": "/2hFvxCCWrTmCYwfy7yum0GKRi3Y.jpg",
     "tagline": "Music was his passion. Survival was his masterpiece.",
@@ -2174,7 +2174,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Melissa Benoist",
       "Austin Stowell"
     ],
-    "rating": 8.4,
+    "rating": 8.5,
     "runtime": 107,
     "posterPath": "/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
     "tagline": "Do your best, he said…",
@@ -2242,7 +2242,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Jennifer Lien",
       "Ethan Suplee"
     ],
-    "rating": 8.3,
+    "rating": 8.5,
     "runtime": 119,
     "posterPath": "/x2drgoXYZ8484lqyDj7L1CEVR4T.jpg",
     "tagline": "Some legacies must end.",
@@ -2311,7 +2311,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Albert Hall",
       "Laurence Fishburne"
     ],
-    "rating": 8.3,
+    "rating": 8.4,
     "runtime": 147,
     "posterPath": "/gQB8Y5RCMkv2zwzFHbUJX3kAhvA.jpg",
     "tagline": "This is the end...",
@@ -2381,7 +2381,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Lea Thompson",
       "Claudia Wells"
     ],
-    "rating": 8.3,
+    "rating": 8.5,
     "runtime": 116,
     "posterPath": "/vN5B5WgYscRGcQpVhHl6p9DDTP0.jpg",
     "tagline": "He was never in time for his classes... He wasn't in time for his dinner... Then one day... he wasn't in his time at all.",
@@ -2449,7 +2449,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Josh Charles",
       "Gale Hansen"
     ],
-    "rating": 8.3,
+    "rating": 8.1,
     "runtime": 129,
     "posterPath": "/erzbMlcNHOdx24AXOcn2ZKA7R1q.jpg",
     "tagline": "He was their inspiration. He made their lives extraordinary.",
@@ -2519,7 +2519,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Danny Aiello",
       "Peter Appel"
     ],
-    "rating": 8.3,
+    "rating": 8.5,
     "runtime": 111,
     "posterPath": "/bxB2q91nKYp8JNzqE7t7TWBVupB.jpg",
     "tagline": "If you want the job done right, hire a professional.",
@@ -2660,7 +2660,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Brian Tyree Henry",
       "Luna Lauren Vélez"
     ],
-    "rating": 8.3,
+    "rating": 8.5,
     "runtime": 140,
     "posterPath": "/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
     "tagline": "It's how you wear the mask that matters.",
@@ -2729,7 +2729,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Audrey Fleurot",
       "Joséphine de Meaux"
     ],
-    "rating": 8.3,
+    "rating": 8.5,
     "runtime": 113,
     "posterPath": "/1QU7HKgsQbGpzsJbJK4pAVQV9F5.jpg",
     "tagline": "Sometimes you have to reach into someone else's world to find out what's missing in your own.",
@@ -2799,7 +2799,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Nathan Lane",
       "Ernie Sabella"
     ],
-    "rating": 8.3,
+    "rating": 8.5,
     "runtime": 89,
     "posterPath": "/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg",
     "tagline": "The greatest adventure of all is finding our place in the Circle of Life.",
@@ -2868,7 +2868,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Hugo Weaving",
       "Gloria Foster"
     ],
-    "rating": 8.3,
+    "rating": 8.7,
     "runtime": 136,
     "posterPath": "/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg",
     "tagline": "Believe the unbelievable.",
@@ -2938,7 +2938,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Ted Levine",
       "Anthony Heald"
     ],
-    "rating": 8.3,
+    "rating": 8.6,
     "runtime": 119,
     "posterPath": "/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg",
     "tagline": "To enter the mind of a killer she must challenge the mind of a madman.",
@@ -3076,7 +3076,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Harry Dean Stanton",
       "John Hurt"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 117,
     "posterPath": "/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg",
     "tagline": "In space no one can hear you scream.",
@@ -3146,7 +3146,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Chris Hemsworth",
       "Scarlett Johansson"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 181,
     "posterPath": "/bR8ISy1O9XQxqiy0fQFw2BX72RQ.jpg",
     "tagline": "Avenge the fallen.",
@@ -3216,7 +3216,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Josh Brolin",
       "Mark Ruffalo"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 149,
     "posterPath": "/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg",
     "tagline": "An entire universe. Once and for all.",
@@ -3287,7 +3287,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Alanna Ubach",
       "Renée Victor"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 105,
     "posterPath": "/6Ryitt95xrO8KXuqRGm1fUuNwqF.jpg",
     "tagline": "The celebration of a lifetime.",
@@ -3356,7 +3356,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Kerry Washington",
       "Samuel L. Jackson"
     ],
-    "rating": 8.2,
+    "rating": 8.5,
     "runtime": 165,
     "posterPath": "/7oWY8VDWW7thTzWh3OKYRkWUlD5.jpg",
     "tagline": "Life, liberty, and the pursuit of vengeance.",
@@ -3426,7 +3426,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Oliver Reed",
       "Richard Harris"
     ],
-    "rating": 8.2,
+    "rating": 8.5,
     "runtime": 155,
     "posterPath": "/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg",
     "tagline": "What we do in life echoes in eternity.",
@@ -3494,7 +3494,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Stellan Skarsgård",
       "Minnie Driver"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 127,
     "posterPath": "/z2FnLKpFi1HPO7BEJxdkv6hpJSU.jpg",
     "tagline": "Some people can never believe in themselves, until someone believes in them.",
@@ -3634,7 +3634,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Teresa Palmer",
       "Luke Bracey"
     ],
-    "rating": 8.2,
+    "rating": 8.1,
     "runtime": 139,
     "posterPath": "/fnOMP6mjmOmZwmlC1n0K7ivrzt1.jpg",
     "tagline": "One of the greatest heroes in American history never fired a bullet.",
@@ -3704,7 +3704,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Eli Roth",
       "Michael Fassbender"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 153,
     "posterPath": "/aupnPtagH9JVBuMrGEanf4iqXEQ.jpg",
     "tagline": "Once upon a time in Nazi occupied France...",
@@ -3773,7 +3773,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Mark Boone Junior",
       "Russ Fega"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 113,
     "posterPath": "/nzlv62aC0octS5AklAiWpXLX9Z0.jpg",
     "tagline": "Some memories are best forgotten.",
@@ -3842,7 +3842,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Kim Byeong-ok",
       "Ji Dae-han"
     ],
-    "rating": 8.2,
+    "rating": 8.3,
     "runtime": 120,
     "posterPath": "/pWDtjs568ZfOTMbURQBYuT4Qxka.jpg",
     "tagline": "15 years of imprisonment, five days of vengeance.",
@@ -3914,7 +3914,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Wagner Moura",
       "Florence Pugh"
     ],
-    "rating": 8.2,
+    "rating": 7.9,
     "runtime": 103,
     "posterPath": "/kuf6dutpsT0vSVehic3EZIqkOBt.jpg",
     "tagline": "Say hola to his little friends.",
@@ -3984,7 +3984,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Barry Pepper",
       "Adam Goldberg"
     ],
-    "rating": 8.2,
+    "rating": 8.6,
     "runtime": 169,
     "posterPath": "/uqx37cS8cpHg8U35f9U5IBlrCV3.jpg",
     "tagline": "The mission is a man.",
@@ -4054,7 +4054,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Mary Elizabeth Mastrantonio",
       "Robert Loggia"
     ],
-    "rating": 8.2,
+    "rating": 8.3,
     "runtime": 170,
     "posterPath": "/iQ5ztdjvteGeboxtmRdXEChJOHh.jpg",
     "tagline": "He loved the American Dream. With a vengeance.",
@@ -4194,7 +4194,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Peter Cushing",
       "Alec Guinness"
     ],
-    "rating": 8.2,
+    "rating": 8.6,
     "runtime": 121,
     "posterPath": "/fai0rspsNeJCS69wHNjOdWxcI7P.jpg",
     "tagline": "A long time ago in a galaxy far, far away...",
@@ -4264,7 +4264,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Robert Patrick",
       "Earl Boen"
     ],
-    "rating": 8.2,
+    "rating": 8.6,
     "runtime": 137,
     "posterPath": "/jFTVD4XoWQTcg7wdyJKa8PEds5q.jpg",
     "tagline": "It's nothing personal.",
@@ -4334,7 +4334,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Mark Wahlberg",
       "Martin Sheen"
     ],
-    "rating": 8.2,
+    "rating": 8.5,
     "runtime": 151,
     "posterPath": "/nT97ifVT2J1yMQmeq20Qblg61T.jpg",
     "tagline": "Cops or criminals. When you’re facing a loaded gun, what’s the difference?",
@@ -4402,7 +4402,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Octavia Spencer",
       "Jessica Chastain"
     ],
-    "rating": 8.2,
+    "rating": 8.1,
     "runtime": 146,
     "posterPath": "/3kmfoWWEc9Vtyuaf9v5VipRgdjx.jpg",
     "tagline": "Change begins with a whisper.",
@@ -4472,7 +4472,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Piper Perabo",
       "Rebecca Hall"
     ],
-    "rating": 8.2,
+    "rating": 8.5,
     "runtime": 131,
     "posterPath": "/Ag2B2KHKQPukjH7WutmgnnSNurZ.jpg",
     "tagline": "Are you watching closely?",
@@ -4541,7 +4541,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Scatman Crothers",
       "Barry Nelson"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 144,
     "posterPath": "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
     "tagline": "A masterpiece of modern horror.",
@@ -4680,7 +4680,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Kevin Pollak",
       "Kevin Spacey"
     ],
-    "rating": 8.2,
+    "rating": 8.5,
     "runtime": 106,
     "posterPath": "/99X2SgyFunJFXGAYnDv3sb9pnUD.jpg",
     "tagline": "Five criminals. One line up. No coincidence.",
@@ -4818,7 +4818,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Amira Casar",
       "Esther Garrel"
     ],
-    "rating": 8.1,
+    "rating": 7.8,
     "runtime": 132,
     "posterPath": "/gXiE0WveDnT0n5J4sW9TMxXF4oT.jpg",
     "tagline": "Is it better to speak or die?",
@@ -4887,7 +4887,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Javier Bardem",
       "Josh Brolin"
     ],
-    "rating": 8.1,
+    "rating": 8.4,
     "runtime": 167,
     "posterPath": "/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
     "tagline": "Long live the fighters.",
@@ -4957,7 +4957,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Mark Ruffalo",
       "Elijah Wood"
     ],
-    "rating": 8.1,
+    "rating": 8.3,
     "runtime": 108,
     "posterPath": "/5MwkWH9tYHv3mV9OdYTMR5qreIz.jpg",
     "tagline": "You can erase someone from your mind. Getting them out of your heart is another story.",
@@ -5026,7 +5026,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "R. Lee Ermey",
       "Dorian Harewood"
     ],
-    "rating": 8.1,
+    "rating": 8.2,
     "runtime": 117,
     "posterPath": "/kMKyx1k8hWWscYFnPbnxxN4Eqo4.jpg",
     "tagline": "In Vietnam, the wind doesn't blow. It sucks.",
@@ -5164,7 +5164,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Kevin Costner",
       "Kirsten Dunst"
     ],
-    "rating": 8.1,
+    "rating": 7.8,
     "runtime": 127,
     "posterPath": "/9lfz2W2uGjyow3am00rsPJ8iOyq.jpg",
     "tagline": "Meet the women you don't know, behind the mission you do.",
@@ -5234,7 +5234,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Frances Conroy",
       "Brett Cullen"
     ],
-    "rating": 8.1,
+    "rating": 8.3,
     "runtime": 122,
     "posterPath": "/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg",
     "tagline": "Put on a happy face.",
@@ -5373,7 +5373,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Rosamund Pike",
       "Carey Mulligan"
     ],
-    "rating": 8.1,
+    "rating": 7.8,
     "runtime": 128,
     "posterPath": "/o8UhmEbWPHmTUxP0lMuCoqNkbB3.jpg",
     "tagline": "Sometimes the last person on earth you want to be with is the one person you can't be without.",
@@ -5443,7 +5443,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Maria Bello",
       "Terrence Howard"
     ],
-    "rating": 8.1,
+    "rating": 8.2,
     "runtime": 153,
     "posterPath": "/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg",
     "tagline": "How far would you go to protect your child?",
@@ -5512,7 +5512,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Chris Penn",
       "Steve Buscemi"
     ],
-    "rating": 8.1,
+    "rating": 8.2,
     "runtime": 99,
     "posterPath": "/xi8Iu6qyTfyZVDVy60raIOYJJmk.jpg",
     "tagline": "Every dog has his day.",
@@ -5584,7 +5584,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Rachel House",
       "Alice Braga"
     ],
-    "rating": 8.1,
+    "rating": 8,
     "runtime": 101,
     "posterPath": "/hm58Jw4Lw8OIeECIq5qyPYhAeRJ.jpg",
     "tagline": "Everybody has a soul. Joe Gardner is about to find his.",
@@ -5653,7 +5653,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Harvey Keitel",
       "Peter Boyle"
     ],
-    "rating": 8.1,
+    "rating": 8.2,
     "runtime": 114,
     "posterPath": "/ekstpH614fwDX8DUln1a2Opz0N8.jpg",
     "tagline": "On every street in every city in this country, there's a nobody who dreams of being somebody. He's a lonely forgotten man desperate to prove that he's alive.",
@@ -5723,7 +5723,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Chris Hemsworth",
       "Scarlett Johansson"
     ],
-    "rating": 8.1,
+    "rating": 8,
     "runtime": 143,
     "posterPath": "/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",
     "tagline": "Some assembly required.",
@@ -5862,7 +5862,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Fred Willard",
       "John Ratzenberger"
     ],
-    "rating": 8.1,
+    "rating": 8.4,
     "runtime": 98,
     "posterPath": "/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg",
     "tagline": "After 700 years of doing what he was built for, he'll discover what he was meant for.",
@@ -5932,7 +5932,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Ray Fisher",
       "Jason Momoa"
     ],
-    "rating": 8.1,
+    "rating": 7.9,
     "runtime": 242,
     "posterPath": "/tnAuB8q5vv7Ax9UAEje5Xi4BXik.jpg",
     "tagline": "Us united.",
@@ -6002,7 +6002,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Andrew Scott",
       "Richard Madden"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 119,
     "posterPath": "/iZf0KyrE25z1sage4SYFLCCrMi9.jpg",
     "tagline": "Time is the enemy.",
@@ -6072,7 +6072,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Douglas Rain",
       "Daniel Richter"
     ],
-    "rating": 8,
+    "rating": 8.3,
     "runtime": 149,
     "posterPath": "/ve72VxNqjGM69Uky4WTo2bK6rfq.jpg",
     "tagline": "An epic drama of adventure and exploration.",
@@ -6142,7 +6142,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Paul Reiser",
       "Lance Henriksen"
     ],
-    "rating": 8,
+    "rating": 8.4,
     "runtime": 137,
     "posterPath": "/r1x5JGpyqZU8PYhbs4UcrO1Xb6x.jpg",
     "tagline": "This time it's war.",
@@ -6210,7 +6210,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Wes Bentley",
       "Mena Suvari"
     ],
-    "rating": 8,
+    "rating": 8.3,
     "runtime": 122,
     "posterPath": "/wby9315QzVKdW9BonAefg8jGTTb.jpg",
     "tagline": "... look closer",
@@ -6279,7 +6279,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Martin Sheen",
       "Nathalie Baye"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 141,
     "posterPath": "/ctjEj2xM32OvBXCq8zAdK3ZrsAj.jpg",
     "tagline": "The true story of a real fake.",
@@ -6348,7 +6348,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Paul Walter Hauser",
       "John McCrea"
     ],
-    "rating": 8,
+    "rating": 7.3,
     "runtime": 134,
     "posterPath": "/hjS9mH8KvRiGHgjk6VUZH7OT0Ng.jpg",
     "tagline": "Hello cruel world.",
@@ -6418,7 +6418,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Caitríona Balfe",
       "Josh Lucas"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 153,
     "posterPath": "/dR1Ju50iudrOh3YgfwkAU1g2HZe.jpg",
     "tagline": "They took the American dream for a ride.",
@@ -6486,7 +6486,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Ahney Her",
       "Brian Haley"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 116,
     "posterPath": "/zUybYvxWdAJy5hhYovsXtHSWI1l.jpg",
     "tagline": "Get off my lawn.",
@@ -6625,7 +6625,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Taika Waititi",
       "Sam Rockwell"
     ],
-    "rating": 8,
+    "rating": 7.9,
     "runtime": 108,
     "posterPath": "/1mqL7VG4Ix8wmxwypmCA1HTHBky.jpg",
     "tagline": "An anti-hate satire.",
@@ -6694,7 +6694,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Richard Attenborough",
       "Bob Peck"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 127,
     "posterPath": "/d9mtMGQDLANKieb9PbD3yK7xxzo.jpg",
     "tagline": "An adventure 65 million years in the making.",
@@ -6763,7 +6763,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Daryl Hannah",
       "David Carradine"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 111,
     "posterPath": "/v7TaX8kXMXs5yFFGR41guUDNcnB.jpg",
     "tagline": "Here comes the bride.",
@@ -6831,7 +6831,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Jay Baruchel",
       "Mike Colter"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 132,
     "posterPath": "/jcfEqKdWF1zeyvECPqp3mkWLct2.jpg",
     "tagline": "Beyond his silence, there is a past. Beyond her dreams, there is a feeling. Beyond hope, there is a memory. Beyond their journey, there is a love.",
@@ -6901,7 +6901,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Woody Harrelson",
       "Kelly Macdonald"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 122,
     "posterPath": "/6d5XOczc226jECq0LIX0siKtgHR.jpg",
     "tagline": "There are no clean getaways.",
@@ -6971,7 +6971,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Robert Downey Jr.",
       "Florence Pugh"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 181,
     "posterPath": "/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
     "tagline": "The world forever changes.",
@@ -7039,7 +7039,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Marlon Wayans",
       "Christopher McDonald"
     ],
-    "rating": 8,
+    "rating": 8.3,
     "runtime": 102,
     "posterPath": "/9BTwsLaMVHOGFlmsSlx5QYCaXb.jpg",
     "tagline": "A look into addiction and how it overcomes the mind and body.",
@@ -7108,7 +7108,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Sean Bridgers",
       "Tom McCamus"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 118,
     "posterPath": "/2hHDMeYyZjbGWn0BeNH1cTMxuM7.jpg",
     "tagline": "Love knows no boundaries.",
@@ -7177,7 +7177,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Adrien Brody",
       "Willem Dafoe"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 100,
     "posterPath": "/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg",
     "tagline": "A murder case of Madam D. with enormous wealth and the most outrageous events surrounding her sudden death!",
@@ -7318,7 +7318,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Olivia Williams",
       "Trevor Morgan"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 107,
     "posterPath": "/vOyfUXNFSnaTk7Vk5AjpsKTUWsu.jpg",
     "tagline": "Not every gift is a blessing.",
@@ -7388,7 +7388,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Matthew McConaughey",
       "Kyle Chandler"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 180,
     "posterPath": "/kW9LmvYHAaS9iA0tHmZVq8hQYoq.jpg",
     "tagline": "Earn. Spend. Party.",
@@ -7459,7 +7459,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Jim Varney",
       "Wallace Shawn"
     ],
-    "rating": 8,
+    "rating": 8.3,
     "runtime": 81,
     "posterPath": "/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",
     "tagline": "Hang on for the comedy that goes to infinity and beyond!",
@@ -7528,7 +7528,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Kevin McKidd",
       "Robert Carlyle"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 94,
     "posterPath": "/1jUC02qsqS2NxBMFarbIhcQtazV.jpg",
     "tagline": "Choose life.",
@@ -7599,7 +7599,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Bob Peterson",
       "Delroy Lindo"
     ],
-    "rating": 8,
+    "rating": 8.3,
     "runtime": 96,
     "posterPath": "/mFvoEwSfLqbcWwFsDjQebn9bzFe.jpg",
     "tagline": "Change is in the air.",
@@ -7668,7 +7668,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Benedict Cumberbatch",
       "Paul Dano"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 134,
     "posterPath": "/xdANQijuNrJaw1HA61rDccME4Tm.jpg",
     "tagline": "The extraordinary true story of Solomon Northup.",
@@ -7737,7 +7737,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Paul Bettany",
       "Christopher Plummer"
     ],
-    "rating": 7.9,
+    "rating": 8.2,
     "runtime": 135,
     "posterPath": "/rEIg5yJdNOt9fmX4P8gU9LeNoTQ.jpg",
     "tagline": "He saw the world in a way no one could have imagined.",
@@ -7807,7 +7807,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Tom Hollander",
       "Margot Robbie"
     ],
-    "rating": 7.9,
+    "rating": 7.8,
     "runtime": 123,
     "posterPath": "/ls6zswrOZVhCXQBh96DlbnLBajM.jpg",
     "tagline": "What if every moment in life came with a second chance?",
@@ -7876,7 +7876,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Serge Merlin",
       "Jamel Debbouze"
     ],
-    "rating": 7.9,
+    "rating": 8.2,
     "runtime": 122,
     "posterPath": "/nSxDa3M9aMvGVLoItzWTepQ5h5d.jpg",
     "tagline": "She’ll change your life.",
@@ -7946,7 +7946,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Edward James Olmos",
       "M. Emmet Walsh"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 118,
     "posterPath": "/63N9uy8nd9j7Eog2axPQ8lbr3Wj.jpg",
     "tagline": "Man has made his match ...now it's his problem.",
@@ -8085,7 +8085,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Patrick McGoohan",
       "Angus Macfadyen"
     ],
-    "rating": 7.9,
+    "rating": 8.3,
     "runtime": 178,
     "posterPath": "/or1gBugydmjToAEq7OZY0owwFk.jpg",
     "tagline": "Every man dies, not every man really lives.",
@@ -8156,7 +8156,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Dawn French",
       "Keith David"
     ],
-    "rating": 7.9,
+    "rating": 7.8,
     "runtime": 100,
     "posterPath": "/4jeFXQYytChdZYE9JYO7Un87IlW.jpg",
     "tagline": "Be careful what you wish for.",
@@ -8295,7 +8295,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Tyler Perry",
       "Carrie Coon"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 149,
     "posterPath": "/ts996lKsxvjkO2yiYG0ht4qAicO.jpg",
     "tagline": "You don't know what you've got 'til it's...",
@@ -8365,7 +8365,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Vin Diesel",
       "Bradley Cooper"
     ],
-    "rating": 7.9,
+    "rating": 8,
     "runtime": 121,
     "posterPath": "/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg",
     "tagline": "You're Welcome.",
@@ -8504,7 +8504,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Richard Harris",
       "Tom Felton"
     ],
-    "rating": 7.9,
+    "rating": 7.7,
     "runtime": 152,
     "posterPath": "/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg",
     "tagline": "Let the magic begin.",
@@ -8574,7 +8574,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Jon Voight",
       "Tom Sizemore"
     ],
-    "rating": 7.9,
+    "rating": 8.3,
     "runtime": 170,
     "posterPath": "/umSVjVdbVwtx5ryCA2QXL44Durm.jpg",
     "tagline": "A Los Angeles crime saga.",
@@ -8645,7 +8645,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "America Ferrera",
       "Jonah Hill"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 98,
     "posterPath": "/ygGmAO60t8GyqUo9xYeYxSZAR3b.jpg",
     "tagline": "What started as fire and fury will become friendship.",
@@ -8714,7 +8714,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Alison Doody",
       "John Rhys-Davies"
     ],
-    "rating": 7.9,
+    "rating": 8.2,
     "runtime": 127,
     "posterPath": "/sizg1AU8f8JDZX4QIgE4pjUMBvx.jpg",
     "tagline": "Have the adventure of your life keeping up with the Joneses.",
@@ -8786,7 +8786,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Bill Hader",
       "Lewis Black"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 95,
     "posterPath": "/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg",
     "tagline": "Meet the little voices inside your head.",
@@ -8856,7 +8856,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Michael Madsen",
       "Gordon Liu Chia-hui"
     ],
-    "rating": 7.9,
+    "rating": 8,
     "runtime": 136,
     "posterPath": "/2yhg0mZQMhDyvUQ4rG1IZ4oIA8L.jpg",
     "tagline": "The bride is back for the final cut.",
@@ -8926,7 +8926,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Rosemarie DeWitt",
       "Finn Wittrock"
     ],
-    "rating": 7.9,
+    "rating": 8,
     "runtime": 129,
     "posterPath": "/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
     "tagline": "Here's to the fools who dream.",
@@ -8995,7 +8995,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Charles Dance",
       "Brendan Coyle"
     ],
-    "rating": 7.9,
+    "rating": 7.4,
     "runtime": 110,
     "posterPath": "/oo2Q3T8juOYFh2G1YJ3oSMAfUyq.jpg",
     "tagline": "Live boldly.",
@@ -9066,7 +9066,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Steve Buscemi",
       "James Coburn"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 92,
     "posterPath": "/wFSpyMsp7H0ttERbxY7Trlv8xry.jpg",
     "tagline": "It's nothing personal. It's just their job.",
@@ -9136,7 +9136,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Miguel Ferrer",
       "Harvey Fierstein"
     ],
-    "rating": 7.9,
+    "rating": 7.7,
     "runtime": 88,
     "posterPath": "/jAbexAtB0aSfP5Ay4TpWHARyVnG.jpg",
     "tagline": "The flower that blooms in adversity is the most rare and beautiful of all.",
@@ -9205,7 +9205,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Christopher Lloyd",
       "Michael Ironside"
     ],
-    "rating": 7.9,
+    "rating": 7.3,
     "runtime": 91,
     "posterPath": "/oBgWY00bEFeZ9N25wWVyuQddbAo.jpg",
     "tagline": "Never underestimate a nobody.",
@@ -9274,7 +9274,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "John Rhys-Davies",
       "Ronald Lacey"
     ],
-    "rating": 7.9,
+    "rating": 8.4,
     "runtime": 115,
     "posterPath": "/ceG9VzoRAVGwivFU403Wc3AHRys.jpg",
     "tagline": "The return of the great adventure.",
@@ -9344,7 +9344,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Billy Dee Williams",
       "Anthony Daniels"
     ],
-    "rating": 7.9,
+    "rating": 8.3,
     "runtime": 132,
     "posterPath": "/jQYlydvHm3kUix1f8prMucrplhm.jpg",
     "tagline": "Return to a galaxy far far away.",
@@ -9414,7 +9414,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Jacob Batalon",
       "Jon Favreau"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 148,
     "posterPath": "/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
     "tagline": "Enter the Multiverse.",
@@ -9483,7 +9483,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Steve Buscemi",
       "David Huddleston"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 117,
     "posterPath": "/3bv6WAp6BSxxYvB5ozKFUYuRA8C.jpg",
     "tagline": "Times like these call for a Big Lebowski.",
@@ -9551,7 +9551,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Rebecca Ferguson",
       "Zendaya"
     ],
-    "rating": 7.9,
+    "rating": 7.5,
     "runtime": 105,
     "posterPath": "/b9CeobiihCx1uG1tpw8hXmpi7nm.jpg",
     "tagline": "The impossible comes true.",
@@ -9690,7 +9690,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "James Garner",
       "Joan Allen"
     ],
-    "rating": 7.9,
+    "rating": 7.8,
     "runtime": 123,
     "posterPath": "/rNzQyW4f8B8cQeg7Dgj3n6eT5k9.jpg",
     "tagline": "Behind every great love is a great story.",
@@ -9758,7 +9758,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Brian Howe",
       "James Karen"
     ],
-    "rating": 7.9,
+    "rating": 8,
     "runtime": 117,
     "posterPath": "/lBYOKAMcxIvuk9s9hMuecB9dPBV.jpg",
     "tagline": "For his son, one man will reach for the impossible.",
@@ -9827,7 +9827,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Kathy Bates",
       "Frances Fisher"
     ],
-    "rating": 7.9,
+    "rating": 8,
     "runtime": 194,
     "posterPath": "/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
     "tagline": "Nothing on earth could come between them.",
@@ -9897,7 +9897,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Stephen Fry",
       "John Hurt"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 132,
     "posterPath": "/1avD1JeaRiJX5M4ahPdZPypGoGN.jpg",
     "tagline": "People should not be afraid of their governments. Governments should be afraid of their people.",
@@ -10036,7 +10036,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Bonnie Bedelia",
       "Reginald VelJohnson"
     ],
-    "rating": 7.8,
+    "rating": 8.2,
     "runtime": 132,
     "posterPath": "/7Bjd8kfmDSOzpmhySpEhkUyK2oH.jpg",
     "tagline": "40 stories of sheer adventure!",
@@ -10106,7 +10106,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Drew Barrymore",
       "Beth Grant"
     ],
-    "rating": 7.8,
+    "rating": 8,
     "runtime": 114,
     "posterPath": "/j2AtZFsflxiluaNtajMTI0Avm8C.jpg",
     "tagline": "28 days, 6 hours, 42 minutes, 12 seconds... that is when the world will end.",
@@ -10175,7 +10175,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Jason Momoa",
       "Stellan Skarsgård"
     ],
-    "rating": 7.8,
+    "rating": 8,
     "runtime": 155,
     "posterPath": "/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
     "tagline": "It begins.",
@@ -10245,7 +10245,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Peter Stormare",
       "Harve Presnell"
     ],
-    "rating": 7.8,
+    "rating": 8.1,
     "runtime": 98,
     "posterPath": "/rt7cpEr1uP6RTZykBFhBTcRaKvG.jpg",
     "tagline": "A lot can happen in the middle of nowhere.",
@@ -10315,7 +10315,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Willem Dafoe",
       "Geoffrey Rush"
     ],
-    "rating": 7.8,
+    "rating": 8.2,
     "runtime": 100,
     "posterPath": "/eHuGQ10FUzK1mdOY69wF5pGgEf5.jpg",
     "tagline": "There are 3.7 trillion fish in the ocean. They're looking for one.",
@@ -10384,7 +10384,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Brendan Gleeson",
       "Michael Gambon"
     ],
-    "rating": 7.8,
+    "rating": 7.7,
     "runtime": 157,
     "posterPath": "/fECBtHlr0RB3foNHDiCBXeg9Bv9.jpg",
     "tagline": "Dark and difficult times lie ahead.",
@@ -10454,7 +10454,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Lisa Renee Pitts",
       "Gabe Gomez"
     ],
-    "rating": 7.8,
+    "rating": 7.9,
     "runtime": 126,
     "posterPath": "/eCOtqtfvn7mxGl6nfmq4b1exJRc.jpg",
     "tagline": "A Spike Jonze love story.",
@@ -10523,7 +10523,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Jena Malone",
       "Brian H. Dierker"
     ],
-    "rating": 7.8,
+    "rating": 8,
     "runtime": 148,
     "posterPath": "/jnLnLYP5pGDfri04gxtAqAvkHMw.jpg",
     "tagline": "Into the heart. Into the soul.",
@@ -10593,7 +10593,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Jamie Lee Curtis",
       "Michael Shannon"
     ],
-    "rating": 7.8,
+    "rating": 7.9,
     "runtime": 131,
     "posterPath": "/pThyQovXQrw2m0s9x82twj48Jq4.jpg",
     "tagline": "Hell, any of them could have done it.",
@@ -10663,7 +10663,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Elizabeth Rodriguez",
       "Boyd Holbrook"
     ],
-    "rating": 7.8,
+    "rating": 8.1,
     "runtime": 137,
     "posterPath": "/fnbjcRDYn6YviCcePDnGdyAkYsB.jpg",
     "tagline": "Someone has come along.",
@@ -10735,7 +10735,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Saverio Raimondo",
       "Maya Rudolph"
     ],
-    "rating": 7.8,
+    "rating": 7.4,
     "runtime": 95,
     "posterPath": "/9x4i9uKGXt8IiiIF5Ey0DIoY738.jpg",
     "tagline": "Prepare for an unforgettable trip.",
@@ -10805,7 +10805,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Doug Jones",
       "Ariadna Gil"
     ],
-    "rating": 7.8,
+    "rating": 8.2,
     "runtime": 118,
     "posterPath": "/khBQ6nN5FLfg9XgPXIZDkABJjqo.jpg",
     "tagline": "Innocence has a power evil cannot imagine.",
@@ -10875,7 +10875,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Keira Knightley",
       "Jack Davenport"
     ],
-    "rating": 7.8,
+    "rating": 8.1,
     "runtime": 143,
     "posterPath": "/poHwCZeWzJCShH7tOjg8RIoyjcw.jpg",
     "tagline": "Prepare to be blown out of the water.",
@@ -10946,7 +10946,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Brian Dennehy",
       "Peter Sohn"
     ],
-    "rating": 7.8,
+    "rating": 8.1,
     "runtime": 111,
     "posterPath": "/t3vaWRPSf6WjDSamIkKDs1iQWna.jpg",
     "tagline": "He's dying to become a chef.",
@@ -11014,7 +11014,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Carl Weathers",
       "Burgess Meredith"
     ],
-    "rating": 7.8,
+    "rating": 8.1,
     "runtime": 120,
     "posterPath": "/raayaQ9WTUGolsYHPWc2bGonu58.jpg",
     "tagline": "His whole life was a million-to-one shot.",
@@ -11086,7 +11086,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "John Lithgow",
       "Vincent Cassel"
     ],
-    "rating": 7.8,
+    "rating": 7.9,
     "runtime": 90,
     "posterPath": "/iB64vpL3dIObOtMZgX3RqdVdQDc.jpg",
     "tagline": "The greatest fairy tale never told.",
@@ -11155,7 +11155,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Brad Pitt",
       "Dennis Farina"
     ],
-    "rating": 7.8,
+    "rating": 8.2,
     "runtime": 103,
     "posterPath": "/kIBMvdZ3qLUycHLbT6IFs7UtaCq.jpg",
     "tagline": "Stealin' stones and breakin' bones.",
@@ -11224,7 +11224,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Liev Schreiber",
       "John Slattery"
     ],
-    "rating": 7.8,
+    "rating": 8.1,
     "runtime": 129,
     "posterPath": "/8DPGG400FgaFWaqcv11n8mRd2NG.jpg",
     "tagline": "Break the story. Break the silence.",
@@ -11294,7 +11294,7 @@ export const FRAME_SLEUTH_MOVIES = [
       "Joseph Gordon-Levitt",
       "Anne Hathaway"
     ],
-    "rating": 7.8,
+    "rating": 8.4,
     "runtime": 165,
     "posterPath": "/hr0L2aueqlP2BYUblTTjmtn0hw4.jpg",
     "tagline": "The legend ends.",
