@@ -1083,7 +1083,7 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
                   )}
                 </div>
                 <div>
-                  <h3 className="text-base font-extrabold text-white">
+                  <h3 className="font-cinema text-base font-extrabold tracking-wide text-white">
                     {gameStatus === 'WON'
                       ? `Solved on Frame ${guesses.length}/${MAX_FRAMES}`
                       : gaveUp

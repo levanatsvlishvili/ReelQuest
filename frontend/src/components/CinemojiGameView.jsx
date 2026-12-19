@@ -875,7 +875,7 @@ export function CinemojiGameView({ onSelectGame, onOpenLeaderboard }) {
                   )}
                 </div>
                 <div>
-                  <h3 className="text-base font-extrabold text-white">
+                  <h3 className="font-cinema text-base font-extrabold tracking-wide text-white">
                     {gameStatus === 'WON'
                       ? `Solved on Attempt ${guesses.length}/${MAX_ATTEMPTS}`
                       : gaveUp

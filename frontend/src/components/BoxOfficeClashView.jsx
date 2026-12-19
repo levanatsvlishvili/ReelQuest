@@ -514,7 +514,7 @@ export function BoxOfficeClashView({ onOpenPro, onOpenAuth, onSelectGame, onOpen
                 <span className="inline-block rounded-full bg-gold/20 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-gold border border-gold/30">
                   Benchmark Film
                 </span>
-                <h3 className="text-xl sm:text-2xl font-black text-white leading-tight line-clamp-2">
+                <h3 className="font-marquee text-2xl sm:text-3xl tracking-wide text-white leading-none line-clamp-2 pt-0.5">
                   {movieA?.title}
                 </h3>
                 <div className="flex items-center gap-2 text-xs text-slate-300">
@@ -560,7 +560,7 @@ export function BoxOfficeClashView({ onOpenPro, onOpenAuth, onSelectGame, onOpen
                 <span className="inline-block rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-emerald-300 border border-emerald-500/30">
                   The Contender
                 </span>
-                <h3 className="text-xl sm:text-2xl font-black text-white leading-tight line-clamp-2">
+                <h3 className="font-marquee text-2xl sm:text-3xl tracking-wide text-white leading-none line-clamp-2 pt-0.5">
                   {movieB?.title}
                 </h3>
                 <div className="flex items-center gap-2 text-xs text-slate-300">
