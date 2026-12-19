@@ -31,10 +31,10 @@ const COL_CRITERIA = [
   { id: 'col_thriller', label: 'Thriller', group: 'genre', test: (m) => m.genres?.includes('Thriller') },
   { id: 'col_comedy', label: 'Comedy', group: 'genre', test: (m) => m.genres?.includes('Comedy') },
   { id: 'col_adventure', label: 'Adventure', group: 'genre', test: (m) => m.genres?.includes('Adventure') },
+  { id: 'col_mystery', label: 'Mystery', group: 'genre', test: (m) => m.genres?.includes('Mystery') },
   { id: 'col_imdb8', label: 'IMDb 8.0+', group: 'rating', test: (m) => m.rating >= 8.0 },
   { id: 'col_imdb75', label: 'IMDb 7.5+', group: 'rating', test: (m) => m.rating >= 7.5 },
-  { id: 'col_long', label: '2h 15m+ Runtime', group: 'runtime', test: (m) => m.runtime >= 135 },
-  { id: 'col_short', label: 'Under 105m', group: 'runtime', test: (m) => m.runtime > 0 && m.runtime < 105 },
+  { id: 'col_1990s', label: '1990s', group: 'decade', test: (m) => m.year >= 1990 && m.year <= 1999 },
   { id: 'col_2000s', label: '2000s', group: 'decade', test: (m) => m.year >= 2000 && m.year <= 2009 },
   { id: 'col_2010s', label: '2010s', group: 'decade', test: (m) => m.year >= 2010 && m.year <= 2019 }
 ];

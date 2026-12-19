@@ -10,7 +10,11 @@ import {
   Check,
   Film,
   Plus,
-  Eye
+  Eye,
+  User,
+  Clapperboard,
+  Calendar,
+  Star
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getTmdbImageUrl } from '../api/client';
@@ -28,6 +32,22 @@ import { playClick, playNodeConnect, playVictory, playDefeat } from '../utils/so
 
 const MAX_GUESSES = 11;
 
+function CategoryHeaderBadge({ group }) {
+  switch (group) {
+    case 'person':
+      return { icon: User, tag: 'Actor' };
+    case 'director':
+      return { icon: Clapperboard, tag: 'Director' };
+    case 'decade':
+      return { icon: Calendar, tag: 'Era' };
+    case 'rating':
+      return { icon: Star, tag: 'IMDb' };
+    case 'genre':
+    default:
+      return { icon: Film, tag: 'Genre' };
+  }
+}
+
 export function CinegridGameView({ onSelectGame }) {
   const { user, stats, recordMatchStats } = useAuth();
   const todayStr = useMemo(() => new Date().toISOString().slice(0, 10), []);
@@ -36,10 +56,12 @@ export function CinegridGameView({ onSelectGame }) {
 
   const [cells, setCells] = useState(() => Array(9).fill(null));
   const [guessesUsed, setGuessesUsed] = useState(0);
+  const [guessOutcomes, setGuessOutcomes] = useState([]);
   const [gameStatus, setGameStatus] = useState('PLAYING');
   const [gaveUp, setGaveUp] = useState(false);
   const [timerSeconds, setTimerSeconds] = useState(0);
   const [activeCellIdx, setActiveCellIdx] = useState(null);
+  const [hoveredCellIdx, setHoveredCellIdx] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [feedbackNotice, setFeedbackNotice] = useState(null);
@@ -55,6 +77,7 @@ export function CinegridGameView({ onSelectGame }) {
 
   useEffect(() => {
     setActiveCellIdx(null);
+    setHoveredCellIdx(null);
     setSearchQuery('');
     setSelectedIndex(0);
     setFeedbackNotice(null);
@@ -68,8 +91,13 @@ export function CinegridGameView({ onSelectGame }) {
         const restoredCells = Array.isArray(parsed.cells) && parsed.cells.length === 9
           ? parsed.cells
           : Array(9).fill(null);
+        const restoredGuesses = typeof parsed.guessesUsed === 'number' ? parsed.guessesUsed : 0;
+        const restoredOutcomes = Array.isArray(parsed.guessOutcomes)
+          ? parsed.guessOutcomes
+          : Array.from({ length: restoredGuesses }, (_, i) => i < restoredCells.filter(Boolean).length);
         setCells(restoredCells);
-        setGuessesUsed(typeof parsed.guessesUsed === 'number' ? parsed.guessesUsed : 0);
+        setGuessesUsed(restoredGuesses);
+        setGuessOutcomes(restoredOutcomes);
         setGameStatus(parsed.status || 'PLAYING');
         setGaveUp(Boolean(parsed.gaveUp));
         setTimerSeconds(typeof parsed.timerSeconds === 'number' ? parsed.timerSeconds : 0);
@@ -82,8 +110,10 @@ export function CinegridGameView({ onSelectGame }) {
           (m) => m.gameMode === 'cinegrid' && m.date === activeDate
         );
         if (remoteMatch) {
+          const gCount = remoteMatch.hops || 9;
           setCells(Array(9).fill(null));
-          setGuessesUsed(remoteMatch.hops || 9);
+          setGuessesUsed(gCount);
+          setGuessOutcomes(Array.from({ length: gCount }, () => Boolean(remoteMatch.won)));
           setGameStatus(remoteMatch.won ? 'WON' : 'LOST');
           setGaveUp(Boolean(remoteMatch.forfeited));
           setTimerSeconds(remoteMatch.durationSeconds || 0);
@@ -96,6 +126,7 @@ export function CinegridGameView({ onSelectGame }) {
 
     setCells(Array(9).fill(null));
     setGuessesUsed(0);
+    setGuessOutcomes([]);
     setGameStatus('PLAYING');
     setGaveUp(false);
     setTimerSeconds(0);
@@ -154,7 +185,7 @@ export function CinegridGameView({ onSelectGame }) {
     return matched.slice(0, 20).map((x) => x.movie);
   }, [searchQuery, activeCellIdx]);
 
-  const persistSession = (nextCells, nextGuessesUsed, nextStatus, nextGaveUp = false) => {
+  const persistSession = (nextCells, nextGuessesUsed, nextOutcomes, nextStatus, nextGaveUp = false) => {
     try {
       localStorage.setItem(
         getScopedGameKey('reelquest_cinegrid', activeDate, user?.id),
@@ -162,6 +193,7 @@ export function CinegridGameView({ onSelectGame }) {
           date: activeDate,
           cells: nextCells,
           guessesUsed: nextGuessesUsed,
+          guessOutcomes: nextOutcomes,
           status: nextStatus,
           gaveUp: nextGaveUp,
           timerSeconds: Math.max(1, timerSeconds),
@@ -172,7 +204,7 @@ export function CinegridGameView({ onSelectGame }) {
     } catch {}
   };
 
-  const finalizeOutcome = (won, finalCells, finalGuessesUsed, forfeited = false) => {
+  const finalizeOutcome = (won, finalCells, finalGuessesUsed, finalOutcomes, forfeited = false) => {
     const finalDuration = Math.max(1, timerSeconds);
     const computedScore = won ? Math.max(700, 1000 - Math.max(0, finalGuessesUsed - 9) * 150) : 0;
     const firstMovie = finalCells.find(Boolean);
@@ -226,7 +258,7 @@ export function CinegridGameView({ onSelectGame }) {
       });
     }
 
-    persistSession(finalCells, finalGuessesUsed, won ? 'WON' : 'LOST', forfeited);
+    persistSession(finalCells, finalGuessesUsed, finalOutcomes, won ? 'WON' : 'LOST', forfeited);
   };
 
   const handleSelectMovie = (movie) => {
@@ -239,6 +271,7 @@ export function CinegridGameView({ onSelectGame }) {
     const colCrit = puzzle.cols[colIdx];
     const valid = isMovieValidForCell(movie, rowCrit, colCrit);
     const nextGuessesUsed = guessesUsed + 1;
+    const nextOutcomes = [...guessOutcomes, valid];
 
     if (valid) {
       const nextCells = [...cells];
@@ -252,6 +285,7 @@ export function CinegridGameView({ onSelectGame }) {
       const nextSolved = nextCells.filter(Boolean).length;
       setCells(nextCells);
       setGuessesUsed(nextGuessesUsed);
+      setGuessOutcomes(nextOutcomes);
       setActiveCellIdx(null);
       setSearchQuery('');
       setFeedbackNotice(null);
@@ -260,7 +294,7 @@ export function CinegridGameView({ onSelectGame }) {
         playVictory();
         setGameStatus('WON');
         setShowResultModal(true);
-        finalizeOutcome(true, nextCells, nextGuessesUsed, false);
+        finalizeOutcome(true, nextCells, nextGuessesUsed, nextOutcomes, false);
         return;
       }
 
@@ -269,16 +303,17 @@ export function CinegridGameView({ onSelectGame }) {
         setGameStatus('LOST');
         setShowSampleAnswers(true);
         setShowResultModal(true);
-        finalizeOutcome(false, nextCells, nextGuessesUsed, false);
+        finalizeOutcome(false, nextCells, nextGuessesUsed, nextOutcomes, false);
         return;
       }
 
       playNodeConnect();
-      persistSession(nextCells, nextGuessesUsed, 'PLAYING', false);
+      persistSession(nextCells, nextGuessesUsed, nextOutcomes, 'PLAYING', false);
       return;
     }
 
     setGuessesUsed(nextGuessesUsed);
+    setGuessOutcomes(nextOutcomes);
     setSearchQuery('');
     setSelectedIndex(0);
     setFeedbackNotice(`${movie.title} does not match ${rowCrit.label} + ${colCrit.label}`);
@@ -289,12 +324,12 @@ export function CinegridGameView({ onSelectGame }) {
       setGameStatus('LOST');
       setShowSampleAnswers(true);
       setShowResultModal(true);
-      finalizeOutcome(false, cells, nextGuessesUsed, false);
+      finalizeOutcome(false, cells, nextGuessesUsed, nextOutcomes, false);
       return;
     }
 
     playClick();
-    persistSession(cells, nextGuessesUsed, 'PLAYING', false);
+    persistSession(cells, nextGuessesUsed, nextOutcomes, 'PLAYING', false);
   };
 
   const handleGiveUp = () => {
@@ -305,7 +340,7 @@ export function CinegridGameView({ onSelectGame }) {
     setGameStatus('LOST');
     setShowSampleAnswers(true);
     setShowResultModal(true);
-    finalizeOutcome(false, cells, guessesUsed, true);
+    finalizeOutcome(false, cells, guessesUsed, guessOutcomes, true);
   };
 
   const handleKeyDown = (e) => {
@@ -342,6 +377,9 @@ export function CinegridGameView({ onSelectGame }) {
 
   const formattedTimer = `${String(Math.floor(timerSeconds / 60)).padStart(2, '0')}:${String(timerSeconds % 60).padStart(2, '0')}`;
   const remainingGuesses = Math.max(0, MAX_GUESSES - guessesUsed);
+  const focusCell = activeCellIdx !== null ? activeCellIdx : hoveredCellIdx;
+  const focusRow = focusCell !== null ? Math.floor(focusCell / 3) : null;
+  const focusCol = focusCell !== null ? focusCell % 3 : null;
 
   return (
     <div className="mx-auto max-w-5xl space-y-3 pb-4 animate-fade-in">
@@ -382,36 +420,58 @@ export function CinegridGameView({ onSelectGame }) {
         }
       />
 
-      <div className="rounded-2xl border border-white/[0.1] bg-gradient-to-b from-cinema-surface via-[#121520] to-cinema-surface p-4 sm:p-5 shadow-2xl space-y-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-400/35 bg-indigo-500/15 px-2.5 py-1 font-marquee text-sm tracking-wider text-indigo-300 uppercase">
-              <Grid3X3 className="h-3.5 w-3.5" />
-              <span>CineGrid 3×3</span>
+      <div className="relative overflow-hidden rounded-3xl border border-indigo-400/25 bg-gradient-to-b from-[#131826] via-[#0e121c] to-[#0b0d14] p-4 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.75)] space-y-4">
+        <div className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 h-56 w-[480px] rounded-full bg-indigo-500/15 blur-3xl" />
+
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/40 bg-indigo-500/15 px-3 py-1 font-marquee text-base tracking-wider text-indigo-200 uppercase shadow-sm">
+              <Grid3X3 className="h-4 w-4 text-indigo-300" />
+              <span>CineGrid</span>
             </span>
-            <span className="text-xs font-bold text-slate-300">
-              {solvedCount}/9 Cells
-            </span>
+
+            <div className="flex items-center gap-1.5">
+              {Array.from({ length: MAX_GUESSES }).map((_, idx) => {
+                const outcome = guessOutcomes[idx];
+                const isNext = gameStatus === 'PLAYING' && idx === guessesUsed;
+                return (
+                  <span
+                    key={idx}
+                    className={`h-2.5 w-2.5 rounded-full transition-all ${
+                      outcome === true
+                        ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]'
+                        : outcome === false
+                          ? 'bg-rose-500'
+                          : isNext
+                            ? 'bg-gold ring-2 ring-gold/40 scale-110'
+                            : 'bg-white/15'
+                    }`}
+                  />
+                );
+              })}
+            </div>
           </div>
 
           <div className="flex items-center gap-2.5">
-            <span className="text-xs font-bold text-cinema-muted">
-              {gameStatus === 'PLAYING' ? `${remainingGuesses} Guesses Left` : `${guessesUsed}/${MAX_GUESSES} Used`}
+            <span className="rounded-lg border border-white/10 bg-black/40 px-2.5 py-1 text-xs font-bold text-slate-200">
+              {gameStatus === 'PLAYING'
+                ? `${remainingGuesses} Guesses Left`
+                : `${solvedCount}/9 Solved`}
             </span>
             {gameStatus === 'PLAYING' ? (
               <button
                 type="button"
                 onClick={handleGiveUp}
-                className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-cinema-black/60 px-2.5 py-1 text-xs font-bold text-rose-400 hover:border-rose-500/40 hover:bg-rose-500/10 transition"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-black/50 px-3 py-1.5 text-xs font-bold text-rose-400 hover:border-rose-500/40 hover:bg-rose-500/10 transition"
               >
-                <Flag className="h-3 w-3" />
+                <Flag className="h-3.5 w-3.5" />
                 <span>Give Up</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => setShowSampleAnswers((prev) => !prev)}
-                className="inline-flex items-center gap-1 rounded-lg border border-gold/35 bg-gold/10 px-2.5 py-1 text-xs font-bold text-gold hover:bg-gold/20 transition"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-gold/40 bg-gold/15 px-3 py-1.5 text-xs font-bold text-gold hover:bg-gold/25 transition"
               >
                 <Eye className="h-3.5 w-3.5" />
                 <span>{showSampleAnswers ? 'Hide Answers' : 'Sample Answers'}</span>
@@ -421,110 +481,149 @@ export function CinegridGameView({ onSelectGame }) {
         </div>
 
         {feedbackNotice && gameStatus === 'PLAYING' && (
-          <div className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-300 text-center animate-fade-in">
+          <div className="relative z-10 rounded-xl border border-rose-500/40 bg-rose-500/15 px-4 py-2 text-xs font-bold text-rose-200 text-center animate-fade-in">
             {feedbackNotice}
           </div>
         )}
 
-        <div className="grid grid-cols-[110px,1fr,1fr,1fr] sm:grid-cols-[155px,1fr,1fr,1fr] gap-2 sm:gap-2.5 items-stretch">
-          <div className="flex items-center justify-center rounded-xl border border-white/[0.06] bg-cinema-black/40 p-2 text-center">
-            <span className="font-marquee text-xs sm:text-sm tracking-wider text-gold/80 uppercase">
-              Row × Col
+        <div className="relative z-10 grid grid-cols-[118px,1fr,1fr,1fr] sm:grid-cols-[168px,1fr,1fr,1fr] gap-2.5 items-stretch">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-white/[0.08] bg-black/45 p-2 text-center shadow-inner">
+            <span className="font-cinema text-xs sm:text-sm font-black text-gold tracking-wider">
+              {solvedCount}/9
+            </span>
+            <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400 mt-0.5">
+              Matrix
             </span>
           </div>
 
-          {puzzle.cols.map((col) => (
-            <div
-              key={col.id}
-              className="flex items-center justify-center rounded-xl border border-indigo-400/25 bg-indigo-500/[0.08] px-2 py-2.5 text-center"
-            >
-              <span className="text-[11px] sm:text-xs font-extrabold text-white leading-tight">
-                {col.label}
-              </span>
-            </div>
-          ))}
-
-          {puzzle.rows.map((row, rIdx) => (
-            <React.Fragment key={row.id}>
-              <div className="flex items-center justify-center rounded-xl border border-gold/25 bg-gold/[0.07] px-2 py-3 text-center">
-                <span className="text-[11px] sm:text-xs font-extrabold text-gold leading-tight">
-                  {row.label}
+          {puzzle.cols.map((col, cIdx) => {
+            const meta = CategoryHeaderBadge(col.group);
+            const ColIcon = meta.icon;
+            const isHighlighted = focusCol === cIdx;
+            return (
+              <div
+                key={col.id}
+                className={`flex flex-col items-center justify-center rounded-2xl border px-2 py-2.5 text-center transition-all duration-200 ${
+                  isHighlighted
+                    ? 'border-indigo-400 bg-indigo-500/20 shadow-[0_0_20px_rgba(99,102,241,0.3)] -translate-y-0.5'
+                    : 'border-indigo-400/25 bg-indigo-500/[0.09]'
+                }`}
+              >
+                <span className="inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-widest text-indigo-300/90 mb-0.5">
+                  <ColIcon className="h-2.5 w-2.5" />
+                  <span>{meta.tag}</span>
+                </span>
+                <span className="text-xs sm:text-sm font-extrabold text-white leading-tight">
+                  {col.label}
                 </span>
               </div>
+            );
+          })}
 
-              {puzzle.cols.map((col, cIdx) => {
-                const cellIdx = rIdx * 3 + cIdx;
-                const filled = cells[cellIdx];
-                const cellMeta = puzzle.cells[cellIdx];
-                const isActive = activeCellIdx === cellIdx;
+          {puzzle.rows.map((row, rIdx) => {
+            const rMeta = CategoryHeaderBadge(row.group);
+            const RowIcon = rMeta.icon;
+            const isRowHighlighted = focusRow === rIdx;
 
-                return (
-                  <button
-                    key={`${row.id}_${col.id}`}
-                    type="button"
-                    disabled={gameStatus !== 'PLAYING' || Boolean(filled)}
-                    onClick={() => {
-                      playClick();
-                      setActiveCellIdx(cellIdx);
-                      setSearchQuery('');
-                      setSelectedIndex(0);
-                    }}
-                    className={`group relative h-24 sm:h-28 rounded-xl border overflow-hidden flex flex-col items-center justify-center p-2 transition-all ${
-                      filled
-                        ? 'border-emerald-500/45 bg-emerald-500/10 cursor-default'
-                        : isActive
-                          ? 'border-gold bg-gold/15 shadow-gold-glow'
-                          : gameStatus === 'PLAYING'
-                            ? 'border-white/[0.1] bg-cinema-card/85 hover:border-gold/50 hover:bg-cinema-card cursor-pointer'
-                            : 'border-white/[0.07] bg-cinema-black/50 cursor-default'
-                    }`}
-                  >
-                    {filled ? (
-                      <>
-                        {filled.posterPath && (
-                          <img
-                            src={getTmdbImageUrl(filled.posterPath)}
-                            alt={filled.title}
-                            className="absolute inset-0 h-full w-full object-cover opacity-35"
-                          />
-                        )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/35" />
-                        <div className="relative z-10 text-center space-y-0.5 px-1">
-                          <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-cinema-black mb-0.5">
-                            <Check className="h-2.5 w-2.5 stroke-[3]" />
+            return (
+              <React.Fragment key={row.id}>
+                <div
+                  className={`flex flex-col items-center justify-center rounded-2xl border px-2.5 py-3 text-center transition-all duration-200 ${
+                    isRowHighlighted
+                      ? 'border-gold bg-gold/20 shadow-gold-glow'
+                      : 'border-gold/25 bg-gold/[0.08]'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-widest text-gold/85 mb-0.5">
+                    <RowIcon className="h-2.5 w-2.5" />
+                    <span>{rMeta.tag}</span>
+                  </span>
+                  <span className="text-xs sm:text-sm font-extrabold text-white leading-tight">
+                    {row.label}
+                  </span>
+                </div>
+
+                {puzzle.cols.map((col, cIdx) => {
+                  const cellIdx = rIdx * 3 + cIdx;
+                  const filled = cells[cellIdx];
+                  const cellMeta = puzzle.cells[cellIdx];
+                  const isActive = activeCellIdx === cellIdx;
+
+                  return (
+                    <button
+                      key={`${row.id}_${col.id}`}
+                      type="button"
+                      disabled={gameStatus !== 'PLAYING' || Boolean(filled)}
+                      onMouseEnter={() => {
+                        if (gameStatus === 'PLAYING' && !filled) setHoveredCellIdx(cellIdx);
+                      }}
+                      onMouseLeave={() => {
+                        if (hoveredCellIdx === cellIdx) setHoveredCellIdx(null);
+                      }}
+                      onClick={() => {
+                        playClick();
+                        setActiveCellIdx(cellIdx);
+                        setSearchQuery('');
+                        setSelectedIndex(0);
+                      }}
+                      className={`group relative h-24 sm:h-28 rounded-2xl border overflow-hidden flex flex-col items-center justify-center p-2 transition-all duration-200 ${
+                        filled
+                          ? 'border-emerald-400/55 bg-emerald-500/10 shadow-[0_8px_24px_rgba(16,185,129,0.18)] animate-tile-pop cursor-default'
+                          : isActive
+                            ? 'border-gold bg-gold/15 shadow-gold-glow scale-[1.02]'
+                            : gameStatus === 'PLAYING'
+                              ? 'border-white/[0.12] bg-[#171c2b] shadow-inner hover:border-gold/60 hover:bg-[#1d2336] hover:-translate-y-0.5 hover:shadow-gold-glow cursor-pointer'
+                              : 'border-white/[0.08] bg-black/55 cursor-default'
+                      }`}
+                    >
+                      {filled ? (
+                        <>
+                          {filled.posterPath && (
+                            <img
+                              src={getTmdbImageUrl(filled.posterPath)}
+                              alt={filled.title}
+                              className="absolute inset-0 h-full w-full object-cover opacity-50 transition duration-300 group-hover:scale-105"
+                            />
+                          )}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/25" />
+                          <span className="absolute top-1.5 right-1.5 z-10 inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-400 text-cinema-black shadow">
+                            <Check className="h-3 w-3 stroke-[3]" />
                           </span>
-                          <p className="text-[11px] sm:text-xs font-extrabold text-white line-clamp-2 leading-tight">
-                            {filled.title}
+                          <div className="relative z-10 mt-auto w-full text-left px-1 pb-0.5">
+                            <p className="font-marquee text-sm sm:text-base tracking-wide text-white line-clamp-2 leading-none">
+                              {filled.title}
+                            </p>
+                            <span className="text-[10px] font-mono font-bold text-emerald-300">
+                              {filled.year}
+                            </span>
+                          </div>
+                        </>
+                      ) : showSampleAnswers && gameStatus !== 'PLAYING' ? (
+                        <div className="text-center space-y-1 px-1">
+                          <span className="rounded bg-gold/15 border border-gold/30 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-gold inline-block">
+                            {cellMeta?.matchCount} Valid
+                          </span>
+                          <p className="text-[10px] sm:text-[11px] text-slate-200 line-clamp-2 leading-tight font-semibold">
+                            {cellMeta?.sampleAnswers?.[0]}
                           </p>
-                          <span className="text-[10px] font-mono text-emerald-300">
-                            {filled.year}
+                        </div>
+                      ) : (
+                        <div className="flex flex-col items-center gap-1.5 text-slate-400 group-hover:text-gold transition">
+                          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-black/35 group-hover:border-gold/50 group-hover:bg-gold/15 transition">
+                            <Plus className="h-4 w-4" />
                           </span>
                         </div>
-                      </>
-                    ) : showSampleAnswers && gameStatus !== 'PLAYING' ? (
-                      <div className="text-center space-y-0.5 px-1">
-                        <span className="text-[9px] font-bold uppercase text-gold block">
-                          {cellMeta?.matchCount} Valid
-                        </span>
-                        <p className="text-[10px] text-slate-200 line-clamp-2 leading-tight font-medium">
-                          {cellMeta?.sampleAnswers?.[0]}
-                        </p>
-                      </div>
-                    ) : (
-                      <div className="flex flex-col items-center gap-1 text-cinema-muted group-hover:text-gold transition">
-                        <Plus className="h-5 w-5" />
-                        <span className="text-[10px] font-semibold hidden sm:inline">Pick Film</span>
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
-            </React.Fragment>
-          ))}
+                      )}
+                    </button>
+                  );
+                })}
+              </React.Fragment>
+            );
+          })}
         </div>
 
         {gameStatus !== 'PLAYING' && (
-          <div className="pt-1 space-y-3">
+          <div className="relative z-10 pt-1 space-y-3">
             <NextDailyGameBar currentMode="cinegrid" onSelectGame={onSelectGame} />
           </div>
         )}
