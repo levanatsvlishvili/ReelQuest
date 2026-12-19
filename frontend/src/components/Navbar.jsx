@@ -124,7 +124,7 @@ export function Navbar({
               e.preventDefault();
               handleLogoClick();
             }}
-            className={`relative flex items-center gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold transition whitespace-nowrap ${
+            className={`relative flex items-center gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 font-marquee text-[13px] xl:text-sm tracking-wider transition whitespace-nowrap ${
               currentView === 'hub'
                 ? 'bg-white/[0.06] text-white'
                 : 'text-cinema-muted hover:text-white hover:bg-white/[0.04]'
@@ -149,7 +149,7 @@ export function Navbar({
                   e.preventDefault();
                   onSelectGame?.(game.id);
                 }}
-                className={`relative flex items-center gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold transition whitespace-nowrap ${
+                className={`relative flex items-center gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 font-marquee text-[13px] xl:text-sm tracking-wider transition whitespace-nowrap ${
                   active
                     ? 'bg-white/[0.06] text-white'
                     : 'text-cinema-muted hover:text-white hover:bg-white/[0.04]'
@@ -178,7 +178,7 @@ export function Navbar({
               e.preventDefault();
               onOpenLeaderboard?.();
             }}
-            className={`flex h-8 sm:h-9 items-center gap-1.5 rounded-lg px-2.5 sm:px-3 text-xs font-semibold transition border ${
+            className={`flex h-8 sm:h-9 items-center gap-1.5 rounded-lg px-2.5 sm:px-3 font-marquee text-[13px] sm:text-sm tracking-wider transition border ${
               isLeaderboardActive
                 ? 'border-gold/50 bg-gold/10 text-gold'
                 : 'border-white/[0.08] bg-transparent text-slate-300 hover:border-white/20 hover:text-white'

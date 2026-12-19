@@ -376,7 +376,7 @@ export function TopTenGameView({ mode = 'top10-rating', onSelectGame }) {
       <div className="rounded-2xl border border-white/[0.1] bg-gradient-to-b from-cinema-surface via-[#121520] to-cinema-surface p-4 sm:p-6 shadow-2xl space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider ${
+            <span className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-marquee text-sm tracking-wider uppercase ${
               isRating
                 ? 'bg-amber-500/15 border-amber-500/35 text-amber-300'
                 : 'bg-sky-500/15 border-sky-500/35 text-sky-300'
