@@ -23,6 +23,7 @@ import { FrameSleuthGameView } from './components/FrameSleuthGameView';
 import { TimecodeGameView } from './components/TimecodeGameView';
 import { CinemojiGameView } from './components/CinemojiGameView';
 import { TopTenGameView } from './components/TopTenGameView';
+import { CinegridGameView } from './components/CinegridGameView';
 import { BoxOfficeClashView } from './components/BoxOfficeClashView';
 import { CheckoutSuccessModal } from './components/CheckoutSuccessModal';
 import { useAuth } from './context/AuthContext';
@@ -66,6 +67,9 @@ function parseRouteFromLocation() {
   }
   if (path === '/top-10-year') {
     return { view: 'game', mode: 'top10-year', duel: false, profileTab: 'overview', targetUserId: null };
+  }
+  if (path === '/cinegrid') {
+    return { view: 'game', mode: 'cinegrid', duel: false, profileTab: 'overview', targetUserId: null };
   }
   if (path === '/box-office') {
     return { view: 'game', mode: 'box-office', duel: false, profileTab: 'overview', targetUserId: null };
@@ -180,6 +184,8 @@ export default function App() {
       targetPath = '/top-10-rating';
     } else if (activeMode === 'top10-year') {
       targetPath = '/top-10-year';
+    } else if (activeMode === 'cinegrid') {
+      targetPath = '/cinegrid';
     } else if (activeMode === 'box-office') {
       targetPath = '/box-office';
     } else if (activeMode === 'custom-path') {
@@ -390,6 +396,10 @@ export default function App() {
         ) : (activeMode === 'top10-rating' || activeMode === 'top10-year') ? (
           <TopTenGameView
             mode={activeMode}
+            onSelectGame={navigateToGame}
+          />
+        ) : activeMode === 'cinegrid' ? (
+          <CinegridGameView
             onSelectGame={navigateToGame}
           />
         ) : activeMode === 'box-office' ? (

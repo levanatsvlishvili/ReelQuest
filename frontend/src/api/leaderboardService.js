@@ -16,6 +16,8 @@ function getMetricLabel(gameMode) {
     case 'top10-rating':
     case 'top10-year':
       return 'Attempts';
+    case 'cinegrid':
+      return 'Guesses';
     case 'box-office':
       return 'Score / Streak';
     case 'global-xp':
@@ -49,6 +51,9 @@ function formatMetricValue(item, gameMode, scope) {
   }
   if (gameMode === 'top10-rating' || gameMode === 'top10-year') {
     return `Attempt ${hops}/3`;
+  }
+  if (gameMode === 'cinegrid') {
+    return `${hops} guesses`;
   }
   if (gameMode === 'box-office') {
     return `${hops}/5 Correct`;
@@ -146,6 +151,7 @@ export async function syncLocalScoresToBackend(currentUser) {
     const cinemojiPrefix = `reelquest_cinemoji_user_${uid}_`;
     const topRatingPrefix = `reelquest_top10_rating_user_${uid}_`;
     const topYearPrefix = `reelquest_top10_year_user_${uid}_`;
+    const cinegridPrefix = `reelquest_cinegrid_user_${uid}_`;
     const boPrefix = `reelquest_bo_daily_user_${uid}_`;
 
     for (let i = 0; i < localStorage.length; i++) {
@@ -204,6 +210,15 @@ export async function syncLocalScoresToBackend(currentUser) {
           const dur = parsed.timerSeconds || 40;
           const score = Math.max(600, 1000 - (hops - 1) * 200);
           addCandidate(isRating ? 'top10-rating' : 'top10-year', dateStr, hops, score, dur);
+        }
+      } else if (k.startsWith(cinegridPrefix)) {
+        const dateStr = k.slice(cinegridPrefix.length);
+        const parsed = JSON.parse(localStorage.getItem(k) || 'null');
+        if (parsed && parsed.status === 'WON') {
+          const hops = Math.max(9, parsed.guessesUsed || 9);
+          const dur = parsed.timerSeconds || 45;
+          const score = Math.max(700, 1000 - Math.max(0, hops - 9) * 150);
+          addCandidate('cinegrid', dateStr, hops, score, dur);
         }
       } else if (k.startsWith(boPrefix)) {
         const dateStr = k.slice(boPrefix.length);
@@ -470,7 +485,9 @@ export async function fetchMultiGameLeaderboard(gameMode = 'six-degrees', scope 
                 ? Math.max(160, 1000 - (h - 1) * 140)
                 : (gameMode === 'top10-rating' || gameMode === 'top10-year')
                   ? Math.max(600, 1000 - (h - 1) * 200)
-                  : gameMode === 'box-office'
+                  : gameMode === 'cinegrid'
+                    ? Math.max(700, 1000 - Math.max(0, h - 9) * 150)
+                    : gameMode === 'box-office'
               ? (m.boxOfficeScore ?? h) * 200
               : Math.max(100, 10000 - Math.max(0, h - 1) * 1200 - Math.min(d * 20, 4000));
       };

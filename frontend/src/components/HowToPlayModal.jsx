@@ -18,7 +18,8 @@ import {
   Clock,
   Smile,
   Star,
-  Calendar
+  Calendar,
+  Grid3X3
 } from 'lucide-react';
 
 export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
@@ -34,6 +35,7 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
     { id: 'cinemoji', label: 'CineMoji', icon: Smile },
     { id: 'top10-rating', label: 'IMDb Top 10', icon: Star },
     { id: 'top10-year', label: 'Year Top 10', icon: Calendar },
+    { id: 'cinegrid', label: 'CineGrid', icon: Grid3X3 },
     { id: 'spotle', label: 'Spotle', icon: Search },
     { id: 'box-office', label: 'Box Office Clash', icon: TrendingUp },
     { id: 'progression', label: 'XP & Streaks', icon: Award }
@@ -302,6 +304,30 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
                     <ChevronRight className="h-3 w-3" />
                   </span>
                 </div>
+
+                <div
+                  onClick={() => setActiveTab('cinegrid')}
+                  className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-2 cursor-pointer hover:border-gold/50 transition group"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                        <Grid3X3 className="h-4 w-4" />
+                      </div>
+                      <span className="font-bold text-white group-hover:text-indigo-300 transition">CineGrid</span>
+                    </div>
+                    <span className="rounded bg-cinema-card px-2 py-0.5 text-[10px] text-cinema-muted font-mono">
+                      3×3 Matrix
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted leading-relaxed">
+                    Fill all 9 cells in the 3×3 matrix with unique films that match both the row and column criteria.
+                  </p>
+                  <span className="text-[10px] font-bold text-indigo-300 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                    <span>Read detailed rules</span>
+                    <ChevronRight className="h-3 w-3" />
+                  </span>
+                </div>
               </div>
 
               <div className="rounded-xl border border-cinema-border/70 bg-cinema-surface/40 p-3 flex items-center justify-between text-[11px] text-cinema-muted">
@@ -562,6 +588,30 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
                   </div>
                   <p className="text-[11px] text-cinema-muted pl-7 leading-relaxed">
                     Submitting an attempt locks every film placed in its exact rank and reveals its true value, while misplaced films show whether they belong higher or lower.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'cinegrid' && (
+            <div className="space-y-4">
+              <div className="rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-4">
+                <strong className="text-indigo-300 font-bold uppercase tracking-wider block mb-1">
+                  🎬 Objective: Complete the 3×3 Film Matrix
+                </strong>
+                <p className="text-xs text-slate-200 leading-relaxed">
+                  Fill all 9 cells in the grid with unique movies that satisfy both the row condition and column condition within 11 total guesses.
+                </p>
+              </div>
+              <div className="space-y-2.5">
+                <div className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-white">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-300 text-[11px]">1</span>
+                    <span>No Duplicate Films</span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted pl-7 leading-relaxed">
+                    Every movie can only be placed once per daily grid.
                   </p>
                 </div>
               </div>

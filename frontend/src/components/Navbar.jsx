@@ -41,8 +41,10 @@ export function Navbar({
   const { user, stats, isAuthenticated, logout } = useAuth();
   const [muted, setMuted] = useState(isSoundMuted());
   const [menuOpen, setMenuOpen] = useState(false);
+  const [gamesMenuOpen, setGamesMenuOpen] = useState(false);
   const [dailyStatus, setDailyStatus] = useState(() => getDailyGamesStatus(user?.id));
   const menuRef = useRef(null);
+  const gamesMenuRef = useRef(null);
 
   useEffect(() => {
     return subscribeSoundMuted((newMuted) => setMuted(newMuted));
@@ -56,14 +58,20 @@ export function Navbar({
   }, [user?.id]);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !gamesMenuOpen) return;
     const handleOutside = (e) => {
       if (menuRef.current && !menuRef.current.contains(e.target)) {
         setMenuOpen(false);
       }
+      if (gamesMenuRef.current && !gamesMenuRef.current.contains(e.target)) {
+        setGamesMenuOpen(false);
+      }
     };
     const handleKey = (e) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        setGamesMenuOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleOutside);
     document.addEventListener('keydown', handleKey);
@@ -71,7 +79,7 @@ export function Navbar({
       document.removeEventListener('mousedown', handleOutside);
       document.removeEventListener('keydown', handleKey);
     };
-  }, [menuOpen]);
+  }, [menuOpen, gamesMenuOpen]);
 
   const handleToggleSound = () => {
     const next = toggleSound();
@@ -116,15 +124,16 @@ export function Navbar({
           </span>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-0.5" aria-label="Daily Games">
+        <nav className="hidden lg:flex items-center gap-1.5" aria-label="Daily Games">
           <a
             href="/"
             onClick={(e) => {
               if (isModifiedClick(e)) return;
               e.preventDefault();
+              setGamesMenuOpen(false);
               handleLogoClick();
             }}
-            className={`relative flex items-center gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 font-marquee text-[13px] xl:text-sm tracking-wider transition whitespace-nowrap ${
+            className={`relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-marquee text-sm tracking-wider transition whitespace-nowrap ${
               currentView === 'hub'
                 ? 'bg-white/[0.06] text-white'
                 : 'text-cinema-muted hover:text-white hover:bg-white/[0.04]'
@@ -137,37 +146,67 @@ export function Navbar({
             )}
           </a>
 
-          {DAILY_GAMES.map((game) => {
-            const active = isGameItemActive(game.id);
-            const done = Boolean(dailyStatus[game.id]?.done);
-            return (
-              <a
-                key={game.id}
-                href={game.path}
-                onClick={(e) => {
-                  if (isModifiedClick(e)) return;
-                  e.preventDefault();
-                  onSelectGame?.(game.id);
-                }}
-                className={`relative flex items-center gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 font-marquee text-[13px] xl:text-sm tracking-wider transition whitespace-nowrap ${
-                  active
-                    ? 'bg-white/[0.06] text-white'
-                    : 'text-cinema-muted hover:text-white hover:bg-white/[0.04]'
-                }`}
-              >
-                <span
-                  className={`h-1.5 w-1.5 rounded-full shrink-0 ${
-                    done ? 'bg-emerald-400' : 'border border-slate-500'
-                  }`}
-                  title={done ? 'Completed today' : 'Not played yet today'}
-                />
-                <span>{game.shortName}</span>
-                {active && (
-                  <span className="absolute -bottom-[14px] left-2.5 right-2.5 h-[2px] rounded-full bg-gold" />
-                )}
-              </a>
-            );
-          })}
+          <div className="relative" ref={gamesMenuRef}>
+            <button
+              type="button"
+              onClick={() => setGamesMenuOpen((prev) => !prev)}
+              className={`relative flex items-center gap-2 rounded-lg px-3 py-1.5 font-marquee text-sm tracking-wider transition whitespace-nowrap ${
+                currentView === 'game' || gamesMenuOpen
+                  ? 'bg-white/[0.08] text-white border border-gold/30'
+                  : 'text-cinema-muted hover:text-white hover:bg-white/[0.04] border border-transparent'
+              }`}
+            >
+              <span>
+                {currentView === 'game'
+                  ? (DAILY_GAMES.find((g) => isGameItemActive(g.id))?.shortName || 'Daily Games')
+                  : `Daily Games (${DAILY_GAMES.filter((g) => dailyStatus[g.id]?.done).length}/${DAILY_GAMES.length})`}
+              </span>
+              <ChevronDown className={`h-3.5 w-3.5 transition-transform ${gamesMenuOpen ? 'rotate-180 text-gold' : ''}`} />
+              {currentView === 'game' && (
+                <span className="absolute -bottom-[14px] left-2.5 right-2.5 h-[2px] rounded-full bg-gold" />
+              )}
+            </button>
+
+            {gamesMenuOpen && (
+              <div className="absolute left-0 top-full mt-2 w-[420px] rounded-2xl border border-white/15 bg-[#12151f] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.92)] z-50 grid grid-cols-2 gap-1.5">
+                {DAILY_GAMES.map((game) => {
+                  const active = isGameItemActive(game.id);
+                  const done = Boolean(dailyStatus[game.id]?.done);
+                  return (
+                    <a
+                      key={game.id}
+                      href={game.path}
+                      onClick={(e) => {
+                        if (isModifiedClick(e)) return;
+                        e.preventDefault();
+                        setGamesMenuOpen(false);
+                        onSelectGame?.(game.id);
+                      }}
+                      className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition ${
+                        active
+                          ? 'bg-gold/15 text-gold border border-gold/35'
+                          : 'text-slate-200 hover:bg-white/[0.06] border border-transparent'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span
+                          className={`h-2 w-2 rounded-full shrink-0 ${
+                            done ? 'bg-emerald-400' : 'border border-slate-500'
+                          }`}
+                        />
+                        <span className="font-marquee text-sm tracking-wider truncate">{game.shortName}</span>
+                      </div>
+                      {game.id === 'cinegrid' && (
+                        <span className="rounded bg-gold/20 px-1.5 py-0.5 text-[9px] font-extrabold text-gold uppercase">
+                          New
+                        </span>
+                      )}
+                    </a>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">

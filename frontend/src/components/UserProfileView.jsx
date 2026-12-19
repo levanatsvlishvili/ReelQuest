@@ -22,6 +22,7 @@ import {
   TrendingUp,
   Smile,
   Star,
+  Grid3X3,
   Shield,
   ShieldCheck,
   Save,
@@ -79,6 +80,7 @@ const ICON_COMPONENTS = {
   TrendingUp,
   Smile,
   Star,
+  Grid3X3,
   ShieldCheck
 };
 
@@ -259,6 +261,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
       { id: 'cinemoji', label: 'CineMoji', streak: calculateGameStreak('cinemoji', profileUser.id, todayStr, historyArg), accent: 'text-pink-300 border-pink-500/30 bg-pink-500/10' },
       { id: 'top10-rating', label: 'IMDb Top 10', streak: calculateGameStreak('top10-rating', profileUser.id, todayStr, historyArg), accent: 'text-amber-300 border-amber-500/30 bg-amber-500/10' },
       { id: 'top10-year', label: 'Year Top 10', streak: calculateGameStreak('top10-year', profileUser.id, todayStr, historyArg), accent: 'text-sky-300 border-sky-500/30 bg-sky-500/10' },
+      { id: 'cinegrid', label: 'CineGrid', streak: calculateGameStreak('cinegrid', profileUser.id, todayStr, historyArg), accent: 'text-indigo-300 border-indigo-500/30 bg-indigo-500/10' },
       { id: 'spotle', label: 'Spotle', streak: calculateGameStreak('spotle', profileUser.id, todayStr, historyArg), accent: 'text-cyan-300 border-cyan-500/30 bg-cyan-500/10' },
       { id: 'box-office', label: 'Box Office', streak: calculateGameStreak('box-office', profileUser.id, todayStr, historyArg), accent: 'text-emerald-300 border-emerald-500/30 bg-emerald-500/10' }
     ];
@@ -305,6 +308,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
       if (historyFilter === 'cinemoji') return m.gameMode === 'cinemoji';
       if (historyFilter === 'top10-rating') return m.gameMode === 'top10-rating';
       if (historyFilter === 'top10-year') return m.gameMode === 'top10-year';
+      if (historyFilter === 'cinegrid') return m.gameMode === 'cinegrid';
       if (historyFilter === 'box-office') return m.gameMode === 'box-office';
       if (historyFilter === 'archive') return m.gameMode === 'six-degrees' && (m.subMode === 'archive' || m.subMode === 'custom');
       if (historyFilter === 'duels') return m.gameMode === 'duels';
@@ -824,6 +828,8 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                               <Star className="h-4 w-4 text-amber-300" />
                             ) : m.gameMode === 'top10-year' ? (
                               <Calendar className="h-4 w-4 text-sky-300" />
+                            ) : m.gameMode === 'cinegrid' ? (
+                              <Grid3X3 className="h-4 w-4 text-indigo-300" />
                             ) : m.gameMode === 'box-office' ? (
                               <TrendingUp className="h-4 w-4 text-emerald-400" />
                             ) : (
@@ -844,6 +850,8 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                                 ? (m.targetMovie?.title ? `IMDb Top 10: ${m.targetMovie.title}` : `IMDb Top 10 (${m.hops || 1}/3 attempts)`)
                                 : m.gameMode === 'top10-year'
                                 ? (m.targetMovie?.title ? `Year Top 10: ${m.targetMovie.title}` : `Year Top 10 (${m.hops || 1}/3 attempts)`)
+                                : m.gameMode === 'cinegrid'
+                                ? `CineGrid 3×3 (${m.hops || 9}/11 guesses)`
                                 : m.gameMode === 'box-office'
                                 ? `Box Office Clash (${m.boxOfficeScore ?? m.hops ?? 0}/5)`
                                 : (m.startActor?.name && m.targetActor?.name
@@ -904,7 +912,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+          <div className="flex flex-wrap items-center gap-1.5">
             {GAME_MODE_FILTERS.map(f => (
               <button
                 key={f.id}
@@ -1009,7 +1017,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
       {activeTab === 'history' && (
         <div className="space-y-5">
           <div className="flex items-center justify-between gap-3 flex-wrap">
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+            <div className="flex flex-wrap items-center gap-1.5">
               {[
                 { id: 'all', label: 'All Modes' },
                 { id: 'daily', label: 'Beat Otara Daily' },
@@ -1018,6 +1026,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                 { id: 'cinemoji', label: 'CineMoji' },
                 { id: 'top10-rating', label: 'IMDb Top 10' },
                 { id: 'top10-year', label: 'Year Top 10' },
+                { id: 'cinegrid', label: 'CineGrid' },
                 { id: 'spotle', label: 'Spotle' },
                 { id: 'box-office', label: 'Box Office Clash' },
                 { id: 'duels', label: '1v1 Duels' },
@@ -1052,6 +1061,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                 const isCinemoji = m.gameMode === 'cinemoji';
                 const isTop10Rating = m.gameMode === 'top10-rating';
                 const isTop10Year = m.gameMode === 'top10-year';
+                const isCinegrid = m.gameMode === 'cinegrid';
                 const isBoxOffice = m.gameMode === 'box-office';
                 const isDuel = m.gameMode === 'duels';
                 const isArchive = m.subMode === 'archive' || m.subMode === 'custom';
@@ -1096,6 +1106,11 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                           <span className="flex items-center gap-1 rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-sky-300 border border-sky-500/30">
                             <Calendar className="h-3 w-3 text-sky-300" />
                             YEAR TOP 10 {m.subMode === 'archive' ? 'ARCHIVE' : 'DAILY'}
+                          </span>
+                        ) : isCinegrid ? (
+                          <span className="flex items-center gap-1 rounded-full bg-indigo-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-indigo-300 border border-indigo-500/30">
+                            <Grid3X3 className="h-3 w-3 text-indigo-300" />
+                            CINEGRID {m.subMode === 'archive' ? 'ARCHIVE' : 'DAILY'}
                           </span>
                         ) : isSpotle ? (
                           <span className="flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-300 border border-amber-500/30">
@@ -1154,7 +1169,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                           </span>
                         </div>
                       </div>
-                    ) : (isSpotle || isFrameSleuth || isTimecode || isCinemoji || isTop10Rating || isTop10Year) ? (
+                    ) : (isSpotle || isFrameSleuth || isTimecode || isCinemoji || isTop10Rating || isTop10Year || isCinegrid) ? (
                       <div className="mt-3 flex items-center justify-between gap-3 bg-cinema-black/40 rounded-xl p-3 border border-cinema-border/30">
                         <div className="flex items-center gap-3 min-w-0">
                           {m.targetMovie?.posterPath ? (
@@ -1171,16 +1186,18 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                                   ? 'bg-pink-500/20 border-pink-500/30 text-pink-300'
                                   : isTop10Year
                                     ? 'bg-sky-500/20 border-sky-500/30 text-sky-300'
-                                    : 'bg-amber-500/20 border-amber-500/30 text-gold'
+                                    : isCinegrid
+                                      ? 'bg-indigo-500/20 border-indigo-500/30 text-indigo-300'
+                                      : 'bg-amber-500/20 border-amber-500/30 text-gold'
                             }`}>
-                              {isFrameSleuth ? <Camera className="h-5 w-5" /> : isTimecode ? <Clock className="h-5 w-5" /> : isCinemoji ? <Smile className="h-5 w-5" /> : isTop10Rating ? <Star className="h-5 w-5" /> : isTop10Year ? <Calendar className="h-5 w-5" /> : <Film className="h-5 w-5" />}
+                              {isFrameSleuth ? <Camera className="h-5 w-5" /> : isTimecode ? <Clock className="h-5 w-5" /> : isCinemoji ? <Smile className="h-5 w-5" /> : isTop10Rating ? <Star className="h-5 w-5" /> : isTop10Year ? <Calendar className="h-5 w-5" /> : isCinegrid ? <Grid3X3 className="h-5 w-5" /> : <Film className="h-5 w-5" />}
                             </div>
                           )}
                           <div className="min-w-0">
                             <h4 className="text-xs font-bold text-white truncate">
                               {m.targetMovie?.title
                                 ? `${m.targetMovie.title} ${m.targetMovie.year ? `(${m.targetMovie.year})` : ''}`
-                                : (isFrameSleuth ? 'Daily 6-Frame Mystery' : isTimecode ? 'Daily Timecode Script' : isCinemoji ? 'Daily Emoji Storyboard' : isTop10Rating ? 'IMDb Top 10' : isTop10Year ? 'Release Year Top 10' : 'Daily Mystery Film')}
+                                : (isFrameSleuth ? 'Daily 6-Frame Mystery' : isTimecode ? 'Daily Timecode Script' : isCinemoji ? 'Daily Emoji Storyboard' : isTop10Rating ? 'IMDb Top 10' : isTop10Year ? 'Release Year Top 10' : isCinegrid ? 'CineGrid 3×3 Matrix' : 'Daily Mystery Film')}
                             </h4>
                             {m.targetMovie?.director ? (
                               <span className="text-[11px] text-cinema-muted truncate block">
@@ -1205,7 +1222,9 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                                 ? `${m.hops || 1}/3`
                                 : (isTimecode || isCinemoji)
                                   ? `${m.hops || 1}/6`
-                                  : `${m.hops || 1}/10`}
+                                  : isCinegrid
+                                    ? `${m.hops || 9}/11`
+                                    : `${m.hops || 1}/10`}
                           </span>
                         </div>
                       </div>

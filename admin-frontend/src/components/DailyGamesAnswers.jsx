@@ -17,7 +17,8 @@ import {
   ArrowUpCircle,
   ArrowDownCircle,
   Sparkles,
-  Smile
+  Smile,
+  Grid3X3
 } from 'lucide-react';
 import { fetchAdminDailyOtara, getTmdbImageUrl } from '../api/adminClient';
 import { getSpotleMovieForDate } from '../../../frontend/src/data/spotleCuratedDaily';
@@ -25,6 +26,7 @@ import { getFrameSleuthMovieForDate, getFrameImageUrl } from '../../../frontend/
 import { getTimecodeMovieForDate } from '../../../frontend/src/data/timecodeMovies';
 import { getCinemojiMovieForDate } from '../../../frontend/src/data/cinemojiMovies';
 import { getTopTenPuzzleForDate } from '../../../frontend/src/data/topTenMovies';
+import { getCinegridPuzzleForDate } from '../../../frontend/src/data/cinegridPuzzles';
 import {
   getDailyBoxOfficeMatchups,
   formatFullRevenue,
@@ -79,6 +81,7 @@ export function DailyGamesAnswers() {
   const cinemojiMovie = useMemo(() => getCinemojiMovieForDate(selectedDate), [selectedDate]);
   const top10Rating = useMemo(() => getTopTenPuzzleForDate(selectedDate, 'top10-rating'), [selectedDate]);
   const top10Year = useMemo(() => getTopTenPuzzleForDate(selectedDate, 'top10-year'), [selectedDate]);
+  const cinegridPuzzle = useMemo(() => getCinegridPuzzleForDate(selectedDate), [selectedDate]);
   const boxOfficeRounds = useMemo(() => getDailyBoxOfficeMatchups(selectedDate), [selectedDate]);
 
   const quickDates = useMemo(() => {
@@ -107,6 +110,7 @@ export function DailyGamesAnswers() {
       const cm = getCinemojiMovieForDate(dStr);
       const t10r = getTopTenPuzzleForDate(dStr, 'top10-rating');
       const t10y = getTopTenPuzzleForDate(dStr, 'top10-year');
+      const cg = getCinegridPuzzleForDate(dStr);
       const bo = getDailyBoxOfficeMatchups(dStr).map((r) =>
         r.movieB.revenue >= r.movieA.revenue ? 'H' : 'L'
       );
@@ -121,6 +125,7 @@ export function DailyGamesAnswers() {
         cinemojiTitle: `${openingPair} ${cm.title} (${cm.year})`,
         top10RatingTitle: `#1 ${t10r.correctOrder[0].title} (★${t10r.correctOrder[0].rating})`,
         top10YearTitle: `#1 ${t10y.correctOrder[0].title} (${t10y.correctOrder[0].year})`,
+        cinegridSummary: `${cg.rows.map((r) => r.label).join('/')} × ${cg.cols.map((c) => c.label).join('/')}`,
         boPattern: bo.join(' • ')
       });
     }
@@ -164,7 +169,7 @@ export function DailyGamesAnswers() {
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-1">
-              {formattedHeadlineDate} &bull; Inspect exact answers and puzzle details across all 8 daily games for any past, current, or future date.
+              {formattedHeadlineDate} &bull; Inspect exact answers and puzzle details across all 9 daily games for any past, current, or future date.
             </p>
           </div>
 
@@ -695,6 +700,47 @@ export function DailyGamesAnswers() {
           ))}
         </div>
 
+        <div className="rounded-2xl border border-indigo-500/35 bg-cinema-card p-5 shadow-xl space-y-4">
+          <div className="flex items-center justify-between border-b border-cinema-border/60 pb-3">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-indigo-500/40 bg-indigo-500/15 text-indigo-300">
+                <Grid3X3 className="h-4 w-4" />
+              </div>
+              <div>
+                <h3 className="text-sm font-extrabold text-white">9. CineGrid (3×3 Matrix &amp; Sample Valid Films)</h3>
+                <span className="text-[11px] text-slate-400 font-mono">{selectedDate}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-[120px,1fr,1fr,1fr] gap-2 text-xs">
+            <div className="rounded-lg bg-[#0b0e17] p-2 text-center font-bold text-slate-400">Row × Col</div>
+            {cinegridPuzzle.cols.map((c) => (
+              <div key={c.id} className="rounded-lg border border-indigo-500/30 bg-indigo-500/10 p-2 text-center font-bold text-white">
+                {c.label}
+              </div>
+            ))}
+            {cinegridPuzzle.rows.map((r, rIdx) => (
+              <React.Fragment key={r.id}>
+                <div className="rounded-lg border border-gold/30 bg-gold/10 p-2 flex items-center justify-center text-center font-bold text-gold">
+                  {r.label}
+                </div>
+                {cinegridPuzzle.cols.map((c, cIdx) => {
+                  const cell = cinegridPuzzle.cells[rIdx * 3 + cIdx];
+                  return (
+                    <div key={`${r.id}_${c.id}`} className="rounded-lg border border-cinema-border/70 bg-[#0b0e17] p-2 space-y-1">
+                      <span className="text-[10px] font-mono font-bold text-emerald-300 block">{cell?.matchCount || 0} valid</span>
+                      <span className="text-[11px] text-slate-200 block leading-snug">
+                        {(cell?.sampleAnswers || []).join(', ')}
+                      </span>
+                    </div>
+                  );
+                })}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+
       <div className="rounded-2xl border border-cinema-border/80 bg-cinema-card overflow-hidden shadow-xl">
         <div className="px-5 py-4 border-b border-cinema-border/70 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -717,6 +763,7 @@ export function DailyGamesAnswers() {
                 <th className="py-3 px-4">CineMoji</th>
                 <th className="py-3 px-4">IMDb Top 10</th>
                 <th className="py-3 px-4">Year Top 10</th>
+                <th className="py-3 px-4">CineGrid</th>
                 <th className="py-3 px-4">Box Office (R1–R5)</th>
               </tr>
             </thead>
@@ -747,6 +794,7 @@ export function DailyGamesAnswers() {
                   <td className="py-3 px-4 font-semibold text-pink-200">{row.cinemojiTitle}</td>
                   <td className="py-3 px-4 font-semibold text-amber-200">{row.top10RatingTitle}</td>
                   <td className="py-3 px-4 font-semibold text-sky-200">{row.top10YearTitle}</td>
+                  <td className="py-3 px-4 font-semibold text-indigo-200">{row.cinegridSummary}</td>
                   <td className="py-3 px-4 font-mono text-[11px] font-bold text-emerald-300 whitespace-nowrap">
                     {row.boPattern}
                   </td>
