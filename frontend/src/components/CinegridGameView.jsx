@@ -32,7 +32,7 @@ import { playClick, playNodeConnect, playVictory, playDefeat } from '../utils/so
 
 const MAX_GUESSES = 11;
 
-function CategoryHeaderBadge({ group }) {
+function getCategoryHeaderBadge(group) {
   switch (group) {
     case 'person':
       return { icon: User, tag: 'Actor' };
@@ -314,6 +314,7 @@ export function CinegridGameView({ onSelectGame }) {
 
     setGuessesUsed(nextGuessesUsed);
     setGuessOutcomes(nextOutcomes);
+    setActiveCellIdx(null);
     setSearchQuery('');
     setSelectedIndex(0);
     setFeedbackNotice(`${movie.title} does not match ${rowCrit.label} + ${colCrit.label}`);
@@ -497,7 +498,7 @@ export function CinegridGameView({ onSelectGame }) {
           </div>
 
           {puzzle.cols.map((col, cIdx) => {
-            const meta = CategoryHeaderBadge(col.group);
+            const meta = getCategoryHeaderBadge(col.group);
             const ColIcon = meta.icon;
             const isHighlighted = focusCol === cIdx;
             return (
@@ -521,7 +522,7 @@ export function CinegridGameView({ onSelectGame }) {
           })}
 
           {puzzle.rows.map((row, rIdx) => {
-            const rMeta = CategoryHeaderBadge(row.group);
+            const rMeta = getCategoryHeaderBadge(row.group);
             const RowIcon = rMeta.icon;
             const isRowHighlighted = focusRow === rIdx;
 

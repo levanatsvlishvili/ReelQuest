@@ -196,7 +196,7 @@ export function Navbar({
                         />
                         <span className="font-marquee text-sm tracking-wider truncate">{game.shortName}</span>
                       </div>
-                      {game.id === 'cinegrid' && (
+                      {(game.id === 'cinegrid' || game.id === 'connections') && (
                         <span className="rounded bg-gold/20 px-1.5 py-0.5 text-[9px] font-extrabold text-gold uppercase">
                           New
                         </span>

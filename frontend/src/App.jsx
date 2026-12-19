@@ -24,6 +24,7 @@ import { TimecodeGameView } from './components/TimecodeGameView';
 import { CinemojiGameView } from './components/CinemojiGameView';
 import { TopTenGameView } from './components/TopTenGameView';
 import { CinegridGameView } from './components/CinegridGameView';
+import { ConnectionsGameView } from './components/ConnectionsGameView';
 import { BoxOfficeClashView } from './components/BoxOfficeClashView';
 import { CheckoutSuccessModal } from './components/CheckoutSuccessModal';
 import { useAuth } from './context/AuthContext';
@@ -70,6 +71,9 @@ function parseRouteFromLocation() {
   }
   if (path === '/cinegrid') {
     return { view: 'game', mode: 'cinegrid', duel: false, profileTab: 'overview', targetUserId: null };
+  }
+  if (path === '/connections') {
+    return { view: 'game', mode: 'connections', duel: false, profileTab: 'overview', targetUserId: null };
   }
   if (path === '/box-office') {
     return { view: 'game', mode: 'box-office', duel: false, profileTab: 'overview', targetUserId: null };
@@ -186,6 +190,8 @@ export default function App() {
       targetPath = '/top-10-year';
     } else if (activeMode === 'cinegrid') {
       targetPath = '/cinegrid';
+    } else if (activeMode === 'connections') {
+      targetPath = '/connections';
     } else if (activeMode === 'box-office') {
       targetPath = '/box-office';
     } else if (activeMode === 'custom-path') {
@@ -400,6 +406,10 @@ export default function App() {
           />
         ) : activeMode === 'cinegrid' ? (
           <CinegridGameView
+            onSelectGame={navigateToGame}
+          />
+        ) : activeMode === 'connections' ? (
+          <ConnectionsGameView
             onSelectGame={navigateToGame}
           />
         ) : activeMode === 'box-office' ? (

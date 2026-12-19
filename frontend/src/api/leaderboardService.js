@@ -18,6 +18,8 @@ function getMetricLabel(gameMode) {
       return 'Attempts';
     case 'cinegrid':
       return 'Guesses';
+    case 'connections':
+      return 'Mistakes';
     case 'box-office':
       return 'Score / Streak';
     case 'global-xp':
@@ -54,6 +56,9 @@ function formatMetricValue(item, gameMode, scope) {
   }
   if (gameMode === 'cinegrid') {
     return `${hops} guesses`;
+  }
+  if (gameMode === 'connections') {
+    return `${Math.max(0, hops - 1)} mistakes`;
   }
   if (gameMode === 'box-office') {
     return `${hops}/5 Correct`;
@@ -152,6 +157,7 @@ export async function syncLocalScoresToBackend(currentUser) {
     const topRatingPrefix = `reelquest_top10_rating_user_${uid}_`;
     const topYearPrefix = `reelquest_top10_year_user_${uid}_`;
     const cinegridPrefix = `reelquest_cinegrid_user_${uid}_`;
+    const connectionsPrefix = `reelquest_connections_user_${uid}_`;
     const boPrefix = `reelquest_bo_daily_user_${uid}_`;
 
     for (let i = 0; i < localStorage.length; i++) {
@@ -219,6 +225,16 @@ export async function syncLocalScoresToBackend(currentUser) {
           const dur = parsed.timerSeconds || 45;
           const score = Math.max(700, 1000 - Math.max(0, hops - 9) * 150);
           addCandidate('cinegrid', dateStr, hops, score, dur);
+        }
+      } else if (k.startsWith(connectionsPrefix)) {
+        const dateStr = k.slice(connectionsPrefix.length);
+        const parsed = JSON.parse(localStorage.getItem(k) || 'null');
+        if (parsed && parsed.status === 'WON') {
+          const mistakes = Math.max(0, parsed.mistakes || 0);
+          const hops = mistakes + 1;
+          const dur = parsed.timerSeconds || 40;
+          const score = Math.max(400, 1000 - mistakes * 150);
+          addCandidate('connections', dateStr, hops, score, dur);
         }
       } else if (k.startsWith(boPrefix)) {
         const dateStr = k.slice(boPrefix.length);
@@ -487,7 +503,9 @@ export async function fetchMultiGameLeaderboard(gameMode = 'six-degrees', scope 
                   ? Math.max(600, 1000 - (h - 1) * 200)
                   : gameMode === 'cinegrid'
                     ? Math.max(700, 1000 - Math.max(0, h - 9) * 150)
-                    : gameMode === 'box-office'
+                    : gameMode === 'connections'
+                      ? Math.max(400, 1000 - Math.max(0, h - 1) * 150)
+                      : gameMode === 'box-office'
               ? (m.boxOfficeScore ?? h) * 200
               : Math.max(100, 10000 - Math.max(0, h - 1) * 1200 - Math.min(d * 20, 4000));
       };

@@ -18,7 +18,8 @@ import {
   ArrowDownCircle,
   Sparkles,
   Smile,
-  Grid3X3
+  Grid3X3,
+  Layers
 } from 'lucide-react';
 import { fetchAdminDailyOtara, getTmdbImageUrl } from '../api/adminClient';
 import { getSpotleMovieForDate } from '../../../frontend/src/data/spotleCuratedDaily';
@@ -27,6 +28,7 @@ import { getTimecodeMovieForDate } from '../../../frontend/src/data/timecodeMovi
 import { getCinemojiMovieForDate } from '../../../frontend/src/data/cinemojiMovies';
 import { getTopTenPuzzleForDate } from '../../../frontend/src/data/topTenMovies';
 import { getCinegridPuzzleForDate } from '../../../frontend/src/data/cinegridPuzzles';
+import { getConnectionsPuzzleForDate } from '../../../frontend/src/data/connectionsPuzzles';
 import {
   getDailyBoxOfficeMatchups,
   formatFullRevenue,
@@ -82,6 +84,7 @@ export function DailyGamesAnswers() {
   const top10Rating = useMemo(() => getTopTenPuzzleForDate(selectedDate, 'top10-rating'), [selectedDate]);
   const top10Year = useMemo(() => getTopTenPuzzleForDate(selectedDate, 'top10-year'), [selectedDate]);
   const cinegridPuzzle = useMemo(() => getCinegridPuzzleForDate(selectedDate), [selectedDate]);
+  const connectionsPuzzle = useMemo(() => getConnectionsPuzzleForDate(selectedDate), [selectedDate]);
   const boxOfficeRounds = useMemo(() => getDailyBoxOfficeMatchups(selectedDate), [selectedDate]);
 
   const quickDates = useMemo(() => {
@@ -111,6 +114,7 @@ export function DailyGamesAnswers() {
       const t10r = getTopTenPuzzleForDate(dStr, 'top10-rating');
       const t10y = getTopTenPuzzleForDate(dStr, 'top10-year');
       const cg = getCinegridPuzzleForDate(dStr);
+      const conn = getConnectionsPuzzleForDate(dStr);
       const bo = getDailyBoxOfficeMatchups(dStr).map((r) =>
         r.movieB.revenue >= r.movieA.revenue ? 'H' : 'L'
       );
@@ -126,6 +130,7 @@ export function DailyGamesAnswers() {
         top10RatingTitle: `#1 ${t10r.correctOrder[0].title} (★${t10r.correctOrder[0].rating})`,
         top10YearTitle: `#1 ${t10y.correctOrder[0].title} (${t10y.correctOrder[0].year})`,
         cinegridSummary: `${cg.rows.map((r) => r.label).join('/')} × ${cg.cols.map((c) => c.label).join('/')}`,
+        connectionsSummary: conn.groups.map((g) => g.category).join(' · '),
         boPattern: bo.join(' • ')
       });
     }
@@ -169,7 +174,7 @@ export function DailyGamesAnswers() {
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-1">
-              {formattedHeadlineDate} &bull; Inspect exact answers and puzzle details across all 9 daily games for any past, current, or future date.
+              {formattedHeadlineDate} &bull; Inspect exact answers and puzzle details across all 10 daily games for any past, current, or future date.
             </p>
           </div>
 
@@ -741,6 +746,56 @@ export function DailyGamesAnswers() {
           </div>
         </div>
 
+      <div className="rounded-2xl border border-purple-500/30 bg-cinema-card p-5 shadow-xl space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-500/20 border border-purple-500/40 text-purple-300">
+              <Layers className="h-4 w-4" />
+            </div>
+            <div>
+              <h3 className="text-sm font-extrabold text-white">10. Reel Connections (4×4 Hidden Groups)</h3>
+              <span className="text-[11px] text-slate-400">Yellow (Easy) → Green (Medium) → Blue (Hard) → Purple (Tricky)</span>
+            </div>
+          </div>
+          <button
+            onClick={() =>
+              handleCopy(
+                'connections',
+                connectionsPuzzle.groups.map((g) => `${g.difficulty.toUpperCase()}: ${g.category} [${g.items.join(', ')}]`).join('\n')
+              )
+            }
+            className="inline-flex items-center gap-1.5 rounded-lg border border-cinema-border bg-cinema-surface px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:border-purple-400"
+          >
+            {copiedKey === 'connections' ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+            <span>{copiedKey === 'connections' ? 'Copied' : 'Copy Groups'}</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+          {connectionsPuzzle.groups.map((grp) => {
+            const diffStyle =
+              grp.difficulty === 'yellow'
+                ? 'border-amber-400/40 bg-amber-500/10 text-amber-200'
+                : grp.difficulty === 'green'
+                  ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-200'
+                  : grp.difficulty === 'blue'
+                    ? 'border-sky-400/40 bg-sky-500/10 text-sky-200'
+                    : 'border-purple-400/40 bg-purple-500/10 text-purple-200';
+            return (
+              <div key={grp.difficulty} className={`rounded-xl border p-3 ${diffStyle}`}>
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="text-xs font-extrabold uppercase tracking-wide">{grp.category}</span>
+                  <span className="text-[10px] font-mono uppercase opacity-80">{grp.difficulty}</span>
+                </div>
+                <p className="text-xs font-semibold text-white">
+                  {grp.items.join(' • ')}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="rounded-2xl border border-cinema-border/80 bg-cinema-card overflow-hidden shadow-xl">
         <div className="px-5 py-4 border-b border-cinema-border/70 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -764,6 +819,7 @@ export function DailyGamesAnswers() {
                 <th className="py-3 px-4">IMDb Top 10</th>
                 <th className="py-3 px-4">Year Top 10</th>
                 <th className="py-3 px-4">CineGrid</th>
+                <th className="py-3 px-4">Connections</th>
                 <th className="py-3 px-4">Box Office (R1–R5)</th>
               </tr>
             </thead>
@@ -795,6 +851,9 @@ export function DailyGamesAnswers() {
                   <td className="py-3 px-4 font-semibold text-amber-200">{row.top10RatingTitle}</td>
                   <td className="py-3 px-4 font-semibold text-sky-200">{row.top10YearTitle}</td>
                   <td className="py-3 px-4 font-semibold text-indigo-200">{row.cinegridSummary}</td>
+                  <td className="py-3 px-4 font-semibold text-purple-200 max-w-[260px] truncate" title={row.connectionsSummary}>
+                    {row.connectionsSummary}
+                  </td>
                   <td className="py-3 px-4 font-mono text-[11px] font-bold text-emerald-300 whitespace-nowrap">
                     {row.boPattern}
                   </td>
