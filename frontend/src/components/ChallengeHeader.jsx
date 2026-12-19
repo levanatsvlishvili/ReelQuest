@@ -122,7 +122,7 @@ export function ChallengeHeader({
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400/90 block">
                 Start
               </span>
-              <h2 className="text-sm font-extrabold text-white truncate group-hover:text-gold transition">
+              <h2 className="font-cinema text-sm font-extrabold tracking-wide text-white truncate group-hover:text-gold transition">
                 {startActor.name}
               </h2>
             </div>
@@ -191,7 +191,7 @@ export function ChallengeHeader({
               <span className="text-[10px] font-bold uppercase tracking-wider text-gold block">
                 Target
               </span>
-              <h2 className="text-sm font-extrabold text-white truncate">
+              <h2 className="font-cinema text-sm font-extrabold tracking-wide text-white truncate">
                 {targetActor.name}
               </h2>
             </div>

@@ -482,7 +482,7 @@ export function CinemojiGameView({ onSelectGame, onOpenLeaderboard }) {
       <div className="rounded-2xl border border-white/[0.1] bg-gradient-to-b from-cinema-surface via-[#121520] to-cinema-surface p-5 sm:p-6 shadow-2xl space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-gold/15 border border-gold/30 px-2.5 py-1 text-[11px] font-extrabold text-gold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-gold/15 border border-gold/30 px-2.5 py-1 font-marquee text-sm text-gold uppercase tracking-wider">
               <Smile className="h-3.5 w-3.5" />
               <span>
                 {gameStatus === 'PLAYING'
@@ -875,7 +875,7 @@ export function CinemojiGameView({ onSelectGame, onOpenLeaderboard }) {
                   )}
                 </div>
                 <div>
-                  <h3 className="text-base font-extrabold text-white">
+                  <h3 className="font-cinema text-base font-extrabold tracking-wide text-white">
                     {gameStatus === 'WON'
                       ? `Solved on Attempt ${guesses.length}/${MAX_ATTEMPTS}`
                       : gaveUp

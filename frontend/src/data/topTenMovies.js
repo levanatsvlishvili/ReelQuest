@@ -1,10 +1,20 @@
 import { CURATED_SPOTLE_MOVIES } from './spotleCuratedDaily.js';
 import { CINEMOJI_MOVIES } from './cinemojiMovies.js';
 
+const EXCLUDED_TOP_TEN_IDS = new Set([
+  'tt40187050',
+  'tt32333324',
+  'tt39390497',
+  'tt10032342',
+  'tt39749979',
+  'tt15245268'
+]);
+
 const movieMap = new Map();
 
 for (const m of [...CURATED_SPOTLE_MOVIES, ...CINEMOJI_MOVIES]) {
   if (!m || !m.title || !m.year || !m.rating || !m.posterPath) continue;
+  if (EXCLUDED_TOP_TEN_IDS.has(String(m.id))) continue;
   const key = `${String(m.title).trim().toLowerCase()}_${Number(m.year)}`;
   if (!movieMap.has(key)) {
     movieMap.set(key, {

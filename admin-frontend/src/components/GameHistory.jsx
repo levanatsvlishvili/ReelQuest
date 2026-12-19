@@ -20,7 +20,9 @@ import {
   Camera,
   TrendingUp,
   Smile,
-  Star
+  Star,
+  Grid3X3,
+  Layers
 } from 'lucide-react';
 import { fetchGameHistory, fetchUsersList, getTmdbImageUrl } from '../api/adminClient';
 
@@ -156,6 +158,8 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
             <option value="cinemoji">CineMoji (7 Story Emojis)</option>
             <option value="top10-rating">Top 10: IMDb Rating</option>
             <option value="top10-year">Top 10: Release Year</option>
+            <option value="cinegrid">CineGrid (3×3 Matrix)</option>
+            <option value="connections">Reel Connections (4×4)</option>
             <option value="spotle">Spotle (Movie Mystery)</option>
             <option value="box-office">Box Office Clash</option>
             <option value="duel">1v1 Live Duel</option>
@@ -308,6 +312,16 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
                             <Clock className="h-3 w-3" />
                             <span>Year Top 10</span>
                           </span>
+                        ) : s.gameMode === 'cinegrid' ? (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-indigo-500/15 border border-indigo-500/35 text-indigo-300">
+                            <Grid3X3 className="h-3 w-3" />
+                            <span>CineGrid</span>
+                          </span>
+                        ) : s.gameMode === 'connections' ? (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-purple-500/15 border border-purple-500/35 text-purple-300">
+                            <Layers className="h-3 w-3" />
+                            <span>Connections</span>
+                          </span>
                         ) : s.gameMode === 'spotle' ? (
                           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-500/15 border border-amber-500/30 text-amber-300">
                             <Film className="h-3 w-3" />
@@ -376,6 +390,24 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
                             </span>
                             <span className="text-[10px] text-slate-400">
                               ({s.hops || s.moves || '—'}/3 attempts)
+                            </span>
+                          </div>
+                        ) : s.gameMode === 'cinegrid' ? (
+                          <div className="flex items-center gap-2">
+                            <span className="font-extrabold text-white text-xs">
+                              🎬 {s.targetMovie?.title || s.targetMovieTitle || 'CineGrid 3×3'}
+                            </span>
+                            <span className="text-[10px] text-slate-400">
+                              ({s.hops || s.moves || '—'}/11 guesses)
+                            </span>
+                          </div>
+                        ) : s.gameMode === 'connections' ? (
+                          <div className="flex items-center gap-2">
+                            <span className="font-extrabold text-white text-xs">
+                              🧩 {s.targetMovie?.title || s.targetMovieTitle || 'Reel Connections 4×4'}
+                            </span>
+                            <span className="text-[10px] text-slate-400">
+                              ({Math.max(0, (s.hops || s.moves || 1) - 1)}/4 mistakes)
                             </span>
                           </div>
                         ) : s.gameMode === 'spotle' ? (
@@ -555,7 +587,11 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
                             ? 'Top 10: IMDb Rating'
                             : selectedMatch.gameMode === 'top10-year'
                               ? 'Top 10: Release Year'
-                              : selectedMatch.gameMode === 'spotle'
+                              : selectedMatch.gameMode === 'cinegrid'
+                                ? 'CineGrid (3×3 Matrix)'
+                                : selectedMatch.gameMode === 'connections'
+                                  ? 'Reel Connections (4×4 Groups)'
+                                  : selectedMatch.gameMode === 'spotle'
                         ? 'Spotle (Movie Mystery)'
                         : selectedMatch.gameMode === 'duel'
                           ? '1v1 Live Duel'
@@ -566,6 +602,8 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
               {(selectedMatch.gameMode === 'cinemoji' ||
                 selectedMatch.gameMode === 'top10-rating' ||
                 selectedMatch.gameMode === 'top10-year' ||
+                selectedMatch.gameMode === 'cinegrid' ||
+                selectedMatch.gameMode === 'connections' ||
                 selectedMatch.gameMode === 'spotle' ||
                 selectedMatch.gameMode === 'frame-sleuth' ||
                 selectedMatch.gameMode === 'timecode' ||

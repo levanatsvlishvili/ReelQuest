@@ -13,7 +13,9 @@ import {
   Clock,
   Smile,
   Star,
-  Calendar
+  Calendar,
+  Grid3X3,
+  Layers
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { calculateGameStreak } from '../api/auth';
@@ -36,7 +38,9 @@ const MODE_ICONS = {
   spotle: Film,
   'box-office': TrendingUp,
   'top10-rating': Star,
-  'top10-year': Calendar
+  'top10-year': Calendar,
+  cinegrid: Grid3X3,
+  connections: Layers
 };
 
 const CARD_THEMES = {
@@ -79,6 +83,16 @@ const CARD_THEMES = {
     card: 'border-sky-500/30 bg-gradient-to-br from-sky-500/[0.09] via-[#121622] to-[#0d1018] hover:border-sky-400/60',
     icon: 'border-sky-400/35 bg-sky-500/15 text-sky-300',
     sketch: 'text-sky-400'
+  },
+  cinegrid: {
+    card: 'border-indigo-500/30 bg-gradient-to-br from-indigo-500/[0.11] via-[#121622] to-[#0d1018] hover:border-indigo-400/60',
+    icon: 'border-indigo-400/35 bg-indigo-500/15 text-indigo-300',
+    sketch: 'text-indigo-400'
+  },
+  connections: {
+    card: 'border-purple-500/30 bg-gradient-to-br from-purple-500/[0.11] via-[#121622] to-[#0d1018] hover:border-purple-400/60',
+    icon: 'border-purple-400/35 bg-purple-500/15 text-purple-300',
+    sketch: 'text-purple-400'
   }
 };
 
@@ -135,6 +149,22 @@ function CardCinemaSketch({ gameId, className }) {
           <polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2" />
         </svg>
       );
+    case 'cinegrid':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <path d="M9 3v18M15 3v18M3 9h18M3 15h18" />
+        </svg>
+      );
+    case 'connections':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
+          <rect x="3" y="3" width="8" height="8" rx="1.5" />
+          <rect x="13" y="3" width="8" height="8" rx="1.5" />
+          <rect x="3" y="13" width="8" height="8" rx="1.5" />
+          <rect x="13" y="13" width="8" height="8" rx="1.5" />
+        </svg>
+      );
     case 'top10-year':
     default:
       return (
@@ -187,7 +217,9 @@ export function DailyHubView({
     calculateGameStreak('spotle', user?.id, todayStr),
     calculateGameStreak('box-office', user?.id, todayStr),
     calculateGameStreak('top10-rating', user?.id, todayStr),
-    calculateGameStreak('top10-year', user?.id, todayStr)
+    calculateGameStreak('top10-year', user?.id, todayStr),
+    calculateGameStreak('cinegrid', user?.id, todayStr),
+    calculateGameStreak('connections', user?.id, todayStr)
   );
 
   const renderTeaser = (gameId) => {
@@ -236,6 +268,21 @@ export function DailyHubView({
             NEW ➔ OLD
           </span>
         );
+      case 'cinegrid':
+        return (
+          <span className="rounded-md border border-indigo-400/25 bg-indigo-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-indigo-300">
+            3×3 MATRIX
+          </span>
+        );
+      case 'connections':
+        return (
+          <div className="flex items-center gap-1" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-sm bg-amber-400" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-emerald-400" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-sky-400" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-purple-400" />
+          </div>
+        );
       default:
         return null;
     }
@@ -278,7 +325,7 @@ export function DailyHubView({
         </div>
       </section>
 
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {DAILY_GAMES.map((game) => {
           const st = statusMap[game.id] || { done: false, won: false, summary: null };
           const Icon = MODE_ICONS[game.id] || Film;
@@ -304,7 +351,7 @@ export function DailyHubView({
                     <h2 className="font-marquee text-xl tracking-wide text-white leading-none pt-0.5 truncate">
                       {game.name}
                     </h2>
-                    {(game.id === 'top10-rating' || game.id === 'top10-year') && (
+                    {(game.id === 'cinegrid' || game.id === 'connections') && (
                       <span className="rounded-full bg-gold/15 border border-gold/30 px-1.5 py-0.5 text-[9px] font-extrabold text-gold uppercase tracking-wider shrink-0">
                         New
                       </span>

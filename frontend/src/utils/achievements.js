@@ -50,6 +50,8 @@ export const GAME_MODE_FILTERS = [
   { id: 'cinemoji', label: 'CineMoji' },
   { id: 'top10-rating', label: 'IMDb Top 10' },
   { id: 'top10-year', label: 'Year Top 10' },
+  { id: 'cinegrid', label: 'CineGrid' },
+  { id: 'connections', label: 'Connections' },
   { id: 'spotle', label: 'Spotle' },
   { id: 'box-office', label: 'Box Office' },
   { id: 'duels', label: '1v1 Duels' },
@@ -617,6 +619,66 @@ export const ACHIEVEMENTS = [
     maxProgress: 5,
     checkProgress: (stats, history) => Math.min(5, history.filter((m) => m.gameMode === 'top10-year' && m.won).length)
   },
+  {
+    id: 'grid_first_solve',
+    gameMode: 'cinegrid',
+    title: 'Matrix Architect',
+    description: 'Complete your first 3×3 CineGrid daily or archive challenge.',
+    tier: 'bronze',
+    icon: 'Grid3X3',
+    maxProgress: 1,
+    checkProgress: (stats, history) => (history.some((m) => m.gameMode === 'cinegrid' && m.won) ? 1 : 0)
+  },
+  {
+    id: 'grid_flawless_9',
+    gameMode: 'cinegrid',
+    title: 'Immaculate 9/9',
+    description: 'Fill all 9 CineGrid cells in just 9 guesses with zero misses.',
+    tier: 'diamond',
+    icon: 'Sparkles',
+    maxProgress: 1,
+    checkProgress: (stats, history) => (history.some((m) => m.gameMode === 'cinegrid' && m.won && m.hops === 9) ? 1 : 0)
+  },
+  {
+    id: 'grid_veteran_5',
+    gameMode: 'cinegrid',
+    title: 'Intersection Master',
+    description: 'Win 5 CineGrid 3×3 challenges.',
+    tier: 'gold',
+    icon: 'Trophy',
+    maxProgress: 5,
+    checkProgress: (stats, history) => Math.min(5, history.filter((m) => m.gameMode === 'cinegrid' && m.won).length)
+  },
+  {
+    id: 'conn_first_solve',
+    gameMode: 'connections',
+    title: 'Pattern Spotter',
+    description: 'Solve your first 4×4 Reel Connections puzzle.',
+    tier: 'bronze',
+    icon: 'Layers',
+    maxProgress: 1,
+    checkProgress: (stats, history) => (history.some((m) => m.gameMode === 'connections' && m.won) ? 1 : 0)
+  },
+  {
+    id: 'conn_flawless',
+    gameMode: 'connections',
+    title: 'Zero-Mistake Curator',
+    description: 'Find all 4 Reel Connections groups with zero mistakes.',
+    tier: 'diamond',
+    icon: 'Sparkles',
+    maxProgress: 1,
+    checkProgress: (stats, history) => (history.some((m) => m.gameMode === 'connections' && m.won && (m.hops || 1) === 1) ? 1 : 0)
+  },
+  {
+    id: 'conn_master_5',
+    gameMode: 'connections',
+    title: 'Connection Savant',
+    description: 'Win 5 Reel Connections daily or archive challenges.',
+    tier: 'gold',
+    icon: 'Trophy',
+    maxProgress: 5,
+    checkProgress: (stats, history) => Math.min(5, history.filter((m) => m.gameMode === 'connections' && m.won).length)
+  },
 
   // UPCOMING GAMES (Extensible Stubs)
   {
@@ -689,7 +751,7 @@ export function evaluateAchievements(userId, user, stats = {}, matchHistory = []
   if (persist && totalGamesCount === 0) {
     let pruned = false;
     for (const key of Object.keys(updatedUnlocked)) {
-      if (key.startsWith('otara_') || key.startsWith('duel_') || key.startsWith('spotle_') || key.startsWith('frame_') || key.startsWith('tc_') || key.startsWith('emoji_') || key.startsWith('top10_') || key.startsWith('bo_') || key.startsWith('meta_streak') || key.startsWith('meta_veteran')) {
+      if (key.startsWith('otara_') || key.startsWith('duel_') || key.startsWith('spotle_') || key.startsWith('frame_') || key.startsWith('tc_') || key.startsWith('emoji_') || key.startsWith('top10_') || key.startsWith('grid_') || key.startsWith('conn_') || key.startsWith('bo_') || key.startsWith('meta_streak') || key.startsWith('meta_veteran')) {
         delete updatedUnlocked[key];
         delete storedUnlocked[key];
         pruned = true;
@@ -717,7 +779,7 @@ export function evaluateAchievements(userId, user, stats = {}, matchHistory = []
       }
     }
 
-    const requiresGames = ach.gameMode === 'six-degrees' || ach.gameMode === 'duels' || ach.gameMode === 'spotle' || ach.gameMode === 'frame-sleuth' || ach.gameMode === 'timecode' || ach.gameMode === 'cinemoji' || ach.gameMode === 'top10-rating' || ach.gameMode === 'top10-year' || ach.gameMode === 'box-office' || ach.id.includes('streak') || ach.id.includes('veteran');
+    const requiresGames = ach.gameMode === 'six-degrees' || ach.gameMode === 'duels' || ach.gameMode === 'spotle' || ach.gameMode === 'frame-sleuth' || ach.gameMode === 'timecode' || ach.gameMode === 'cinemoji' || ach.gameMode === 'top10-rating' || ach.gameMode === 'top10-year' || ach.gameMode === 'cinegrid' || ach.gameMode === 'connections' || ach.gameMode === 'box-office' || ach.id.includes('streak') || ach.id.includes('veteran');
     let isNowUnlocked = false;
 
     if (ach.isComingSoon) {

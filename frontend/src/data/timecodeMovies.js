@@ -17,7 +17,7 @@ export const TIMECODE_MOVIES = [
       "John Gavin",
       "Martin Balsam"
     ],
-    "rating": 8.4,
+    "rating": 8.5,
     "runtime": 109,
     "posterPath": "/yz4QVqPx3h1hD1DfqqQkCq3rmxW.jpg",
     "tagline": "A new and altogether different screen excitement!!!",
@@ -42,7 +42,7 @@ export const TIMECODE_MOVIES = [
       "Robert Duvall",
       "Richard S. Castellano"
     ],
-    "rating": 8.7,
+    "rating": 9.2,
     "runtime": 175,
     "posterPath": "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
     "tagline": "An offer you can't refuse.",
@@ -67,7 +67,7 @@ export const TIMECODE_MOVIES = [
       "Robert De Niro",
       "John Cazale"
     ],
-    "rating": 8.6,
+    "rating": 9,
     "runtime": 202,
     "posterPath": "/8a1lJs7mFyGhGhZZDT1azJUoQiZ.jpg",
     "tagline": "The rise and fall of the Corleone empire.",
@@ -93,7 +93,7 @@ export const TIMECODE_MOVIES = [
       "Lorraine Gary",
       "Murray Hamilton"
     ],
-    "rating": 7.7,
+    "rating": 8.1,
     "runtime": 124,
     "posterPath": "/lxM6kqilAdpdhqUl2biYp5frUxE.jpg",
     "tagline": "The terrifying motion picture from the terrifying No. 1 best seller.",
@@ -117,7 +117,7 @@ export const TIMECODE_MOVIES = [
       "Carl Weathers",
       "Burgess Meredith"
     ],
-    "rating": 7.8,
+    "rating": 8.1,
     "runtime": 120,
     "posterPath": "/raayaQ9WTUGolsYHPWc2bGonu58.jpg",
     "tagline": "His whole life was a million-to-one shot.",
@@ -142,7 +142,7 @@ export const TIMECODE_MOVIES = [
       "Harvey Keitel",
       "Peter Boyle"
     ],
-    "rating": 8.1,
+    "rating": 8.2,
     "runtime": 114,
     "posterPath": "/ekstpH614fwDX8DUln1a2Opz0N8.jpg",
     "tagline": "On every street in every city in this country, there's a nobody who dreams of being somebody. He's a lonely forgotten man desperate to prove that he's alive.",
@@ -168,7 +168,7 @@ export const TIMECODE_MOVIES = [
       "Peter Cushing",
       "Alec Guinness"
     ],
-    "rating": 8.2,
+    "rating": 8.6,
     "runtime": 121,
     "posterPath": "/fai0rspsNeJCS69wHNjOdWxcI7P.jpg",
     "tagline": "A long time ago in a galaxy far, far away...",
@@ -194,7 +194,7 @@ export const TIMECODE_MOVIES = [
       "Billy Dee Williams",
       "Anthony Daniels"
     ],
-    "rating": 8.4,
+    "rating": 8.7,
     "runtime": 124,
     "posterPath": "/nNAeTmF4CtdSgMDplXTDPOpYzsX.jpg",
     "tagline": "The Star Wars saga continues.",
@@ -219,7 +219,7 @@ export const TIMECODE_MOVIES = [
       "Scatman Crothers",
       "Barry Nelson"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 144,
     "posterPath": "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
     "tagline": "A masterpiece of modern horror.",
@@ -245,7 +245,7 @@ export const TIMECODE_MOVIES = [
       "Billy Dee Williams",
       "Anthony Daniels"
     ],
-    "rating": 7.9,
+    "rating": 8.3,
     "runtime": 132,
     "posterPath": "/jQYlydvHm3kUix1f8prMucrplhm.jpg",
     "tagline": "Return to a galaxy far far away.",
@@ -271,7 +271,7 @@ export const TIMECODE_MOVIES = [
       "Mary Elizabeth Mastrantonio",
       "Robert Loggia"
     ],
-    "rating": 8.2,
+    "rating": 8.3,
     "runtime": 170,
     "posterPath": "/iQ5ztdjvteGeboxtmRdXEChJOHh.jpg",
     "tagline": "He loved the American Dream. With a vengeance.",
@@ -296,7 +296,7 @@ export const TIMECODE_MOVIES = [
       "Amrish Puri",
       "Roshan Seth"
     ],
-    "rating": 7.3,
+    "rating": 7.5,
     "runtime": 118,
     "posterPath": "/gpdVNUaa4LhRMLfJOPj1AZdhAZ3.jpg",
     "tagline": "If adventure has a name... it must be Indiana Jones.",
@@ -321,7 +321,7 @@ export const TIMECODE_MOVIES = [
       "Anthony Michael Hall",
       "Ally Sheedy"
     ],
-    "rating": 7.7,
+    "rating": 7.8,
     "runtime": 98,
     "posterPath": "/gp4zlj7wgbiofLMNsTPndMuO3PN.jpg",
     "tagline": "They only met once, but it changed their lives forever.",
@@ -347,7 +347,7 @@ export const TIMECODE_MOVIES = [
       "Paul Reiser",
       "Lance Henriksen"
     ],
-    "rating": 8,
+    "rating": 8.4,
     "runtime": 137,
     "posterPath": "/r1x5JGpyqZU8PYhbs4UcrO1Xb6x.jpg",
     "tagline": "This time it's war.",
@@ -374,7 +374,7 @@ export const TIMECODE_MOVIES = [
       "Elpidia Carrillo",
       "Bill Duke"
     ],
-    "rating": 7.6,
+    "rating": 7.8,
     "runtime": 107,
     "posterPath": "/k3mW4qfJo6SKqe6laRyNGnbB9n5.jpg",
     "tagline": "Soon the hunt will begin.",
@@ -399,7 +399,7 @@ export const TIMECODE_MOVIES = [
       "Bonnie Bedelia",
       "Reginald VelJohnson"
     ],
-    "rating": 7.8,
+    "rating": 8.2,
     "runtime": 132,
     "posterPath": "/7Bjd8kfmDSOzpmhySpEhkUyK2oH.jpg",
     "tagline": "40 stories of sheer adventure!",
@@ -423,7 +423,7 @@ export const TIMECODE_MOVIES = [
       "Josh Charles",
       "Gale Hansen"
     ],
-    "rating": 8.3,
+    "rating": 8.1,
     "runtime": 129,
     "posterPath": "/erzbMlcNHOdx24AXOcn2ZKA7R1q.jpg",
     "tagline": "He was their inspiration. He made their lives extraordinary.",
@@ -448,7 +448,7 @@ export const TIMECODE_MOVIES = [
       "Alison Doody",
       "John Rhys-Davies"
     ],
-    "rating": 7.9,
+    "rating": 8.2,
     "runtime": 127,
     "posterPath": "/sizg1AU8f8JDZX4QIgE4pjUMBvx.jpg",
     "tagline": "Have the adventure of your life keeping up with the Joneses.",
@@ -474,7 +474,7 @@ export const TIMECODE_MOVIES = [
       "Anthony Michael Hall",
       "Kathy Baker"
     ],
-    "rating": 7.7,
+    "rating": 7.8,
     "runtime": 105,
     "posterPath": "/e0FqKFvGPdQNWG8tF9cZBtev9Em.jpg",
     "tagline": "Innocence is what he knows. Beauty is what she sees.",
@@ -500,7 +500,7 @@ export const TIMECODE_MOVIES = [
       "Ted Levine",
       "Anthony Heald"
     ],
-    "rating": 8.3,
+    "rating": 8.6,
     "runtime": 119,
     "posterPath": "/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg",
     "tagline": "To enter the mind of a killer she must challenge the mind of a madman.",
@@ -526,7 +526,7 @@ export const TIMECODE_MOVIES = [
       "Robert Patrick",
       "Earl Boen"
     ],
-    "rating": 8.2,
+    "rating": 8.6,
     "runtime": 137,
     "posterPath": "/jFTVD4XoWQTcg7wdyJKa8PEds5q.jpg",
     "tagline": "It's nothing personal.",
@@ -551,7 +551,7 @@ export const TIMECODE_MOVIES = [
       "Chris Penn",
       "Steve Buscemi"
     ],
-    "rating": 8.1,
+    "rating": 8.2,
     "runtime": 99,
     "posterPath": "/xi8Iu6qyTfyZVDVy60raIOYJJmk.jpg",
     "tagline": "Every dog has his day.",
@@ -577,7 +577,7 @@ export const TIMECODE_MOVIES = [
       "Stephen Tobolowsky",
       "Brian Doyle-Murray"
     ],
-    "rating": 7.6,
+    "rating": 8,
     "runtime": 101,
     "posterPath": "/gCgt1WARPZaXnq523ySQEUKinCs.jpg",
     "tagline": "He’s having the worst day of his life… Over and over again.",
@@ -629,7 +629,7 @@ export const TIMECODE_MOVIES = [
       "Sally Field",
       "Mykelti Williamson"
     ],
-    "rating": 8.5,
+    "rating": 8.8,
     "runtime": 142,
     "posterPath": "/saHP97rTPS5eLmrLQEcANmKrsFl.jpg",
     "tagline": "The world will never be the same once you've seen it through the eyes of Forrest Gump.",
@@ -655,7 +655,7 @@ export const TIMECODE_MOVIES = [
       "Bruce Willis",
       "Ving Rhames"
     ],
-    "rating": 8.5,
+    "rating": 8.8,
     "runtime": 154,
     "posterPath": "/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg",
     "tagline": "You won’t know the facts until you’ve seen the fiction.",
@@ -680,7 +680,7 @@ export const TIMECODE_MOVIES = [
       "William Sadler",
       "Clancy Brown"
     ],
-    "rating": 8.7,
+    "rating": 9.3,
     "runtime": 142,
     "posterPath": "/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
     "tagline": "Fear can hold you prisoner. Hope can set you free.",
@@ -706,7 +706,7 @@ export const TIMECODE_MOVIES = [
       "Patrick McGoohan",
       "Angus Macfadyen"
     ],
-    "rating": 7.9,
+    "rating": 8.3,
     "runtime": 178,
     "posterPath": "/or1gBugydmjToAEq7OZY0owwFk.jpg",
     "tagline": "Every man dies, not every man really lives.",
@@ -732,7 +732,7 @@ export const TIMECODE_MOVIES = [
       "Jon Voight",
       "Tom Sizemore"
     ],
-    "rating": 7.9,
+    "rating": 8.3,
     "runtime": 170,
     "posterPath": "/umSVjVdbVwtx5ryCA2QXL44Durm.jpg",
     "tagline": "A Los Angeles crime saga.",
@@ -759,7 +759,7 @@ export const TIMECODE_MOVIES = [
       "Jim Varney",
       "Wallace Shawn"
     ],
-    "rating": 8,
+    "rating": 8.3,
     "runtime": 81,
     "posterPath": "/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",
     "tagline": "Hang on for the comedy that goes to infinity and beyond!",
@@ -785,7 +785,7 @@ export const TIMECODE_MOVIES = [
       "Kevin Pollak",
       "Kevin Spacey"
     ],
-    "rating": 8.2,
+    "rating": 8.5,
     "runtime": 106,
     "posterPath": "/99X2SgyFunJFXGAYnDv3sb9pnUD.jpg",
     "tagline": "Five criminals. One line up. No coincidence.",
@@ -811,7 +811,7 @@ export const TIMECODE_MOVIES = [
       "Peter Stormare",
       "Harve Presnell"
     ],
-    "rating": 7.8,
+    "rating": 8.1,
     "runtime": 98,
     "posterPath": "/rt7cpEr1uP6RTZykBFhBTcRaKvG.jpg",
     "tagline": "A lot can happen in the middle of nowhere.",
@@ -837,7 +837,7 @@ export const TIMECODE_MOVIES = [
       "Mary McDonnell",
       "Judd Hirsch"
     ],
-    "rating": 6.9,
+    "rating": 7,
     "runtime": 145,
     "posterPath": "/p0BPQGSPoSa8Ml0DAf2mB2kCU0R.jpg",
     "tagline": "The question of whether or not we are alone in the universe has been answered.",
@@ -863,7 +863,7 @@ export const TIMECODE_MOVIES = [
       "Henry Czerny",
       "Jean Reno"
     ],
-    "rating": 7,
+    "rating": 7.2,
     "runtime": 111,
     "posterPath": "/l5uxY5m5OInWpcExIpKG6AR3rgL.jpg",
     "tagline": "Expect the impossible.",
@@ -888,7 +888,7 @@ export const TIMECODE_MOVIES = [
       "Kevin McKidd",
       "Robert Carlyle"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 94,
     "posterPath": "/1jUC02qsqS2NxBMFarbIhcQtazV.jpg",
     "tagline": "Choose life.",
@@ -913,7 +913,7 @@ export const TIMECODE_MOVIES = [
       "Steve Buscemi",
       "David Huddleston"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 117,
     "posterPath": "/3bv6WAp6BSxxYvB5ozKFUYuRA8C.jpg",
     "tagline": "Times like these call for a Big Lebowski.",
@@ -937,7 +937,7 @@ export const TIMECODE_MOVIES = [
       "Stellan Skarsgård",
       "Minnie Driver"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 127,
     "posterPath": "/z2FnLKpFi1HPO7BEJxdkv6hpJSU.jpg",
     "tagline": "Some people can never believe in themselves, until someone believes in them.",
@@ -964,7 +964,7 @@ export const TIMECODE_MOVIES = [
       "Vincent D'Onofrio",
       "Rip Torn"
     ],
-    "rating": 7.2,
+    "rating": 7.3,
     "runtime": 98,
     "posterPath": "/uLOmOF5IzWoyrgIF5MfUnh5pa1X.jpg",
     "tagline": "Protecting the Earth from the scum of the universe.",
@@ -989,7 +989,7 @@ export const TIMECODE_MOVIES = [
       "Kathy Bates",
       "Frances Fisher"
     ],
-    "rating": 7.9,
+    "rating": 8,
     "runtime": 194,
     "posterPath": "/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
     "tagline": "Nothing on earth could come between them.",
@@ -1041,7 +1041,7 @@ export const TIMECODE_MOVIES = [
       "Michael Clarke Duncan",
       "James Cromwell"
     ],
-    "rating": 8.5,
+    "rating": 8.6,
     "runtime": 189,
     "posterPath": "/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg",
     "tagline": "Paul Edgecomb didn't believe in miracles. Until the day he met one.",
@@ -1067,7 +1067,7 @@ export const TIMECODE_MOVIES = [
       "Sean Astin",
       "Ian Holm"
     ],
-    "rating": 8.4,
+    "rating": 8.9,
     "runtime": 179,
     "posterPath": "/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
     "tagline": "One ring to rule them all.",
@@ -1121,7 +1121,7 @@ export const TIMECODE_MOVIES = [
       "John Lithgow",
       "Vincent Cassel"
     ],
-    "rating": 7.8,
+    "rating": 7.9,
     "runtime": 90,
     "posterPath": "/iB64vpL3dIObOtMZgX3RqdVdQDc.jpg",
     "tagline": "The greatest fairy tale never told.",
@@ -1146,7 +1146,7 @@ export const TIMECODE_MOVIES = [
       "Hugo Weaving",
       "Gloria Foster"
     ],
-    "rating": 8.3,
+    "rating": 8.7,
     "runtime": 136,
     "posterPath": "/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg",
     "tagline": "Believe the unbelievable.",
@@ -1171,7 +1171,7 @@ export const TIMECODE_MOVIES = [
       "Meat Loaf",
       "Jared Leto"
     ],
-    "rating": 8.4,
+    "rating": 8.8,
     "runtime": 139,
     "posterPath": "/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg",
     "tagline": "Mischief. Mayhem. Soap.",
@@ -1197,7 +1197,7 @@ export const TIMECODE_MOVIES = [
       "Bill Sage",
       "Chloë Sevigny"
     ],
-    "rating": 7.4,
+    "rating": 7.6,
     "runtime": 102,
     "posterPath": "/9uGHEgsiUXjCNq8wdq4r49YL8A1.jpg",
     "tagline": "Killer looks.",
@@ -1223,7 +1223,7 @@ export const TIMECODE_MOVIES = [
       "Larisa Oleynik",
       "David Krumholtz"
     ],
-    "rating": 7.6,
+    "rating": 7.4,
     "runtime": 97,
     "posterPath": "/ujERk3aKABXU3NDXOAxEQYTHe9A.jpg",
     "tagline": "How do I loathe thee? Let me count the ways.",
@@ -1248,7 +1248,7 @@ export const TIMECODE_MOVIES = [
       "Alyson Hannigan",
       "Shannon Elizabeth"
     ],
-    "rating": 6.7,
+    "rating": 7,
     "runtime": 95,
     "posterPath": "/5P68by2Thn8wHAziyWGEw2O7hco.jpg",
     "tagline": "There's nothing like your first piece.",
@@ -1274,7 +1274,7 @@ export const TIMECODE_MOVIES = [
       "Sean Astin",
       "Andy Serkis"
     ],
-    "rating": 8.5,
+    "rating": 9,
     "runtime": 201,
     "posterPath": "/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg",
     "tagline": "The journey ends.",
@@ -1300,7 +1300,7 @@ export const TIMECODE_MOVIES = [
       "Sean Astin",
       "Andy Serkis"
     ],
-    "rating": 8.4,
+    "rating": 8.8,
     "runtime": 179,
     "posterPath": "/5VTN0pR8gcqV3EPUHHfMGnJYN9L.jpg",
     "tagline": "The journey continues.",
@@ -1326,7 +1326,7 @@ export const TIMECODE_MOVIES = [
       "Olivia Williams",
       "Trevor Morgan"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 107,
     "posterPath": "/vOyfUXNFSnaTk7Vk5AjpsKTUWsu.jpg",
     "tagline": "Not every gift is a blessing.",
@@ -1350,7 +1350,7 @@ export const TIMECODE_MOVIES = [
       "Wes Bentley",
       "Mena Suvari"
     ],
-    "rating": 8,
+    "rating": 8.3,
     "runtime": 122,
     "posterPath": "/wby9315QzVKdW9BonAefg8jGTTb.jpg",
     "tagline": "... look closer",
@@ -1375,7 +1375,7 @@ export const TIMECODE_MOVIES = [
       "Brad Pitt",
       "Dennis Farina"
     ],
-    "rating": 7.8,
+    "rating": 8.2,
     "runtime": 103,
     "posterPath": "/kIBMvdZ3qLUycHLbT6IFs7UtaCq.jpg",
     "tagline": "Stealin' stones and breakin' bones.",
@@ -1400,7 +1400,7 @@ export const TIMECODE_MOVIES = [
       "Mark Boone Junior",
       "Russ Fega"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 113,
     "posterPath": "/nzlv62aC0octS5AklAiWpXLX9Z0.jpg",
     "tagline": "Some memories are best forgotten.",
@@ -1425,7 +1425,7 @@ export const TIMECODE_MOVIES = [
       "Matt Damon",
       "Julia Roberts"
     ],
-    "rating": 7.5,
+    "rating": 7.7,
     "runtime": 116,
     "posterPath": "/hQQCdZrsHtZyR6NbKH2YyCqd2fR.jpg",
     "tagline": "Are you in or out?",
@@ -1450,7 +1450,7 @@ export const TIMECODE_MOVIES = [
       "Maureen Lipman",
       "Emilia Fox"
     ],
-    "rating": 8.4,
+    "rating": 8.5,
     "runtime": 150,
     "posterPath": "/2hFvxCCWrTmCYwfy7yum0GKRi3Y.jpg",
     "tagline": "Music was his passion. Survival was his masterpiece.",
@@ -1475,7 +1475,7 @@ export const TIMECODE_MOVIES = [
       "Martin Sheen",
       "Nathalie Baye"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 141,
     "posterPath": "/ctjEj2xM32OvBXCq8zAdK3ZrsAj.jpg",
     "tagline": "The true story of a real fake.",
@@ -1501,7 +1501,7 @@ export const TIMECODE_MOVIES = [
       "Willem Dafoe",
       "Geoffrey Rush"
     ],
-    "rating": 7.8,
+    "rating": 8.2,
     "runtime": 100,
     "posterPath": "/eHuGQ10FUzK1mdOY69wF5pGgEf5.jpg",
     "tagline": "There are 3.7 trillion fish in the ocean. They're looking for one.",
@@ -1527,7 +1527,7 @@ export const TIMECODE_MOVIES = [
       "Megan Burns",
       "Christopher Eccleston"
     ],
-    "rating": 7.2,
+    "rating": 7.5,
     "runtime": 113,
     "posterPath": "/sQckQRt17VaWbo39GIu0TMOiszq.jpg",
     "tagline": "The days are numbered.",
@@ -1577,7 +1577,7 @@ export const TIMECODE_MOVIES = [
       "Philip Baker Hall",
       "Catherine Bell"
     ],
-    "rating": 6.7,
+    "rating": 6.8,
     "runtime": 101,
     "posterPath": "/wqkWrOFtYnZSvIMu8Lsmz7WIvKC.jpg",
     "tagline": "In Bruce we trust?",
@@ -1604,7 +1604,7 @@ export const TIMECODE_MOVIES = [
       "Dawn French",
       "Keith David"
     ],
-    "rating": 7.9,
+    "rating": 7.8,
     "runtime": 100,
     "posterPath": "/4jeFXQYytChdZYE9JYO7Un87IlW.jpg",
     "tagline": "Be careful what you wish for.",
@@ -1630,7 +1630,7 @@ export const TIMECODE_MOVIES = [
       "Djimon Hounsou",
       "Max Baker"
     ],
-    "rating": 7.2,
+    "rating": 7,
     "runtime": 121,
     "posterPath": "/vPYgvd2MwHlxTamAOjwVQp4qs1W.jpg",
     "tagline": "Hell wants him. Heaven won't take him. Earth needs him.",
@@ -1656,7 +1656,7 @@ export const TIMECODE_MOVIES = [
       "Andy Serkis",
       "Colin Hanks"
     ],
-    "rating": 6.9,
+    "rating": 7.2,
     "runtime": 188,
     "posterPath": "/6a2HY6UmD7XiDD3NokgaBAXEsD2.jpg",
     "tagline": "The eighth wonder of the world.",
@@ -1682,7 +1682,7 @@ export const TIMECODE_MOVIES = [
       "Eli Roth",
       "Michael Fassbender"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 153,
     "posterPath": "/aupnPtagH9JVBuMrGEanf4iqXEQ.jpg",
     "tagline": "Once upon a time in Nazi occupied France...",
@@ -1708,7 +1708,7 @@ export const TIMECODE_MOVIES = [
       "Anna Popplewell",
       "Tilda Swinton"
     ],
-    "rating": 7.1,
+    "rating": 6.9,
     "runtime": 143,
     "posterPath": "/iREd0rNCjYdf5Ar0vfaW32yrkm.jpg",
     "tagline": "The beloved masterpiece comes to life.",
@@ -1760,7 +1760,7 @@ export const TIMECODE_MOVIES = [
       "Danny Glover",
       "Ken Leung"
     ],
-    "rating": 7.4,
+    "rating": 7.6,
     "runtime": 103,
     "posterPath": "/rLNSOudrayDBo1uqXjrhxcjODIC.jpg",
     "tagline": "How much blood would you shed to stay alive?",
@@ -1786,7 +1786,7 @@ export const TIMECODE_MOVIES = [
       "Mark Wahlberg",
       "Martin Sheen"
     ],
-    "rating": 8.2,
+    "rating": 8.5,
     "runtime": 151,
     "posterPath": "/nT97ifVT2J1yMQmeq20Qblg61T.jpg",
     "tagline": "Cops or criminals. When you’re facing a loaded gun, what’s the difference?",
@@ -1814,7 +1814,7 @@ export const TIMECODE_MOVIES = [
       "Antonio Banderas",
       "Julie Andrews"
     ],
-    "rating": 6.3,
+    "rating": 6.1,
     "runtime": 93,
     "posterPath": "/n4SexGGQzI26E269tfpa80MZaGV.jpg",
     "tagline": "He's in for the royal treatment.",
@@ -1839,7 +1839,7 @@ export const TIMECODE_MOVIES = [
       "Rosamund Pike",
       "Carey Mulligan"
     ],
-    "rating": 8.1,
+    "rating": 7.8,
     "runtime": 128,
     "posterPath": "/o8UhmEbWPHmTUxP0lMuCoqNkbB3.jpg",
     "tagline": "Sometimes the last person on earth you want to be with is the one person you can't be without.",
@@ -1865,7 +1865,7 @@ export const TIMECODE_MOVIES = [
       "Julia Ormond",
       "Jason Flemyng"
     ],
-    "rating": 7.6,
+    "rating": 7.8,
     "runtime": 166,
     "posterPath": "/26wEWZYt6yJkwRVkjcbwJEFh9IS.jpg",
     "tagline": "Life isn't measured in minutes, but in moments.",
@@ -1892,7 +1892,7 @@ export const TIMECODE_MOVIES = [
       "Scott Glenn",
       "Paddy Considine"
     ],
-    "rating": 7.4,
+    "rating": 8,
     "runtime": 115,
     "posterPath": "/15rMz5MRXFp7CP4VxhjYw4y0FUn.jpg",
     "tagline": "Remember everything. Forgive nothing.",
@@ -1919,7 +1919,7 @@ export const TIMECODE_MOVIES = [
       "Ian McShane",
       "Seth Rogen"
     ],
-    "rating": 7.3,
+    "rating": 7.6,
     "runtime": 90,
     "posterPath": "/wWt4JYXTg5Wr3xBW2phBrMKgp3x.jpg",
     "tagline": "Prepare for awesomeness.",
@@ -1970,7 +1970,7 @@ export const TIMECODE_MOVIES = [
       "Gautam Belur",
       "Adil Hussain"
     ],
-    "rating": 7.4,
+    "rating": 7.9,
     "runtime": 127,
     "posterPath": "/iLgRu4hhSr6V1uManX6ukDriiSc.jpg",
     "tagline": "Take the journey of a lifetime.",
@@ -1995,7 +1995,7 @@ export const TIMECODE_MOVIES = [
       "Stanley Tucci",
       "Simon Baker"
     ],
-    "rating": 7.4,
+    "rating": 7,
     "runtime": 109,
     "posterPath": "/8912AsVuS7Sj915apArUFbv6F9L.jpg",
     "tagline": "Meet Andy Sachs. A million girls would kill to have her job. She's not one of them.",
@@ -2020,7 +2020,7 @@ export const TIMECODE_MOVIES = [
       "Sonoya Mizuno",
       "Corey Johnson"
     ],
-    "rating": 7.6,
+    "rating": 7.7,
     "runtime": 108,
     "posterPath": "/dmJW8IAKHKxFNiUnoDR7JfsK7Rp.jpg",
     "tagline": "There is nothing more human than the will to survive.",
@@ -2046,7 +2046,7 @@ export const TIMECODE_MOVIES = [
       "Woody Harrelson",
       "Kelly Macdonald"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 122,
     "posterPath": "/6d5XOczc226jECq0LIX0siKtgHR.jpg",
     "tagline": "There are no clean getaways.",
@@ -2072,7 +2072,7 @@ export const TIMECODE_MOVIES = [
       "Piper Perabo",
       "Rebecca Hall"
     ],
-    "rating": 8.2,
+    "rating": 8.5,
     "runtime": 131,
     "posterPath": "/Ag2B2KHKQPukjH7WutmgnnSNurZ.jpg",
     "tagline": "Are you watching closely?",
@@ -2098,7 +2098,7 @@ export const TIMECODE_MOVIES = [
       "Stephen Lang",
       "Michelle Rodriguez"
     ],
-    "rating": 7.6,
+    "rating": 7.9,
     "runtime": 162,
     "posterPath": "/gKY6q7SjCkAU6FqvqWybDYgUKIF.jpg",
     "tagline": "Enter the world of Pandora.",
@@ -2123,7 +2123,7 @@ export const TIMECODE_MOVIES = [
       "Jena Malone",
       "Brian H. Dierker"
     ],
-    "rating": 7.8,
+    "rating": 8,
     "runtime": 148,
     "posterPath": "/jnLnLYP5pGDfri04gxtAqAvkHMw.jpg",
     "tagline": "Into the heart. Into the soul.",
@@ -2149,7 +2149,7 @@ export const TIMECODE_MOVIES = [
       "Albert Brooks",
       "Oscar Isaac"
     ],
-    "rating": 7.6,
+    "rating": 7.8,
     "runtime": 100,
     "posterPath": "/602vevIURmpDfzbnv5Ubi6wIkQm.jpg",
     "tagline": "There are no clean getaways.",
@@ -2201,7 +2201,7 @@ export const TIMECODE_MOVIES = [
       "America Ferrera",
       "Jonah Hill"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 98,
     "posterPath": "/ygGmAO60t8GyqUo9xYeYxSZAR3b.jpg",
     "tagline": "What started as fire and fury will become friendship.",
@@ -2227,7 +2227,7 @@ export const TIMECODE_MOVIES = [
       "Fred Willard",
       "John Ratzenberger"
     ],
-    "rating": 8.1,
+    "rating": 8.4,
     "runtime": 98,
     "posterPath": "/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg",
     "tagline": "After 700 years of doing what he was built for, he'll discover what he was meant for.",
@@ -2253,7 +2253,7 @@ export const TIMECODE_MOVIES = [
       "Barbara Hershey",
       "Winona Ryder"
     ],
-    "rating": 7.7,
+    "rating": 8,
     "runtime": 108,
     "posterPath": "/viWheBd44bouiLCHgNMvahLThqx.jpg",
     "tagline": "Perfection is not what it seems.",
@@ -2279,7 +2279,7 @@ export const TIMECODE_MOVIES = [
       "Mark Strong",
       "Eddie Marsan"
     ],
-    "rating": 7.2,
+    "rating": 7.5,
     "runtime": 129,
     "posterPath": "/momkKuWburNTqKBF6ez7rvhYVhE.jpg",
     "tagline": "Nothing escapes him.",
@@ -2305,7 +2305,7 @@ export const TIMECODE_MOVIES = [
       "Matthew McConaughey",
       "Kyle Chandler"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 180,
     "posterPath": "/kW9LmvYHAaS9iA0tHmZVq8hQYoq.jpg",
     "tagline": "Earn. Spend. Party.",
@@ -2330,7 +2330,7 @@ export const TIMECODE_MOVIES = [
       "Anil Kapoor",
       "Mahesh Manjrekar"
     ],
-    "rating": 7.7,
+    "rating": 8,
     "runtime": 121,
     "posterPath": "/5leCCi7ZF0CawAfM5Qo2ECKPprc.jpg",
     "tagline": "What does it take to find a lost love?",
@@ -2356,7 +2356,7 @@ export const TIMECODE_MOVIES = [
       "Chloë Grace Moretz",
       "Matthew Gray Gubler"
     ],
-    "rating": 7.3,
+    "rating": 7.6,
     "runtime": 95,
     "posterPath": "/qXAuQ9hF30sQRsXf40OfRVl0MJZ.jpg",
     "tagline": "Boy meets girl. Boy falls in love. Girl doesn't.",
@@ -2381,7 +2381,7 @@ export const TIMECODE_MOVIES = [
       "John Goodman",
       "Victor Garber"
     ],
-    "rating": 7.3,
+    "rating": 7.7,
     "runtime": 120,
     "posterPath": "/m5gPWFZFIp4UJFABgWyLkbXv8GX.jpg",
     "tagline": "The movie was fake. The mission was real.",
@@ -2407,7 +2407,7 @@ export const TIMECODE_MOVIES = [
       "Ian McShane",
       "Laurence Fishburne"
     ],
-    "rating": 7.7,
+    "rating": 7.6,
     "runtime": 170,
     "posterPath": "/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
     "tagline": "No way back, one way out.",
@@ -2433,7 +2433,7 @@ export const TIMECODE_MOVIES = [
       "Jacki Weaver",
       "Anupam Kher"
     ],
-    "rating": 7.2,
+    "rating": 7.7,
     "runtime": 122,
     "posterPath": "/fhHB1uvfFKKFbj6bTKE8xdtsjKi.jpg",
     "tagline": "Watch for the signs.",
@@ -2460,7 +2460,7 @@ export const TIMECODE_MOVIES = [
       "Bob Peterson",
       "Delroy Lindo"
     ],
-    "rating": 8,
+    "rating": 8.3,
     "runtime": 96,
     "posterPath": "/mFvoEwSfLqbcWwFsDjQebn9bzFe.jpg",
     "tagline": "Change is in the air.",
@@ -2484,7 +2484,7 @@ export const TIMECODE_MOVIES = [
       "Ahney Her",
       "Brian Haley"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 116,
     "posterPath": "/zUybYvxWdAJy5hhYovsXtHSWI1l.jpg",
     "tagline": "Get off my lawn.",
@@ -2537,7 +2537,7 @@ export const TIMECODE_MOVIES = [
       "Andrew Howard",
       "Anna Friel"
     ],
-    "rating": 7.2,
+    "rating": 7.4,
     "runtime": 106,
     "posterPath": "/r8anWUCVK7MZEolcfPrM9eFkRO4.jpg",
     "tagline": "What if a pill could make you rich and powerful?",
@@ -2563,7 +2563,7 @@ export const TIMECODE_MOVIES = [
       "Paul Dano",
       "Noah Segan"
     ],
-    "rating": 6.9,
+    "rating": 7.4,
     "runtime": 118,
     "posterPath": "/sNjL6SqErDBE8OUZlrDLkexfsCj.jpg",
     "tagline": "Hunted by your future, haunted by your past.",
@@ -2589,7 +2589,7 @@ export const TIMECODE_MOVIES = [
       "Joseph Gordon-Levitt",
       "Anne Hathaway"
     ],
-    "rating": 7.8,
+    "rating": 8.4,
     "runtime": 165,
     "posterPath": "/hr0L2aueqlP2BYUblTTjmtn0hw4.jpg",
     "tagline": "The legend ends.",
@@ -2641,7 +2641,7 @@ export const TIMECODE_MOVIES = [
       "Tom Hardy",
       "Elliot Page"
     ],
-    "rating": 8.4,
+    "rating": 8.8,
     "runtime": 148,
     "posterPath": "/xlaY2zyzMfkhk0HSC5VUwzoZPU1.jpg",
     "tagline": "Your mind is the scene of the crime.",
@@ -2667,7 +2667,7 @@ export const TIMECODE_MOVIES = [
       "T.J. Miller",
       "Gina Carano"
     ],
-    "rating": 7.6,
+    "rating": 8,
     "runtime": 108,
     "posterPath": "/3E53WEZJqP6aM84D8CckXx4pIHw.jpg",
     "tagline": "Feel the love.",
@@ -2691,7 +2691,7 @@ export const TIMECODE_MOVIES = [
       "Octavia Spencer",
       "Jessica Chastain"
     ],
-    "rating": 8.2,
+    "rating": 8.1,
     "runtime": 146,
     "posterPath": "/3kmfoWWEc9Vtyuaf9v5VipRgdjx.jpg",
     "tagline": "Change begins with a whisper.",
@@ -2717,7 +2717,7 @@ export const TIMECODE_MOVIES = [
       "Orto Ignatiussen",
       "Phaldut Sharma"
     ],
-    "rating": 7.2,
+    "rating": 7.6,
     "runtime": 91,
     "posterPath": "/kZ2nZw8D681aphje8NJi8EfbL1U.jpg",
     "tagline": "Don't let go.",
@@ -2743,7 +2743,7 @@ export const TIMECODE_MOVIES = [
       "Ariana Greenblatt",
       "Issa Rae"
     ],
-    "rating": 6.9,
+    "rating": 6.7,
     "runtime": 114,
     "posterPath": "/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg",
     "tagline": "She's everything. He's just Ken.",
@@ -2769,7 +2769,7 @@ export const TIMECODE_MOVIES = [
       "Robert Downey Jr.",
       "Florence Pugh"
     ],
-    "rating": 8,
+    "rating": 8.2,
     "runtime": 181,
     "posterPath": "/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
     "tagline": "The world forever changes.",
@@ -2795,7 +2795,7 @@ export const TIMECODE_MOVIES = [
       "Emma Stone",
       "Lio Tipton"
     ],
-    "rating": 7.3,
+    "rating": 7.4,
     "runtime": 118,
     "posterPath": "/p4RafgAPk558muOjnBMHhMArjS2.jpg",
     "tagline": "This is crazy. This is stupid. This is love.",
@@ -2820,7 +2820,7 @@ export const TIMECODE_MOVIES = [
       "Joel McHale",
       "Giovanni Ribisi"
     ],
-    "rating": 6.5,
+    "rating": 6.9,
     "runtime": 107,
     "posterPath": "/1QVZXQQHCEIj8lyUhdBYd2qOYtq.jpg",
     "tagline": "Ted is coming.",
@@ -2848,7 +2848,7 @@ export const TIMECODE_MOVIES = [
       "Craig Ferguson",
       "America Ferrera"
     ],
-    "rating": 7.7,
+    "rating": 7.8,
     "runtime": 102,
     "posterPath": "/d13Uj86LdbDLrfDoHR5aDOFYyJC.jpg",
     "tagline": "Training is over. The adventure begins.",
@@ -2875,7 +2875,7 @@ export const TIMECODE_MOVIES = [
       "Miranda Cosgrove",
       "Dana Gaier Ellis"
     ],
-    "rating": 7,
+    "rating": 7.3,
     "runtime": 98,
     "posterPath": "/5Fh4NdoEnCjCK9wLjdJ9DJNFl2b.jpg",
     "tagline": "More minions. More despicable.",
@@ -2901,7 +2901,7 @@ export const TIMECODE_MOVIES = [
       "Lisa Renee Pitts",
       "Gabe Gomez"
     ],
-    "rating": 7.8,
+    "rating": 7.9,
     "runtime": 126,
     "posterPath": "/eCOtqtfvn7mxGl6nfmq4b1exJRc.jpg",
     "tagline": "A Spike Jonze love story.",
@@ -2927,7 +2927,7 @@ export const TIMECODE_MOVIES = [
       "Danai Gurira",
       "Martin Freeman"
     ],
-    "rating": 7.4,
+    "rating": 7.3,
     "runtime": 135,
     "posterPath": "/uxzzxijgPIY7slzFvMotPv8wjKA.jpg",
     "tagline": "Long live the king.",
@@ -2952,7 +2952,7 @@ export const TIMECODE_MOVIES = [
       "Kerry Washington",
       "Samuel L. Jackson"
     ],
-    "rating": 8.2,
+    "rating": 8.5,
     "runtime": 165,
     "posterPath": "/7oWY8VDWW7thTzWh3OKYRkWUlD5.jpg",
     "tagline": "Life, liberty, and the pursuit of vengeance.",
@@ -2977,7 +2977,7 @@ export const TIMECODE_MOVIES = [
       "Benedict Cumberbatch",
       "Paul Dano"
     ],
-    "rating": 7.9,
+    "rating": 8.1,
     "runtime": 134,
     "posterPath": "/xdANQijuNrJaw1HA61rDccME4Tm.jpg",
     "tagline": "The extraordinary true story of Solomon Northup.",
@@ -3002,7 +3002,7 @@ export const TIMECODE_MOVIES = [
       "Cole Konis",
       "Ben Reed"
     ],
-    "rating": 7.4,
+    "rating": 7.3,
     "runtime": 133,
     "posterPath": "/i1U46OwMc6vlm7OoSUKfqUH615e.jpg",
     "tagline": "The most lethal sniper in U.S. history.",
@@ -3029,7 +3029,7 @@ export const TIMECODE_MOVIES = [
       "Alanna Ubach",
       "Renée Victor"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 105,
     "posterPath": "/6Ryitt95xrO8KXuqRGm1fUuNwqF.jpg",
     "tagline": "The celebration of a lifetime.",
@@ -3055,7 +3055,7 @@ export const TIMECODE_MOVIES = [
       "Adam Driver",
       "Carrie Fisher"
     ],
-    "rating": 7.2,
+    "rating": 7.7,
     "runtime": 136,
     "posterPath": "/wqnLdwVXoBjKibFRR5U3y0aDUhs.jpg",
     "tagline": "Every generation has a story.",
@@ -3081,7 +3081,7 @@ export const TIMECODE_MOVIES = [
       "Melissa Benoist",
       "Austin Stowell"
     ],
-    "rating": 8.4,
+    "rating": 8.5,
     "runtime": 107,
     "posterPath": "/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
     "tagline": "Do your best, he said…",
@@ -3107,7 +3107,7 @@ export const TIMECODE_MOVIES = [
       "Taika Waititi",
       "Sam Rockwell"
     ],
-    "rating": 8,
+    "rating": 7.9,
     "runtime": 108,
     "posterPath": "/1mqL7VG4Ix8wmxwypmCA1HTHBky.jpg",
     "tagline": "An anti-hate satire.",
@@ -3133,7 +3133,7 @@ export const TIMECODE_MOVIES = [
       "Josh Gad",
       "Kevin Kline"
     ],
-    "rating": 7,
+    "rating": 7.1,
     "runtime": 129,
     "posterPath": "/hKegSKIDep2ewJWPUQD7u0KqFIp.jpg",
     "tagline": "Be our guest.",
@@ -3158,7 +3158,7 @@ export const TIMECODE_MOVIES = [
       "Sean Bridgers",
       "Tom McCamus"
     ],
-    "rating": 8,
+    "rating": 8.1,
     "runtime": 118,
     "posterPath": "/2hHDMeYyZjbGWn0BeNH1cTMxuM7.jpg",
     "tagline": "Love knows no boundaries.",
@@ -3183,7 +3183,7 @@ export const TIMECODE_MOVIES = [
       "Alison Sudol",
       "Colin Farrell"
     ],
-    "rating": 7.3,
+    "rating": 7.2,
     "runtime": 133,
     "posterPath": "/h6NYfVUyM6CDURtZSnBpz647Ldd.jpg",
     "tagline": "Explore a new era of J.K. Rowling's Wizarding World.",
@@ -3209,7 +3209,7 @@ export const TIMECODE_MOVIES = [
       "Elizabeth Rodriguez",
       "Boyd Holbrook"
     ],
-    "rating": 7.8,
+    "rating": 8.1,
     "runtime": 137,
     "posterPath": "/fnbjcRDYn6YviCcePDnGdyAkYsB.jpg",
     "tagline": "Someone has come along.",
@@ -3235,7 +3235,7 @@ export const TIMECODE_MOVIES = [
       "Victor Garber",
       "Jon Bernthal"
     ],
-    "rating": 7.4,
+    "rating": 7.7,
     "runtime": 122,
     "posterPath": "/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg",
     "tagline": "The border is just another line to cross.",
@@ -3261,7 +3261,7 @@ export const TIMECODE_MOVIES = [
       "Rosemarie DeWitt",
       "Finn Wittrock"
     ],
-    "rating": 7.9,
+    "rating": 8,
     "runtime": 129,
     "posterPath": "/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
     "tagline": "Here's to the fools who dream.",
@@ -3315,7 +3315,7 @@ export const TIMECODE_MOVIES = [
       "Wagner Moura",
       "Florence Pugh"
     ],
-    "rating": 8.2,
+    "rating": 7.9,
     "runtime": 103,
     "posterPath": "/kuf6dutpsT0vSVehic3EZIqkOBt.jpg",
     "tagline": "Say hola to his little friends.",
@@ -3340,7 +3340,7 @@ export const TIMECODE_MOVIES = [
       "Alison Sudol",
       "Johnny Depp"
     ],
-    "rating": 6.8,
+    "rating": 6.5,
     "runtime": 134,
     "posterPath": "/fMMrl8fD9gRCFJvsx0SuFwkEOop.jpg",
     "tagline": "Fate of one. Future of all.",
@@ -3366,7 +3366,7 @@ export const TIMECODE_MOVIES = [
       "Chris Hemsworth",
       "Scarlett Johansson"
     ],
-    "rating": 8.2,
+    "rating": 8.4,
     "runtime": 181,
     "posterPath": "/bR8ISy1O9XQxqiy0fQFw2BX72RQ.jpg",
     "tagline": "Avenge the fallen.",
@@ -3392,7 +3392,7 @@ export const TIMECODE_MOVIES = [
       "Bradley Whitford",
       "Caleb Landry Jones"
     ],
-    "rating": 7.6,
+    "rating": 7.8,
     "runtime": 104,
     "posterPath": "/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg",
     "tagline": "Just because you're invited, doesn't mean you're welcome.",
@@ -3418,7 +3418,7 @@ export const TIMECODE_MOVIES = [
       "Kenneth Branagh",
       "Dimple Kapadia"
     ],
-    "rating": 7.2,
+    "rating": 7.3,
     "runtime": 150,
     "posterPath": "/rrKH3VhHssGTCfPuaEQkxvEoElv.jpg",
     "tagline": "Time runs out.",
@@ -3444,7 +3444,7 @@ export const TIMECODE_MOVIES = [
       "Frances Conroy",
       "Brett Cullen"
     ],
-    "rating": 8.1,
+    "rating": 8.3,
     "runtime": 122,
     "posterPath": "/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg",
     "tagline": "Put on a happy face.",
@@ -3471,7 +3471,7 @@ export const TIMECODE_MOVIES = [
       "Brian Tyree Henry",
       "Luna Lauren Vélez"
     ],
-    "rating": 8.3,
+    "rating": 8.5,
     "runtime": 140,
     "posterPath": "/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
     "tagline": "It's how you wear the mask that matters.",

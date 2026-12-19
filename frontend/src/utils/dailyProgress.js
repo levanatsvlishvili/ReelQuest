@@ -57,6 +57,20 @@ export const DAILY_GAMES = [
     name: 'Top 10: Release',
     shortName: 'Year Top 10',
     tagline: 'Sort 10 classics from newest premiere to oldest.'
+  },
+  {
+    id: 'cinegrid',
+    path: '/cinegrid',
+    name: 'CineGrid',
+    shortName: 'CineGrid',
+    tagline: 'Fill the 3×3 movie matrix where every row and column intersect.'
+  },
+  {
+    id: 'connections',
+    path: '/connections',
+    name: 'Reel Connections',
+    shortName: 'Connections',
+    tagline: 'Group 16 movie cards into 4 hidden sets before running out of lives.'
   }
 ];
 
@@ -97,7 +111,9 @@ export function getDailyGamesStatus(userId = null, todayStr = new Date().toISOSt
     spotle: { done: false, won: false, started: false, summary: null },
     'box-office': { done: false, won: false, started: false, summary: null },
     'top10-rating': { done: false, won: false, started: false, summary: null },
-    'top10-year': { done: false, won: false, started: false, summary: null }
+    'top10-year': { done: false, won: false, started: false, summary: null },
+    cinegrid: { done: false, won: false, started: false, summary: null },
+    connections: { done: false, won: false, started: false, summary: null }
   };
 
   if (typeof window === 'undefined') return status;
@@ -203,6 +219,30 @@ export function getDailyGamesStatus(userId = null, todayStr = new Date().toISOSt
     }
   }
 
+  const gridSession = safeParse(getScopedGameKey('reelquest_cinegrid', todayStr, userId));
+  if (gridSession && (gridSession.status === 'WON' || gridSession.status === 'LOST')) {
+    const won = gridSession.status === 'WON';
+    const solved = Array.isArray(gridSession.cells) ? gridSession.cells.filter(Boolean).length : 0;
+    status.cinegrid = {
+      done: true,
+      won,
+      started: true,
+      summary: won ? `9/9 (${gridSession.guessesUsed || 9}g)` : `${solved}/9`
+    };
+  }
+
+  const connSession = safeParse(getScopedGameKey('reelquest_connections', todayStr, userId));
+  if (connSession && (connSession.status === 'WON' || connSession.status === 'LOST')) {
+    const won = connSession.status === 'WON';
+    const solved = Array.isArray(connSession.solvedLevels) ? connSession.solvedLevels.length : 0;
+    status.connections = {
+      done: true,
+      won,
+      started: true,
+      summary: won ? `${connSession.mistakes || 0} mistakes` : `${solved}/4 groups`
+    };
+  }
+
   if (userId && !String(userId).startsWith('guest')) {
     const history = getStoredMatchHistory(userId);
     for (const m of history) {
@@ -225,7 +265,11 @@ export function getDailyGamesStatus(userId = null, todayStr = new Date().toISOSt
                   ? `Score ${m.boxOfficeScore ?? m.hops ?? 0}/5`
                   : (mode === 'top10-rating' || mode === 'top10-year')
                     ? (m.won ? `Attempt ${m.hops || 1}/3` : 'Completed')
-                    : (m.won ? `Solved in ${m.hops || 2} hops` : 'Completed')
+                    : mode === 'cinegrid'
+                      ? (m.won ? `9/9 (${m.hops || 9}g)` : 'Completed')
+                      : mode === 'connections'
+                        ? (m.won ? `${Math.max(0, (m.hops || 1) - 1)} mistakes` : 'Completed')
+                        : (m.won ? `Solved in ${m.hops || 2} hops` : 'Completed')
         };
       }
     }
@@ -245,6 +289,30 @@ export function getNextUnplayedDailyGame(currentMode, userId = null, todayStr = 
     if (!status[game.id]?.done) {
       return game;
     }
+  }
+
+  const gridSession = safeParse(getScopedGameKey('reelquest_cinegrid', todayStr, userId));
+  if (gridSession && (gridSession.status === 'WON' || gridSession.status === 'LOST')) {
+    const won = gridSession.status === 'WON';
+    const solved = Array.isArray(gridSession.cells) ? gridSession.cells.filter(Boolean).length : 0;
+    status.cinegrid = {
+      done: true,
+      won,
+      started: true,
+      summary: won ? `9/9 (${gridSession.guessesUsed || 9}g)` : `${solved}/9`
+    };
+  }
+
+  const connSession = safeParse(getScopedGameKey('reelquest_connections', todayStr, userId));
+  if (connSession && (connSession.status === 'WON' || connSession.status === 'LOST')) {
+    const won = connSession.status === 'WON';
+    const solved = Array.isArray(connSession.solvedLevels) ? connSession.solvedLevels.length : 0;
+    status.connections = {
+      done: true,
+      won,
+      started: true,
+      summary: won ? `${connSession.mistakes || 0} mistakes` : `${solved}/4 groups`
+    };
   }
   return null;
 }

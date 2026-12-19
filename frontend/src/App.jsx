@@ -23,6 +23,8 @@ import { FrameSleuthGameView } from './components/FrameSleuthGameView';
 import { TimecodeGameView } from './components/TimecodeGameView';
 import { CinemojiGameView } from './components/CinemojiGameView';
 import { TopTenGameView } from './components/TopTenGameView';
+import { CinegridGameView } from './components/CinegridGameView';
+import { ConnectionsGameView } from './components/ConnectionsGameView';
 import { BoxOfficeClashView } from './components/BoxOfficeClashView';
 import { CheckoutSuccessModal } from './components/CheckoutSuccessModal';
 import { useAuth } from './context/AuthContext';
@@ -67,6 +69,12 @@ function parseRouteFromLocation() {
   if (path === '/top-10-year') {
     return { view: 'game', mode: 'top10-year', duel: false, profileTab: 'overview', targetUserId: null };
   }
+  if (path === '/cinegrid') {
+    return { view: 'game', mode: 'cinegrid', duel: false, profileTab: 'overview', targetUserId: null };
+  }
+  if (path === '/connections') {
+    return { view: 'game', mode: 'connections', duel: false, profileTab: 'overview', targetUserId: null };
+  }
   if (path === '/box-office') {
     return { view: 'game', mode: 'box-office', duel: false, profileTab: 'overview', targetUserId: null };
   }
@@ -84,6 +92,19 @@ function isModifiedClick(e) {
 }
 
 export default function App() {
+  const initialRoute = parseRouteFromLocation();
+  const { user, setProStatus } = useAuth();
+  const [currentView, setCurrentView] = useState(initialRoute.view);
+  const [profileUser, setProfileUser] = useState(() =>
+    initialRoute.targetUserId ? { id: initialRoute.targetUserId } : null
+  );
+  const [profileTabRequest, setProfileTabRequest] = useState({ tab: initialRoute.profileTab, seq: 0 });
+  const [activeMode, setActiveMode] = useState(initialRoute.mode);
+  const [isDuelMode, setIsDuelMode] = useState(initialRoute.duel);
+  const [checkoutSuccessNotice, setCheckoutSuccessNotice] = useState(null);
+
+  const isBeatOtaraActive = currentView === 'game' && activeMode === 'six-degrees' && !isDuelMode;
+
   const {
     challenge,
     activeDate,
@@ -117,18 +138,7 @@ export default function App() {
     startGame,
     markHintUsed,
     openVictoryModal
-  } = useGameSession();
-
-  const initialRoute = parseRouteFromLocation();
-  const { user, setProStatus } = useAuth();
-  const [currentView, setCurrentView] = useState(initialRoute.view);
-  const [profileUser, setProfileUser] = useState(() =>
-    initialRoute.targetUserId ? { id: initialRoute.targetUserId } : null
-  );
-  const [profileTabRequest, setProfileTabRequest] = useState({ tab: initialRoute.profileTab, seq: 0 });
-  const [activeMode, setActiveMode] = useState(initialRoute.mode);
-  const [isDuelMode, setIsDuelMode] = useState(initialRoute.duel);
-  const [checkoutSuccessNotice, setCheckoutSuccessNotice] = useState(null);
+  } = useGameSession(isBeatOtaraActive);
 
   useEffect(() => {
     if (user?.id) {
@@ -178,6 +188,10 @@ export default function App() {
       targetPath = '/top-10-rating';
     } else if (activeMode === 'top10-year') {
       targetPath = '/top-10-year';
+    } else if (activeMode === 'cinegrid') {
+      targetPath = '/cinegrid';
+    } else if (activeMode === 'connections') {
+      targetPath = '/connections';
     } else if (activeMode === 'box-office') {
       targetPath = '/box-office';
     } else if (activeMode === 'custom-path') {
@@ -390,6 +404,14 @@ export default function App() {
             mode={activeMode}
             onSelectGame={navigateToGame}
           />
+        ) : activeMode === 'cinegrid' ? (
+          <CinegridGameView
+            onSelectGame={navigateToGame}
+          />
+        ) : activeMode === 'connections' ? (
+          <ConnectionsGameView
+            onSelectGame={navigateToGame}
+          />
         ) : activeMode === 'box-office' ? (
           <BoxOfficeClashView
             onOpenPro={() => setIsProModalOpen(true)}
@@ -440,59 +462,45 @@ export default function App() {
               </div>
             )}
 
-            {gameStatus === 'READY' ? (
+            <ChallengeHeader
+              challenge={challenge}
+              chain={chain}
+              moves={moves}
+              timerSeconds={timerSeconds}
+              onUndo={undoLastMove}
+              onStepClick={undoToStep}
+              onGiveUp={giveUp}
+              canUndo={canUndo}
+              gameStatus={gameStatus}
+              onViewSummary={openVictoryModal}
+              onOpenHint={() => setIsHintOpen(true)}
+            />
+
+            {gameStatus !== 'PLAYING' && gameStatus !== 'READY' && (
               <OtaraChallengeCard
                 challenge={challenge}
                 gameStatus={gameStatus}
                 moves={moves}
                 onStart={startGame}
+                onOpenSummary={openVictoryModal}
                 onOpenDuel={() => setIsDuelMode(true)}
                 onSelectGame={navigateToGame}
                 onOpenLeaderboard={openLeaderboardView}
               />
-            ) : (
-              <>
-                <ChallengeHeader
-                  challenge={challenge}
-                  chain={chain}
-                  moves={moves}
-                  timerSeconds={timerSeconds}
-                  onUndo={undoLastMove}
-                  onStepClick={undoToStep}
-                  onGiveUp={giveUp}
-                  canUndo={canUndo}
-                  gameStatus={gameStatus}
-                  onViewSummary={openVictoryModal}
-                  onOpenHint={() => setIsHintOpen(true)}
-                />
-
-                {gameStatus !== 'PLAYING' && (
-                  <OtaraChallengeCard
-                    challenge={challenge}
-                    gameStatus={gameStatus}
-                    moves={moves}
-                    onStart={startGame}
-                    onOpenSummary={openVictoryModal}
-                    onOpenDuel={() => setIsDuelMode(true)}
-                    onSelectGame={navigateToGame}
-                    onOpenLeaderboard={openLeaderboardView}
-                  />
-                )}
-
-                <ChainBuilder
-                  currentActor={currentActor}
-                  selectedMovie={selectedMovie}
-                  availableMovies={availableMovies}
-                  availableCast={availableCast}
-                  moviesLoading={moviesLoading}
-                  castLoading={castLoading}
-                  targetActor={challenge?.targetActor}
-                  onSelectMovie={selectMovie}
-                  onClearMovie={clearSelectedMovie}
-                  onSelectActor={selectActor}
-                />
-              </>
             )}
+
+            <ChainBuilder
+              currentActor={currentActor}
+              selectedMovie={selectedMovie}
+              availableMovies={availableMovies}
+              availableCast={availableCast}
+              moviesLoading={moviesLoading}
+              castLoading={castLoading}
+              targetActor={challenge?.targetActor}
+              onSelectMovie={selectMovie}
+              onClearMovie={clearSelectedMovie}
+              onSelectActor={selectActor}
+            />
           </div>
         )}
       </main>
@@ -502,7 +510,9 @@ export default function App() {
           <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
             <span>© 2026 ReelQuest</span>
             <span>•</span>
-            <span className="font-script">Directed by <strong className="text-slate-200 font-bold">Levan Natsvlishvili</strong> 🎬</span>
+            <span className="font-auteur italic text-sm text-slate-300">
+              Directed by <span className="font-semibold">Levan Natsvlishvili</span> 🎬
+            </span>
             <span>•</span>
             <span>Data by TMDB</span>
           </div>

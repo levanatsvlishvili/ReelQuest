@@ -12,7 +12,7 @@ import { getScopedGameKey, isAuthenticatedUserId } from '../utils/sessionStorage
 import { notifyDailyProgressChanged } from '../utils/dailyProgress';
 import { playClick, playNodeConnect, playVictory, playDefeat } from '../utils/soundEffects';
 
-export function useGameSession() {
+export function useGameSession(isActive = true) {
   const { user, recordGame } = useAuth();
   const todayStr = new Date().toISOString().slice(0, 10);
 
@@ -25,7 +25,7 @@ export function useGameSession() {
   const [chain, setChain] = useState([]);
   const [moves, setMoves] = useState(0);
   const [timerSeconds, setTimerSeconds] = useState(0);
-  const [gameStatus, setGameStatus] = useState('READY');
+  const [gameStatus, setGameStatus] = useState('PLAYING');
   const [optimalPath, setOptimalPath] = useState([]);
   const [showVictory, setShowVictory] = useState(false);
   const [availableMovies, setAvailableMovies] = useState([]);
@@ -75,7 +75,7 @@ export function useGameSession() {
         setCurrentActor(saved.currentActor || saved.chain[saved.chain.length - 1].actor);
         setMoves(saved.moves || 0);
         setTimerSeconds(saved.timerSeconds || 0);
-        const loadedStatus = saved.gameStatus || (saved.moves > 0 ? 'PLAYING' : 'READY');
+        const loadedStatus = saved.gameStatus && saved.gameStatus !== 'READY' ? saved.gameStatus : 'PLAYING';
         setGameStatus(loadedStatus);
         setShowVictory(false);
         if (loadedStatus === 'WON' || loadedStatus === 'GAVE_UP') {
@@ -112,7 +112,7 @@ export function useGameSession() {
           setChain([{ actor: daily.startActor, movie: null }]);
           setMoves(0);
           setTimerSeconds(0);
-          setGameStatus('READY');
+          setGameStatus('PLAYING');
           setOptimalPath([]);
           setShowVictory(false);
         }
@@ -155,14 +155,14 @@ export function useGameSession() {
   }, []);
 
   useEffect(() => {
-    if (gameStatus !== 'PLAYING' || loading) return;
+    if (!isActive || gameStatus !== 'PLAYING' || loading) return;
 
     const interval = setInterval(() => {
       setTimerSeconds((prev) => prev + 1);
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [gameStatus, loading]);
+  }, [isActive, gameStatus, loading]);
 
   useEffect(() => {
     if (!currentActor) {
@@ -402,7 +402,7 @@ export function useGameSession() {
     setChain([{ actor: challenge.startActor, movie: null }]);
     setMoves(0);
     setTimerSeconds(0);
-    setGameStatus('READY');
+    setGameStatus('PLAYING');
     setShowVictory(false);
 
     saveSession(challenge.challengeId, {
@@ -410,7 +410,7 @@ export function useGameSession() {
       currentActor: challenge.startActor,
       moves: 0,
       timerSeconds: 0,
-      gameStatus: 'READY'
+      gameStatus: 'PLAYING'
     });
   }, [challenge, saveSession]);
 

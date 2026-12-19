@@ -23,6 +23,7 @@ export default {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         cinema: ['Cinzel', 'Georgia', 'serif'],
+        auteur: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         marquee: ['"Bebas Neue"', 'Impact', 'sans-serif'],
         script: ['"Courier Prime"', 'ui-monospace', 'monospace'],
       },

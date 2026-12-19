@@ -261,18 +261,22 @@ export function TopTenGameView({ mode = 'top10-rating', onSelectGame }) {
     if (gameStatus !== 'PLAYING') return;
 
     const nextLocked = new Set(lockedIds);
+    const hintsByMovieId = {};
     const statuses = order.map((movie, idx) => {
       const correctMovie = puzzle.correctOrder[idx];
       if (movie.id === correctMovie.id) {
         nextLocked.add(movie.id);
+        hintsByMovieId[movie.id] = { status: 'exact', checkedRank: idx + 1 };
         return 'exact';
       }
       const targetRankIdx = movie.correctRank - 1;
-      return targetRankIdx < idx ? 'higher' : 'lower';
+      const dir = targetRankIdx < idx ? 'higher' : 'lower';
+      hintsByMovieId[movie.id] = { status: dir, checkedRank: idx + 1 };
+      return dir;
     });
 
     const exactCount = statuses.filter((s) => s === 'exact').length;
-    const nextAttempts = [...attempts, { exactCount, statuses }];
+    const nextAttempts = [...attempts, { exactCount, statuses, hintsByMovieId }];
     const nextLockedArr = Array.from(nextLocked);
 
     setLockedIds(nextLockedArr);
@@ -372,7 +376,7 @@ export function TopTenGameView({ mode = 'top10-rating', onSelectGame }) {
       <div className="rounded-2xl border border-white/[0.1] bg-gradient-to-b from-cinema-surface via-[#121520] to-cinema-surface p-4 sm:p-6 shadow-2xl space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider ${
+            <span className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-marquee text-sm tracking-wider uppercase ${
               isRating
                 ? 'bg-amber-500/15 border-amber-500/35 text-amber-300'
                 : 'bg-sky-500/15 border-sky-500/35 text-sky-300'
@@ -452,7 +456,9 @@ export function TopTenGameView({ mode = 'top10-rating', onSelectGame }) {
             const isDragging = draggedSlot === idx;
             const isDragTarget = dragOverSlot === idx && draggedSlot !== null && draggedSlot !== idx && !isLocked;
             const wasJustSwapped = justSwapped.includes(idx);
-            const lastStatus = lastAttempt?.statuses?.[idx];
+            const movieHint = lastAttempt?.hintsByMovieId?.[movie.id];
+            const lastStatus = movieHint ? movieHint.status : lastAttempt?.statuses?.[idx];
+            const checkedRank = movieHint?.checkedRank;
             const showValue = gameStatus !== 'PLAYING' || isLocked;
 
             return (
@@ -569,13 +575,13 @@ export function TopTenGameView({ mode = 'top10-rating', onSelectGame }) {
                   ) : (
                     <>
                       {lastStatus === 'higher' && (
-                        <span className="rounded-md border border-amber-500/35 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-300">
-                          {isRating ? '↑ Higher' : '↑ Newer'}
+                        <span className="rounded-md border border-amber-500/35 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-300 whitespace-nowrap">
+                          {isRating ? '↑ Higher' : '↑ Newer'}{checkedRank ? ` than #${checkedRank}` : ''}
                         </span>
                       )}
                       {lastStatus === 'lower' && (
-                        <span className="rounded-md border border-sky-500/35 bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-extrabold text-sky-300">
-                          {isRating ? '↓ Lower' : '↓ Older'}
+                        <span className="rounded-md border border-sky-500/35 bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-extrabold text-sky-300 whitespace-nowrap">
+                          {isRating ? '↓ Lower' : '↓ Older'}{checkedRank ? ` than #${checkedRank}` : ''}
                         </span>
                       )}
 
