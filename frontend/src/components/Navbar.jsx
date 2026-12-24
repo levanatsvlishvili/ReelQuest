@@ -136,43 +136,72 @@ export function Navbar({
           className="flex items-center gap-2.5 cursor-pointer select-none text-left focus:outline-none group shrink-0"
           title="Today's Cinema Reel"
         >
-          <div className="relative shrink-0">
-            <img
-              src="/favicon.svg"
-              alt="ReelQuest Logo"
-              className="h-8 w-8 rounded-lg transition-transform duration-200 group-hover:scale-105"
+          <svg
+            viewBox="0 0 76 74"
+            className="h-9 w-9 shrink-0 transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_2px_6px_rgba(245,158,11,0.22)]"
+            aria-label="ReelQuest Logo"
+          >
+            <defs>
+              <linearGradient id="navReelGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#FDE68A" />
+                <stop offset="40%" stopColor="#F59E0B" />
+                <stop offset="100%" stopColor="#B45309" />
+              </linearGradient>
+              <linearGradient id="navSpindleGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="60%" stopColor="#FBBF24" />
+                <stop offset="100%" stopColor="#D97706" />
+              </linearGradient>
+              <linearGradient id="navSantaRed" x1="10%" y1="0%" x2="90%" y2="100%">
+                <stop offset="0%" stopColor="#F87171" />
+                <stop offset="45%" stopColor="#DC2626" />
+                <stop offset="100%" stopColor="#7F1D1D" />
+              </linearGradient>
+              <linearGradient id="navSantaFur" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="100%" stopColor="#CBD5E1" />
+              </linearGradient>
+              <mask id="navReelMask">
+                <rect width="76" height="74" fill="white" />
+                <circle cx="35" cy="45" r="3.6" fill="black" />
+                <circle cx="35" cy="30.5" r="4.3" fill="black" />
+                <circle cx="48.8" cy="40.5" r="4.3" fill="black" />
+                <circle cx="43.5" cy="56.7" r="4.3" fill="black" />
+                <circle cx="26.5" cy="56.7" r="4.3" fill="black" />
+                <circle cx="21.2" cy="40.5" r="4.3" fill="black" />
+              </mask>
+            </defs>
+
+            <circle cx="35" cy="45" r="24.5" fill="url(#navReelGold)" mask="url(#navReelMask)" />
+            <circle cx="35" cy="45" r="25.8" fill="none" stroke="url(#navReelGold)" strokeWidth="2.2" />
+            <circle cx="35" cy="45" r="22.8" fill="none" stroke="#FDE68A" strokeWidth="0.9" strokeOpacity="0.6" strokeDasharray="2.2 2.2" />
+            <circle cx="35" cy="45" r="6.6" fill="none" stroke="url(#navSpindleGold)" strokeWidth="1.8" />
+
+            <path
+              d="M17 26.5 Q34 15.5 52 24.5"
+              stroke="rgba(0,0,0,0.45)"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              fill="none"
             />
-            <svg
-              viewBox="0 0 40 30"
-              className="pointer-events-none absolute -top-[12px] left-1/2 -translate-x-[46%] h-[25px] w-[34px] rotate-[6deg] drop-shadow-[0_2px_3px_rgba(0,0,0,0.65)] transition-transform duration-200 group-hover:rotate-[10deg] group-hover:scale-105"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="santaHatRed" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#ef4444" />
-                  <stop offset="65%" stopColor="#dc2626" />
-                  <stop offset="100%" stopColor="#991b1b" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M7 22 C8 10, 17 3, 27 6 C31 7.5, 33 12, 33 16 C31 15, 29 14.5, 27 15.5 L28 22 Z"
-                fill="url(#santaHatRed)"
-              />
-              <path
-                d="M11 19 C13 11, 18 7, 25 8"
-                stroke="#fca5a5"
-                strokeOpacity="0.45"
-                strokeWidth="1.4"
-                fill="none"
-                strokeLinecap="round"
-              />
-              <path
-                d="M4.5 21.5 Q17.5 18 30.5 21.5 Q31.5 25.5 28.5 26.5 Q17.5 23.5 6.5 26.5 Q3.5 25.5 4.5 21.5 Z"
-                fill="#f8fafc"
-              />
-              <circle cx="33.5" cy="15.5" r="3.6" fill="#ffffff" />
-            </svg>
-          </div>
+            <path
+              d="M18.5 23 C20 10.5, 32 3, 47 7 C54 9, 59 15.5, 58.5 22 C55 20.5, 52.5 21, 50.5 22.5 L49 23 Z"
+              fill="url(#navSantaRed)"
+            />
+            <path
+              d="M23.5 18.5 C26.5 11, 34 7.5, 43 9"
+              stroke="#FCA5A5"
+              strokeOpacity="0.45"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <path
+              d="M15.5 24.5 Q34.5 15.5 52.5 22.5 Q54.5 26 51 27.5 Q34.5 21 17.5 28.5 Q14 27.5 15.5 24.5 Z"
+              fill="url(#navSantaFur)"
+            />
+            <circle cx="60" cy="23.5" r="4.8" fill="url(#navSantaFur)" />
+          </svg>
           <span className="font-marquee text-2xl tracking-wider text-white leading-none pt-0.5">
             Reel<span className="text-gold">Quest</span>
           </span>
