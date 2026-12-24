@@ -143,14 +143,34 @@ export function Navbar({
               className="h-8 w-8 rounded-lg transition-transform duration-200 group-hover:scale-105"
             />
             <svg
-              viewBox="0 0 36 28"
-              className="pointer-events-none absolute -top-3 -left-2 h-6 w-7 -rotate-12 drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)] transition-transform duration-200 group-hover:rotate-[-6deg] group-hover:scale-105"
+              viewBox="0 0 40 30"
+              className="pointer-events-none absolute -top-[12px] left-1/2 -translate-x-[46%] h-[25px] w-[34px] rotate-[6deg] drop-shadow-[0_2px_3px_rgba(0,0,0,0.65)] transition-transform duration-200 group-hover:rotate-[10deg] group-hover:scale-105"
               aria-hidden="true"
             >
-              <path d="M6 19 C8 7, 18 3, 28 9 L24 19 Z" fill="#dc2626" />
-              <path d="M18 4 C23 5, 27 8, 29 12" stroke="#fca5a5" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-              <rect x="3" y="17" width="24" height="5.5" rx="2.75" fill="#f8fafc" />
-              <circle cx="29.5" cy="10.5" r="3.4" fill="#ffffff" />
+              <defs>
+                <linearGradient id="santaHatRed" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#ef4444" />
+                  <stop offset="65%" stopColor="#dc2626" />
+                  <stop offset="100%" stopColor="#991b1b" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M7 22 C8 10, 17 3, 27 6 C31 7.5, 33 12, 33 16 C31 15, 29 14.5, 27 15.5 L28 22 Z"
+                fill="url(#santaHatRed)"
+              />
+              <path
+                d="M11 19 C13 11, 18 7, 25 8"
+                stroke="#fca5a5"
+                strokeOpacity="0.45"
+                strokeWidth="1.4"
+                fill="none"
+                strokeLinecap="round"
+              />
+              <path
+                d="M4.5 21.5 Q17.5 18 30.5 21.5 Q31.5 25.5 28.5 26.5 Q17.5 23.5 6.5 26.5 Q3.5 25.5 4.5 21.5 Z"
+                fill="#f8fafc"
+              />
+              <circle cx="33.5" cy="15.5" r="3.6" fill="#ffffff" />
             </svg>
           </div>
           <span className="font-marquee text-2xl tracking-wider text-white leading-none pt-0.5">
