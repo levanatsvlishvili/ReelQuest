@@ -466,11 +466,13 @@ export function TimecodeGameView({ onSelectGame, onOpenLeaderboard }) {
       guesses: finalGuesses.map((g) => (g.skipped ? 'Skipped' : g.title))
     });
 
-    if (won && user?.id) {
+    if (user?.id) {
       recordLeaderboardScore('timecode', {
         userId: user.id,
         username: user.username,
         isPro: user.isPro,
+        won,
+        forfeited,
         hops: probesCount,
         score: computedScore,
         usedHint: false,

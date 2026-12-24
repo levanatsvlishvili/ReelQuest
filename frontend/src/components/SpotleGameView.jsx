@@ -341,6 +341,27 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
         },
         guesses: newGuesses.map((g) => g.guessedMovie.title)
       });
+      if (user?.id) {
+        recordLeaderboardScore('spotle', {
+          userId: user.id,
+          username: user.username,
+          isPro: user.isPro,
+          won: false,
+          forfeited: false,
+          hops: MAX_GUESSES,
+          score: 0,
+          durationSeconds: timerSeconds,
+          date: activeDate,
+          subMode: isToday ? 'daily' : 'archive',
+          targetMovie: {
+            id: targetMovie.id,
+            title: targetMovie.title,
+            year: targetMovie.year,
+            director: targetMovie.director,
+            posterPath: targetMovie.posterPath
+          }
+        });
+      }
       winModalTimeoutRef.current = setTimeout(() => {
         playDefeat();
         setShowResultModal(true);
@@ -386,6 +407,27 @@ export function SpotleGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpenLead
       },
       guesses: guesses.map((g) => g.guessedMovie.title)
     });
+    if (user?.id) {
+      recordLeaderboardScore('spotle', {
+        userId: user.id,
+        username: user.username,
+        isPro: user.isPro,
+        won: false,
+        forfeited: true,
+        hops: MAX_GUESSES,
+        score: 0,
+        durationSeconds: timerSeconds,
+        date: activeDate,
+        subMode: isToday ? 'daily' : 'archive',
+        targetMovie: {
+          id: targetMovie.id,
+          title: targetMovie.title,
+          year: targetMovie.year,
+          director: targetMovie.director,
+          posterPath: targetMovie.posterPath
+        }
+      });
+    }
   };
 
   const handleKeyDown = (e) => {

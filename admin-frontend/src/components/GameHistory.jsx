@@ -101,7 +101,7 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
             </h2>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Real-time verified match logs across Beat Otara (Six Degrees) puzzles and 1v1 Live Duels.
+            Real-time verified match logs across all 10 daily cinema games and 1v1 Live Duels.
           </p>
         </div>
 

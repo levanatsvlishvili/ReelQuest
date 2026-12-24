@@ -241,20 +241,30 @@ export function CinegridGameView({ onSelectGame }) {
       });
     }
 
-    if (won) {
+    if (user?.id) {
       recordScoreToLeaderboard('cinegrid', {
-        userId: user?.id || 'guest',
-        username: user?.username || 'Guest Cinephile',
-        isPro: Boolean(user?.isPro),
-        avatarId: user?.avatarId,
-        customAvatarUrl: user?.customAvatarUrl,
-        countryCode: user?.countryCode,
+        userId: user.id,
+        username: user.username || 'Guest Cinephile',
+        isPro: Boolean(user.isPro),
+        avatarId: user.avatarId,
+        customAvatarUrl: user.customAvatarUrl,
+        countryCode: user.countryCode,
+        won,
+        forfeited,
         hops: finalGuessesUsed,
         moves: finalGuessesUsed,
         durationSeconds: finalDuration,
         score: computedScore,
         date: activeDate,
-        streak: stats?.streak || 1
+        subMode: isToday ? 'daily' : 'archive',
+        streak: stats?.streak || 1,
+        targetMovie: {
+          id: firstMovie?.id || `grid_${activeDate}`,
+          title: `${puzzle.rows.map((r) => r.label).join(' / ')}`,
+          year: firstMovie?.year || null,
+          director: firstMovie?.director || null,
+          posterPath: firstMovie?.posterPath || null
+        }
       });
     }
 

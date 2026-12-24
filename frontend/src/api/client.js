@@ -127,6 +127,8 @@ export async function submitGameScore(payload) {
   const token = getAuthToken();
   const cleanDate = String(payload.date || payload.challengeId || new Date().toISOString().slice(0, 10)).replace(/^daily-/, '');
   const mode = payload.gameMode || 'six-degrees';
+  const won = payload.won !== false;
+  const forfeited = Boolean(payload.forfeited);
 
   const storageKey = mode === 'six-degrees' ? `reelquest_lb_${cleanDate}` : `reelquest_lb_${mode}`;
   const existing = JSON.parse(localStorage.getItem(storageKey) || '[]');
@@ -138,7 +140,7 @@ export async function submitGameScore(payload) {
     username: payload.username || 'Cinephile',
     hops: hopsVal,
     moves: hopsVal,
-    score: payload.score || defaultSixDegreesScore,
+    score: won ? (payload.score ?? defaultSixDegreesScore) : 0,
     durationSeconds: durVal,
     metricValue: payload.metricValue,
     gameMode: mode,
@@ -147,10 +149,12 @@ export async function submitGameScore(payload) {
     isPro: payload.isPro || false
   };
 
-  const filteredLocal = existing.filter(e => !(e.userId === entry.userId && (mode === 'six-degrees' || e.date === cleanDate)));
-  filteredLocal.push(entry);
-  filteredLocal.sort((a, b) => compareLeaderboardItems(a, b, mode, 'daily'));
-  localStorage.setItem(storageKey, JSON.stringify(filteredLocal.slice(0, 100)));
+  if (won) {
+    const filteredLocal = existing.filter(e => !(e.userId === entry.userId && (mode === 'six-degrees' || e.date === cleanDate)));
+    filteredLocal.push(entry);
+    filteredLocal.sort((a, b) => compareLeaderboardItems(a, b, mode, 'daily'));
+    localStorage.setItem(storageKey, JSON.stringify(filteredLocal.slice(0, 100)));
+  }
 
   if (API_BASE_URL && (token || (payload.userId && !String(payload.userId).startsWith('guest')))) {
     try {
@@ -168,6 +172,8 @@ export async function submitGameScore(payload) {
           isPro: Boolean(payload.isPro),
           date: cleanDate,
           gameMode: mode,
+          won,
+          forfeited,
           subMode: payload.subMode,
           startActorId: payload.startActorId,
           startActorName: payload.startActorName,

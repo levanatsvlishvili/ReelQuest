@@ -9,7 +9,9 @@ import {
   User,
   CreditCard,
   ChevronDown,
-  LayoutGrid
+  LayoutGrid,
+  Snowflake,
+  Sparkles
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { isSoundMuted, toggleSound, subscribeSoundMuted } from '../utils/soundEffects';
@@ -36,7 +38,9 @@ export function Navbar({
   onOpenAuth,
   onOpenProfile,
   onOpenBilling,
-  isProfileActive = false
+  isProfileActive = false,
+  snowEnabled = true,
+  onToggleSnow
 }) {
   const { user, stats, isAuthenticated, logout } = useAuth();
   const [muted, setMuted] = useState(isSoundMuted());
@@ -101,28 +105,50 @@ export function Navbar({
     return activeMode === gameId;
   };
 
+  const holidayBulbs = [
+    'bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.85)]',
+    'bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.85)]',
+    'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]',
+    'bg-sky-300 shadow-[0_0_8px_rgba(125,211,252,0.85)]'
+  ];
+
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-white/[0.07] bg-cinema-black/90 backdrop-blur-md">
-      <div className="mx-auto flex h-14 sm:h-[60px] max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
-        <a
-          href="/"
-          onClick={(e) => {
-            if (isModifiedClick(e)) return;
-            e.preventDefault();
-            handleLogoClick();
-          }}
-          className="flex items-center gap-2.5 cursor-pointer select-none text-left focus:outline-none group shrink-0"
-          title="Today's Cinema Reel"
-        >
-          <img
-            src="/favicon.svg"
-            alt="ReelQuest Logo"
-            className="h-8 w-8 rounded-lg transition-transform duration-200 group-hover:scale-105"
+    <header className="sticky top-0 z-40 w-full border-b border-sky-300/15 bg-cinema-black/90 backdrop-blur-md">
+      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between px-3 overflow-hidden opacity-85" aria-hidden="true">
+        {Array.from({ length: 24 }).map((_, idx) => (
+          <span
+            key={idx}
+            className={`holiday-bulb h-1.5 w-1.5 rounded-full ${holidayBulbs[idx % holidayBulbs.length]}`}
+            style={{ animationDelay: `${(idx % 6) * 0.35}s` }}
           />
-          <span className="font-marquee text-2xl tracking-wider text-white leading-none pt-0.5">
-            Reel<span className="text-gold">Quest</span>
+        ))}
+      </div>
+      <div className="mx-auto flex h-14 sm:h-[60px] max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-2 shrink-0">
+          <a
+            href="/"
+            onClick={(e) => {
+              if (isModifiedClick(e)) return;
+              e.preventDefault();
+              handleLogoClick();
+            }}
+            className="flex items-center gap-2.5 cursor-pointer select-none text-left focus:outline-none group shrink-0"
+            title="Today's Cinema Reel"
+          >
+            <img
+              src="/favicon.svg"
+              alt="ReelQuest Logo"
+              className="h-8 w-8 rounded-lg transition-transform duration-200 group-hover:scale-105"
+            />
+            <span className="font-marquee text-2xl tracking-wider text-white leading-none pt-0.5">
+              Reel<span className="text-gold">Quest</span>
+            </span>
+          </a>
+          <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-sky-300/25 bg-sky-400/10 px-2 py-0.5 text-[10px] font-bold text-sky-200">
+            <Sparkles className="h-2.5 w-2.5 text-amber-300" />
+            <span>2027</span>
           </span>
-        </a>
+        </div>
 
         <nav className="hidden lg:flex items-center gap-1.5" aria-label="Daily Games">
           <a
@@ -210,6 +236,20 @@ export function Navbar({
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
+          {onToggleSnow && (
+            <button
+              type="button"
+              onClick={onToggleSnow}
+              className={`flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border transition ${
+                snowEnabled
+                  ? 'border-sky-300/35 bg-sky-400/10 text-sky-200 hover:bg-sky-400/20'
+                  : 'border-white/[0.08] text-slate-400 hover:text-white'
+              }`}
+              title={snowEnabled ? 'Turn Holiday Snow Off' : 'Turn Holiday Snow On'}
+            >
+              <Snowflake className={`h-3.5 w-3.5 ${snowEnabled ? 'animate-pulse' : ''}`} />
+            </button>
+          )}
           <a
             href="/leaderboard"
             onClick={(e) => {

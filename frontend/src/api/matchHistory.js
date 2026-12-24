@@ -84,7 +84,8 @@ function buildMatchRecordFromSession(session) {
   const dateStr = session.date || (session.createdAt ? String(session.createdAt).slice(0, 10) : '');
   const moves = Number(session.moves || 0);
   const score = Number(session.score || 0);
-  const won = score > 0 || moves > 0;
+  const won = typeof session.won === 'boolean' ? session.won : (score > 0 || moves > 0);
+  const forfeited = Boolean(session.forfeited);
   const optimalHops = typeof session.optimalHops === 'number'
     ? session.optimalHops
     : (gameMode === 'six-degrees' ? 2 : 1);
@@ -111,7 +112,7 @@ function buildMatchRecordFromSession(session) {
     date: dateStr,
     timestamp: session.createdAt || (dateStr ? `${dateStr}T12:00:00.000Z` : new Date().toISOString()),
     won,
-    forfeited: false,
+    forfeited,
     hops: moves,
     optimalHops,
     matchedOtara,

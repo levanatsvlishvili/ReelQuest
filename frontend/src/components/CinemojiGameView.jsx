@@ -262,6 +262,7 @@ export function CinemojiGameView({ onSelectGame, onOpenLeaderboard }) {
       hops: attemptsUsed,
       optimalHops: 1,
       durationSeconds: finalDuration,
+      score: computedScore,
       targetMovie: {
         id: targetMovie.id,
         title: targetMovie.title,
@@ -272,11 +273,13 @@ export function CinemojiGameView({ onSelectGame, onOpenLeaderboard }) {
       guesses: finalGuesses.map((g) => (g.skipped ? 'Skipped' : g.title))
     });
 
-    if (won && user?.id) {
+    if (user?.id) {
       recordScoreToLeaderboard('cinemoji', {
         userId: user.id,
         username: user.username,
         isPro: user.isPro,
+        won,
+        forfeited,
         hops: attemptsUsed,
         score: computedScore,
         durationSeconds: finalDuration,
