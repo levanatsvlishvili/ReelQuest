@@ -9,7 +9,8 @@ import {
   User,
   CreditCard,
   ChevronDown,
-  LayoutGrid
+  LayoutGrid,
+  Snowflake
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { isSoundMuted, toggleSound, subscribeSoundMuted } from '../utils/soundEffects';
@@ -36,7 +37,9 @@ export function Navbar({
   onOpenAuth,
   onOpenProfile,
   onOpenBilling,
-  isProfileActive = false
+  isProfileActive = false,
+  snowEnabled = true,
+  onToggleSnow
 }) {
   const { user, stats, isAuthenticated, logout } = useAuth();
   const [muted, setMuted] = useState(isSoundMuted());
@@ -101,9 +104,28 @@ export function Navbar({
     return activeMode === gameId;
   };
 
+  const holidayBulbs = [
+    'bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.85)]',
+    'bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.85)]',
+    'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]',
+    'bg-sky-300 shadow-[0_0_8px_rgba(125,211,252,0.85)]'
+  ];
+
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-white/[0.07] bg-cinema-black/90 backdrop-blur-md">
-      <div className="mx-auto flex h-14 sm:h-[60px] max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 w-full border-b border-sky-300/15 bg-cinema-black/95 backdrop-blur-md">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-white/15" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 top-[2px] flex items-center justify-between px-4 sm:px-8 opacity-95" aria-hidden="true">
+        {Array.from({ length: 22 }).map((_, idx) => (
+          <span key={idx} className="relative flex flex-col items-center">
+            <span className="h-[2px] w-[3px] rounded-t-sm bg-slate-400/70" />
+            <span
+              className={`holiday-bulb h-2 w-2 rounded-full ${holidayBulbs[idx % holidayBulbs.length]}`}
+              style={{ animationDelay: `${(idx % 6) * 0.35}s` }}
+            />
+          </span>
+        ))}
+      </div>
+      <div className="mx-auto flex h-14 sm:h-[62px] pt-1.5 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         <a
           href="/"
           onClick={(e) => {
@@ -114,11 +136,72 @@ export function Navbar({
           className="flex items-center gap-2.5 cursor-pointer select-none text-left focus:outline-none group shrink-0"
           title="Today's Cinema Reel"
         >
-          <img
-            src="/favicon.svg"
-            alt="ReelQuest Logo"
-            className="h-8 w-8 rounded-lg transition-transform duration-200 group-hover:scale-105"
-          />
+          <svg
+            viewBox="0 0 76 74"
+            className="h-11 w-11 shrink-0 -my-1 transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_2px_6px_rgba(245,158,11,0.22)]"
+            aria-label="ReelQuest Logo"
+          >
+            <defs>
+              <linearGradient id="navReelGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#FDE68A" />
+                <stop offset="40%" stopColor="#F59E0B" />
+                <stop offset="100%" stopColor="#B45309" />
+              </linearGradient>
+              <linearGradient id="navSpindleGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="60%" stopColor="#FBBF24" />
+                <stop offset="100%" stopColor="#D97706" />
+              </linearGradient>
+              <linearGradient id="navSantaRed" x1="10%" y1="0%" x2="90%" y2="100%">
+                <stop offset="0%" stopColor="#F87171" />
+                <stop offset="45%" stopColor="#DC2626" />
+                <stop offset="100%" stopColor="#7F1D1D" />
+              </linearGradient>
+              <linearGradient id="navSantaFur" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="100%" stopColor="#CBD5E1" />
+              </linearGradient>
+              <mask id="navReelMask">
+                <rect width="76" height="74" fill="white" />
+                <circle cx="35" cy="45" r="3.6" fill="black" />
+                <circle cx="35" cy="30.5" r="4.3" fill="black" />
+                <circle cx="48.8" cy="40.5" r="4.3" fill="black" />
+                <circle cx="43.5" cy="56.7" r="4.3" fill="black" />
+                <circle cx="26.5" cy="56.7" r="4.3" fill="black" />
+                <circle cx="21.2" cy="40.5" r="4.3" fill="black" />
+              </mask>
+            </defs>
+
+            <circle cx="35" cy="45" r="24.5" fill="url(#navReelGold)" mask="url(#navReelMask)" />
+            <circle cx="35" cy="45" r="25.8" fill="none" stroke="url(#navReelGold)" strokeWidth="2.2" />
+            <circle cx="35" cy="45" r="22.8" fill="none" stroke="#FDE68A" strokeWidth="0.9" strokeOpacity="0.6" strokeDasharray="2.2 2.2" />
+            <circle cx="35" cy="45" r="6.6" fill="none" stroke="url(#navSpindleGold)" strokeWidth="1.8" />
+
+            <path
+              d="M17 26.5 Q34 15.5 52 24.5"
+              stroke="rgba(0,0,0,0.45)"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <path
+              d="M18.5 23 C20 10.5, 32 3, 47 7 C54 9, 59 15.5, 58.5 22 C55 20.5, 52.5 21, 50.5 22.5 L49 23 Z"
+              fill="url(#navSantaRed)"
+            />
+            <path
+              d="M23.5 18.5 C26.5 11, 34 7.5, 43 9"
+              stroke="#FCA5A5"
+              strokeOpacity="0.45"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <path
+              d="M15.5 24.5 Q34.5 15.5 52.5 22.5 Q54.5 26 51 27.5 Q34.5 21 17.5 28.5 Q14 27.5 15.5 24.5 Z"
+              fill="url(#navSantaFur)"
+            />
+            <circle cx="60" cy="23.5" r="4.8" fill="url(#navSantaFur)" />
+          </svg>
           <span className="font-marquee text-2xl tracking-wider text-white leading-none pt-0.5">
             Reel<span className="text-gold">Quest</span>
           </span>
@@ -210,6 +293,20 @@ export function Navbar({
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
+          {onToggleSnow && (
+            <button
+              type="button"
+              onClick={onToggleSnow}
+              className={`flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border transition ${
+                snowEnabled
+                  ? 'border-sky-300/35 bg-sky-400/10 text-sky-200 hover:bg-sky-400/20'
+                  : 'border-white/[0.08] text-slate-400 hover:text-white'
+              }`}
+              title={snowEnabled ? 'Turn Holiday Snow Off' : 'Turn Holiday Snow On'}
+            >
+              <Snowflake className={`h-3.5 w-3.5 ${snowEnabled ? 'animate-pulse' : ''}`} />
+            </button>
+          )}
           <a
             href="/leaderboard"
             onClick={(e) => {

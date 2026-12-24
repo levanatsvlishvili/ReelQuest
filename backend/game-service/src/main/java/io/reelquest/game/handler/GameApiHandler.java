@@ -598,8 +598,17 @@ public class GameApiHandler implements RequestHandler<APIGatewayProxyRequestEven
         map.put("username", item.containsKey("username") ? item.get("username").s() : "Cinephile");
         map.put("gameMode", item.containsKey("gameMode") ? item.get("gameMode").s() : "six-degrees");
         map.put("subMode", item.containsKey("subMode") ? item.get("subMode").s() : "daily");
-        map.put("score", item.containsKey("score") ? Long.parseLong(item.get("score").n()) : 0L);
-        map.put("moves", item.containsKey("moves") ? Integer.parseInt(item.get("moves").n()) : 0);
+        long mappedScore = item.containsKey("score") ? Long.parseLong(item.get("score").n()) : 0L;
+        int mappedMoves = item.containsKey("moves") ? Integer.parseInt(item.get("moves").n()) : 0;
+        boolean mappedWon = item.containsKey("won") && item.get("won").bool() != null
+                ? Boolean.TRUE.equals(item.get("won").bool())
+                : (mappedScore > 0 || mappedMoves > 0);
+        boolean mappedForfeited = item.containsKey("forfeited") && item.get("forfeited").bool() != null
+                && Boolean.TRUE.equals(item.get("forfeited").bool());
+        map.put("score", mappedScore);
+        map.put("moves", mappedMoves);
+        map.put("won", mappedWon);
+        map.put("forfeited", mappedForfeited);
         map.put("durationSeconds", item.containsKey("durationSeconds") ? Long.parseLong(item.get("durationSeconds").n()) : 0L);
         map.put("startActorId", item.containsKey("startActorId") ? item.get("startActorId").s() : "");
         map.put("startActorName", item.containsKey("startActorName") ? item.get("startActorName").s() : "");
@@ -702,7 +711,7 @@ public class GameApiHandler implements RequestHandler<APIGatewayProxyRequestEven
                             ":skPrefix", AttributeValue.fromS("SESSION#")
                     ))
                     .scanIndexForward(false)
-                    .limit(50)
+                    .limit(150)
                     .build();
 
             var res = dynamoDbClient.query(query);
@@ -1353,20 +1362,24 @@ public class GameApiHandler implements RequestHandler<APIGatewayProxyRequestEven
         boolean hasPath = bodyNode.has("path") && bodyNode.get("path").isArray() && !bodyNode.get("path").isEmpty();
 
         if (!"six-degrees".equalsIgnoreCase(gameMode) || (!hasPath && (bodyNode.has("moves") || bodyNode.has("hops")))) {
+            boolean won = !bodyNode.has("won") || bodyNode.get("won").asBoolean(true);
             int moves = bodyNode.has("moves")
                     ? bodyNode.get("moves").asInt(1)
                     : (bodyNode.has("hops") ? bodyNode.get("hops").asInt(1) : 1);
             long durationSeconds = bodyNode.has("durationSeconds") ? bodyNode.get("durationSeconds").asLong(0L) : 0L;
-            long defaultScore = "six-degrees".equalsIgnoreCase(gameMode)
-                    ? Math.max(100L, 10_000L - (long) Math.max(0, moves - 1) * 1_200L - Math.min(durationSeconds * 20L, 4_000L))
-                    : 1000L;
-            long score = bodyNode.has("score") ? bodyNode.get("score").asLong(defaultScore) : defaultScore;
-            ValidationResult arcadeResult = new ValidationResult(true, moves, score, "Completed " + gameMode);
+            long defaultScore = !won
+                    ? 0L
+                    : ("six-degrees".equalsIgnoreCase(gameMode)
+                            ? Math.max(100L, 10_000L - (long) Math.max(0, moves - 1) * 1_200L - Math.min(durationSeconds * 20L, 4_000L))
+                            : 1000L);
+            long score = !won ? 0L : (bodyNode.has("score") ? bodyNode.get("score").asLong(defaultScore) : defaultScore);
+            ValidationResult arcadeResult = new ValidationResult(true, moves, score, (won ? "Completed " : "Recorded ") + gameMode);
             GameSubmission arcadeSub = new GameSubmission(authUser.userId(), gameMode, gameMode, List.of(), durationSeconds);
             int updatedStreak = saveGameSessionAndOutboxEvent(arcadeSub, arcadeResult, authUser, gameMode, submittedDate, bodyNode);
 
             Map<String, Object> responseData = new HashMap<>();
             responseData.put("valid", true);
+            responseData.put("won", won);
             responseData.put("moves", moves);
             responseData.put("score", score);
             responseData.put("message", arcadeResult.message());
@@ -1479,14 +1492,16 @@ public class GameApiHandler implements RequestHandler<APIGatewayProxyRequestEven
                 ? "LEADERBOARD#" + dateStr
                 : "LEADERBOARD#" + mode + "#" + dateStr;
 
+        boolean submittedWon = bodyNode == null || !bodyNode.has("won") || bodyNode.get("won").asBoolean(true);
+        boolean submittedForfeited = bodyNode != null && bodyNode.has("forfeited") && bodyNode.get("forfeited").asBoolean(false);
         boolean submittedUsedHint = bodyNode != null && bodyNode.has("usedHint") && bodyNode.get("usedHint").isBoolean() && bodyNode.get("usedHint").asBoolean();
         boolean alreadyCompletedDaily = false;
-        long bestDailyScore = result.score();
+        long bestDailyScore = submittedWon ? result.score() : 0L;
         int bestDailyMoves = result.moves();
         long bestDailyDuration = submission.durationSeconds();
         boolean bestDailyUsedHint = submittedUsedHint;
-        long scoreDelta = result.score();
-        int gamesDelta = 1;
+        long scoreDelta = submittedWon ? result.score() : 0L;
+        int gamesDelta = submittedWon ? 1 : 0;
 
         try {
             var existingDailyRes = dynamoDbClient.getItem(GetItemRequest.builder()
@@ -1501,6 +1516,9 @@ public class GameApiHandler implements RequestHandler<APIGatewayProxyRequestEven
                 String exMode = exDaily.containsKey("gameMode") ? exDaily.get("gameMode").s() : mode;
                 if (mode.equalsIgnoreCase(exMode)) {
                     alreadyCompletedDaily = true;
+                    if (!submittedWon) {
+                        return currentStreak;
+                    }
                     long prevScore = exDaily.containsKey("score") ? Long.parseLong(exDaily.get("score").n()) : 0L;
                     int prevMoves = exDaily.containsKey("moves") ? Integer.parseInt(exDaily.get("moves").n()) : 99;
                     long prevDur = exDaily.containsKey("durationSeconds") ? Long.parseLong(exDaily.get("durationSeconds").n()) : Long.MAX_VALUE;
@@ -1534,6 +1552,8 @@ public class GameApiHandler implements RequestHandler<APIGatewayProxyRequestEven
         sessionItem.put("userId", AttributeValue.fromS(authUser.userId()));
         sessionItem.put("username", AttributeValue.fromS(username));
         sessionItem.put("gameMode", AttributeValue.fromS(mode));
+        sessionItem.put("won", AttributeValue.fromBool(submittedWon));
+        sessionItem.put("forfeited", AttributeValue.fromBool(submittedForfeited));
         sessionItem.put("score", AttributeValue.fromN(String.valueOf(bestDailyScore)));
         sessionItem.put("moves", AttributeValue.fromN(String.valueOf(bestDailyMoves)));
         sessionItem.put("durationSeconds", AttributeValue.fromN(String.valueOf(bestDailyDuration)));
@@ -1631,36 +1651,66 @@ public class GameApiHandler implements RequestHandler<APIGatewayProxyRequestEven
 
         List<TransactWriteItem> txItems = new ArrayList<>();
         txItems.add(TransactWriteItem.builder().put(Put.builder().tableName(tableName).item(sessionItem).build()).build());
-        txItems.add(TransactWriteItem.builder().put(Put.builder().tableName(tableName).item(outboxItem).build()).build());
-        txItems.add(TransactWriteItem.builder().put(Put.builder().tableName(tableName).item(leaderboardItem).build()).build());
+        if (submittedWon) {
+            txItems.add(TransactWriteItem.builder().put(Put.builder().tableName(tableName).item(outboxItem).build()).build());
+            txItems.add(TransactWriteItem.builder().put(Put.builder().tableName(tableName).item(leaderboardItem).build()).build());
+        }
 
         Map<String, AttributeValue> profileKey = Map.of(
                 "PK", AttributeValue.fromS("USER#" + authUser.userId()),
                 "SK", AttributeValue.fromS("PROFILE")
         );
-        Map<String, AttributeValue> profileValues = Map.of(
-                ":gamesDelta", AttributeValue.fromN(String.valueOf(gamesDelta)),
-                ":scoreDelta", AttributeValue.fromN(String.valueOf(scoreDelta)),
-                ":streak", AttributeValue.fromN(String.valueOf(newStreak)),
-                ":longestStreak", AttributeValue.fromN(String.valueOf(longestStreak)),
-                ":lastDate", AttributeValue.fromS(todayStr),
-                ":updatedAt", AttributeValue.fromS(timestamp),
-                ":uname", AttributeValue.fromS(username)
-        );
-        txItems.add(TransactWriteItem.builder()
-                .update(Update.builder()
-                        .tableName(tableName)
-                        .key(profileKey)
-                        .updateExpression("SET username = if_not_exists(username, :uname), streak = :streak, longestStreak = :longestStreak, lastCompletedDate = :lastDate, updatedAt = :updatedAt ADD gamesPlayed :gamesDelta, gamesWon :gamesDelta, totalScore :scoreDelta")
-                        .expressionAttributeValues(profileValues)
-                        .build())
-                .build());
+        if (submittedWon) {
+            Map<String, AttributeValue> profileValues = Map.of(
+                    ":gamesDelta", AttributeValue.fromN(String.valueOf(gamesDelta)),
+                    ":scoreDelta", AttributeValue.fromN(String.valueOf(scoreDelta)),
+                    ":streak", AttributeValue.fromN(String.valueOf(newStreak)),
+                    ":longestStreak", AttributeValue.fromN(String.valueOf(longestStreak)),
+                    ":lastDate", AttributeValue.fromS(todayStr),
+                    ":updatedAt", AttributeValue.fromS(timestamp),
+                    ":uname", AttributeValue.fromS(username)
+            );
+            txItems.add(TransactWriteItem.builder()
+                    .update(Update.builder()
+                            .tableName(tableName)
+                            .key(profileKey)
+                            .updateExpression("SET username = if_not_exists(username, :uname), streak = :streak, longestStreak = :longestStreak, lastCompletedDate = :lastDate, updatedAt = :updatedAt ADD gamesPlayed :gamesDelta, gamesWon :gamesDelta, totalScore :scoreDelta")
+                            .expressionAttributeValues(profileValues)
+                            .build())
+                    .build());
+        } else {
+            Map<String, AttributeValue> profileValues = Map.of(
+                    ":playedDelta", AttributeValue.fromN("1"),
+                    ":updatedAt", AttributeValue.fromS(timestamp),
+                    ":uname", AttributeValue.fromS(username)
+            );
+            txItems.add(TransactWriteItem.builder()
+                    .update(Update.builder()
+                            .tableName(tableName)
+                            .key(profileKey)
+                            .updateExpression("SET username = if_not_exists(username, :uname), updatedAt = :updatedAt ADD gamesPlayed :playedDelta")
+                            .expressionAttributeValues(profileValues)
+                            .build())
+                    .build());
+        }
 
         TransactWriteItemsRequest txRequest = TransactWriteItemsRequest.builder()
                 .transactItems(txItems)
                 .build();
 
         dynamoDbClient.transactWriteItems(txRequest);
+
+        if (!submittedWon) {
+            try {
+                dynamoDbClient.updateItem(UpdateItemRequest.builder()
+                        .tableName(tableName)
+                        .key(Map.of("PK", AttributeValue.fromS("ADMIN#USERS"), "SK", AttributeValue.fromS("REGISTRY")))
+                        .updateExpression("ADD userIds :uidSet")
+                        .expressionAttributeValues(Map.of(":uidSet", AttributeValue.builder().ss(authUser.userId()).build()))
+                        .build());
+            } catch (Exception ignored) {}
+            return currentStreak;
+        }
 
         try {
             long newTotalScore = existingTotalScore + scoreDelta;

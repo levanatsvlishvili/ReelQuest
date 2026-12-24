@@ -429,6 +429,27 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
         },
         guesses: newGuesses.map((g) => (g.skipped ? 'Skipped' : g.title))
       });
+      if (user?.id) {
+        recordLeaderboardScore('frame-sleuth', {
+          userId: user.id,
+          username: user.username,
+          isPro: user.isPro,
+          won: false,
+          forfeited: false,
+          hops: MAX_FRAMES,
+          score: 0,
+          durationSeconds: finalDuration,
+          date: activeDate,
+          subMode: isToday ? 'daily' : 'archive',
+          targetMovie: {
+            id: targetMovie.id,
+            title: targetMovie.title,
+            year: targetMovie.year,
+            director: targetMovie.director,
+            posterPath: targetMovie.posterPath
+          }
+        });
+      }
     }
   };
 
@@ -494,6 +515,27 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
         },
         guesses: newGuesses.map((g) => (g.skipped ? 'Skipped' : g.title))
       });
+      if (user?.id) {
+        recordLeaderboardScore('frame-sleuth', {
+          userId: user.id,
+          username: user.username,
+          isPro: user.isPro,
+          won: false,
+          forfeited: false,
+          hops: MAX_FRAMES,
+          score: 0,
+          durationSeconds: finalDuration,
+          date: activeDate,
+          subMode: isToday ? 'daily' : 'archive',
+          targetMovie: {
+            id: targetMovie.id,
+            title: targetMovie.title,
+            year: targetMovie.year,
+            director: targetMovie.director,
+            posterPath: targetMovie.posterPath
+          }
+        });
+      }
     }
   };
 
@@ -539,6 +581,27 @@ export function FrameSleuthGameView({ onOpenPro, onOpenAuth, onSelectGame, onOpe
       },
       guesses: guesses.map((g) => (g.skipped ? 'Skipped' : g.title))
     });
+    if (user?.id) {
+      recordLeaderboardScore('frame-sleuth', {
+        userId: user.id,
+        username: user.username,
+        isPro: user.isPro,
+        won: false,
+        forfeited: true,
+        hops: MAX_FRAMES,
+        score: 0,
+        durationSeconds: Math.max(1, timerSeconds),
+        date: activeDate,
+        subMode: isToday ? 'daily' : 'archive',
+        targetMovie: {
+          id: targetMovie.id,
+          title: targetMovie.title,
+          year: targetMovie.year,
+          director: targetMovie.director,
+          posterPath: targetMovie.posterPath
+        }
+      });
+    }
   };
 
   const handleKeyDown = (e) => {

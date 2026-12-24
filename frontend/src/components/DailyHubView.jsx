@@ -292,16 +292,23 @@ export function DailyHubView({
     <div className="mx-auto max-w-7xl py-1 sm:py-2 space-y-4 animate-fade-in">
       <section className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-1">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
-            {formattedDate} • Daily Edition
-          </p>
+          <div className="flex items-center gap-2 flex-wrap">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
+              {formattedDate} • Daily Edition
+            </p>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-gradient-to-r from-rose-500/15 via-amber-400/15 to-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-amber-100 shadow-[0_0_12px_rgba(251,191,36,0.12)]">
+              <span>🎄</span>
+              <span>Happy New Year • Holiday Edition</span>
+              <span>❄️</span>
+            </span>
+          </div>
           <h1 className="font-cinema text-2xl sm:text-3xl font-extrabold tracking-wide text-white">
             Today&apos;s Cinema Reel
           </h1>
         </div>
 
         <div className="flex items-center">
-          <div className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-cinema-surface px-4 py-1.5 text-xs font-semibold text-slate-200">
+          <div className="inline-flex items-center gap-3 rounded-full border border-sky-300/25 bg-gradient-to-r from-cinema-surface/95 via-sky-950/30 to-cinema-surface/95 px-4 py-1.5 text-xs font-semibold text-slate-200 shadow-[0_0_24px_rgba(125,211,252,0.1)]">
             <span>
               Daily Progress: <strong className="text-white">{completedCount} of {DAILY_GAMES.length}</strong>
             </span>

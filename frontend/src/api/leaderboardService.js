@@ -120,11 +120,37 @@ export async function syncLocalScoresToBackend(currentUser) {
 
     const history = getStoredMatchHistory(uid);
     for (const m of history) {
-      if (!m || !m.won || !m.date || m.date === 'Custom') continue;
+      if (!m || !m.date || m.date === 'Custom') continue;
       const mode = m.gameMode || 'six-degrees';
-      const hops = m.hops || m.framesUsed || m.boxOfficeScore || 2;
+      const hops = m.hops || m.framesUsed || m.boxOfficeScore || 1;
       const dur = m.durationSeconds || m.duration || 45;
-      const score = mode === 'spotle'
+      if (!m.won) {
+        const cleanDate = String(m.date || '').replace(/^daily-/, '');
+        if (/^\d{4}-\d{2}-\d{2}$/.test(cleanDate)) {
+          const histSyncKey = `reelquest_synced_hist_v1_${uid}_${mode}_${cleanDate}`;
+          if (localStorage.getItem(histSyncKey) !== '1') {
+            localStorage.setItem(histSyncKey, '1');
+            submitGameScore({
+              gameMode: mode,
+              challengeId: cleanDate,
+              date: cleanDate,
+              userId: uid,
+              username: uname,
+              won: false,
+              forfeited: Boolean(m.forfeited),
+              hops,
+              moves: hops,
+              score: 0,
+              durationSeconds: dur,
+              targetMovie: m.targetMovie,
+              subMode: m.subMode,
+              isPro
+            }).catch(() => {});
+          }
+        }
+        continue;
+      }
+      const computedByMode = mode === 'spotle'
         ? Math.max(100, 1000 - hops * 100)
         : mode === 'frame-sleuth'
           ? Math.max(50, 110 - hops * 15)
@@ -132,9 +158,16 @@ export async function syncLocalScoresToBackend(currentUser) {
             ? Math.max(120, 1000 - (hops - 1) * 140 - (m.usedHint ? 150 : 0))
             : mode === 'cinemoji'
               ? Math.max(160, 1000 - (hops - 1) * 140)
-              : mode === 'box-office'
-            ? (m.boxOfficeScore ?? hops) * 200
-            : Math.max(100, 10000 - Math.max(0, hops - 1) * 1200 - Math.min(dur * 20, 4000));
+              : (mode === 'top10-rating' || mode === 'top10-year')
+                ? Math.max(600, 1000 - (hops - 1) * 200)
+                : mode === 'cinegrid'
+                  ? Math.max(700, 1000 - Math.max(0, hops - 9) * 150)
+                  : mode === 'connections'
+                    ? Math.max(400, 1000 - Math.max(0, hops - 1) * 150)
+                    : mode === 'box-office'
+                      ? (m.boxOfficeScore ?? hops) * 200
+                      : Math.max(100, 10000 - Math.max(0, hops - 1) * 1200 - Math.min(dur * 20, 4000));
+      const score = (typeof m.score === 'number' && m.score > 0) ? m.score : computedByMode;
       addCandidate(mode, m.date, hops, score, dur, {
         startActorId: m.startActor?.id,
         startActorName: m.startActor?.name,
@@ -284,13 +317,16 @@ export function recordScoreToLeaderboard(mode, entry) {
       return;
     }
 
+    const won = entry.won !== false;
     const cleanDate = String(entry.date || new Date().toISOString().slice(0, 10)).replace(/^daily-/, '');
-    const key = `reelquest_lb_${mode}`;
-    const stored = JSON.parse(localStorage.getItem(key) || '[]');
-    const filtered = stored.filter(e => !(e.userId === entry.userId && e.date === cleanDate));
-    const normalizedEntry = { ...entry, gameMode: mode, date: cleanDate };
-    filtered.push(normalizedEntry);
-    localStorage.setItem(key, JSON.stringify(filtered.slice(-100)));
+    if (won) {
+      const key = `reelquest_lb_${mode}`;
+      const stored = JSON.parse(localStorage.getItem(key) || '[]');
+      const filtered = stored.filter(e => !(e.userId === entry.userId && e.date === cleanDate));
+      const normalizedEntry = { ...entry, gameMode: mode, date: cleanDate };
+      filtered.push(normalizedEntry);
+      localStorage.setItem(key, JSON.stringify(filtered.slice(-100)));
+    }
 
     submitGameScore({
       gameMode: mode,
@@ -298,9 +334,11 @@ export function recordScoreToLeaderboard(mode, entry) {
       date: cleanDate,
       userId: entry.userId,
       username: entry.username,
+      won,
+      forfeited: Boolean(entry.forfeited),
       hops: entry.hops ?? entry.moves ?? 1,
       moves: entry.moves ?? entry.hops ?? 1,
-      score: entry.score || 1000,
+      score: won ? (entry.score || 1000) : 0,
       durationSeconds: entry.durationSeconds || 0,
       metricValue: entry.metricValue,
       subMode: entry.subMode,

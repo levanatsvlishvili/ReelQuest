@@ -27,6 +27,7 @@ import { CinegridGameView } from './components/CinegridGameView';
 import { ConnectionsGameView } from './components/ConnectionsGameView';
 import { BoxOfficeClashView } from './components/BoxOfficeClashView';
 import { CheckoutSuccessModal } from './components/CheckoutSuccessModal';
+import { SnowfallOverlay } from './components/SnowfallOverlay';
 import { useAuth } from './context/AuthContext';
 import { confirmPaymentOrder } from './api/auth';
 import { syncLocalScoresToBackend } from './api/leaderboardService';
@@ -139,6 +140,25 @@ export default function App() {
     markHintUsed,
     openVictoryModal
   } = useGameSession(isBeatOtaraActive);
+
+  const [snowEnabled, setSnowEnabled] = useState(() => {
+    try {
+      const saved = localStorage.getItem('reelquest_holiday_snow');
+      return saved === null ? true : saved === '1';
+    } catch {
+      return true;
+    }
+  });
+
+  const handleToggleSnow = () => {
+    setSnowEnabled((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('reelquest_holiday_snow', next ? '1' : '0');
+      } catch {}
+      return next;
+    });
+  };
 
   useEffect(() => {
     if (user?.id) {
@@ -292,6 +312,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-cinema-black text-slate-100">
+      <SnowfallOverlay enabled={snowEnabled} />
       <Navbar
         currentView={currentView}
         activeMode={activeMode}
@@ -315,6 +336,8 @@ export default function App() {
           setCurrentView('profile');
         }}
         isProfileActive={currentView === 'profile' && !profileUser}
+        snowEnabled={snowEnabled}
+        onToggleSnow={handleToggleSnow}
       />
 
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-3 sm:py-4 sm:px-6 lg:px-8 space-y-3">
@@ -511,8 +534,10 @@ export default function App() {
             <span>© 2026 ReelQuest</span>
             <span>•</span>
             <span className="font-auteur italic text-sm text-slate-300">
-              Directed by <span className="font-semibold">Levan Natsvlishvili</span> 🎬
+              Directed by <span className="font-semibold">Levan Natsvlishvili</span> 🎬 ❄️
             </span>
+            <span>•</span>
+            <span className="text-sky-200/80 font-semibold">Happy New Year</span>
             <span>•</span>
             <span>Data by TMDB</span>
           </div>

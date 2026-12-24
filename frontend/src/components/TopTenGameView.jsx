@@ -194,20 +194,30 @@ export function TopTenGameView({ mode = 'top10-rating', onSelectGame }) {
       });
     }
 
-    if (won) {
+    if (user?.id) {
       recordScoreToLeaderboard(mode, {
-        userId: user?.id || 'guest',
-        username: user?.username || 'Guest Cinephile',
-        isPro: Boolean(user?.isPro),
-        avatarId: user?.avatarId,
-        customAvatarUrl: user?.customAvatarUrl,
-        countryCode: user?.countryCode,
+        userId: user.id,
+        username: user.username || 'Guest Cinephile',
+        isPro: Boolean(user.isPro),
+        avatarId: user.avatarId,
+        customAvatarUrl: user.customAvatarUrl,
+        countryCode: user.countryCode,
+        won,
+        forfeited,
         hops: attemptsUsed,
         moves: attemptsUsed,
         durationSeconds: finalDuration,
         score: computedScore,
         date: activeDate,
-        streak: stats?.streak || 1
+        subMode: isToday ? 'daily' : 'archive',
+        streak: stats?.streak || 1,
+        targetMovie: {
+          id: puzzle.correctOrder[0].id,
+          title: `${puzzle.theme} (#1: ${puzzle.correctOrder[0].title})`,
+          year: puzzle.correctOrder[0].year,
+          director: puzzle.correctOrder[0].director,
+          posterPath: puzzle.correctOrder[0].posterPath
+        }
       });
     }
 

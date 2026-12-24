@@ -314,7 +314,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
       if (historyFilter === 'cinegrid') return m.gameMode === 'cinegrid';
       if (historyFilter === 'connections') return m.gameMode === 'connections';
       if (historyFilter === 'box-office') return m.gameMode === 'box-office';
-      if (historyFilter === 'archive') return m.gameMode === 'six-degrees' && (m.subMode === 'archive' || m.subMode === 'custom');
+      if (historyFilter === 'archive') return m.subMode === 'archive' || m.subMode === 'custom';
       if (historyFilter === 'duels') return m.gameMode === 'duels';
       return m.gameMode === historyFilter;
     });

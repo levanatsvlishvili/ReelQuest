@@ -136,3 +136,18 @@
   perspective: 1000px;
 }
 
+@keyframes holidayTwinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.holiday-bulb {
+  animation: holidayTwinkle 2.4s ease-in-out infinite;
+}
+
