@@ -138,7 +138,7 @@ export function Navbar({
         >
           <svg
             viewBox="0 0 76 74"
-            className="h-9 w-9 shrink-0 transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_2px_6px_rgba(245,158,11,0.22)]"
+            className="h-11 w-11 shrink-0 -my-1 transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_2px_6px_rgba(245,158,11,0.22)]"
             aria-label="ReelQuest Logo"
           >
             <defs>
