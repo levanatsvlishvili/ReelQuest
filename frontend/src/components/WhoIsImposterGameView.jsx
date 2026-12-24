@@ -359,7 +359,7 @@ export function WhoIsImposterGameView({ onSelectGame }) {
         key={actor.name}
         onClick={() => toggleActor(actor.name)}
         disabled={finished}
-        className={`group relative flex flex-col items-center justify-center gap-1.5 rounded-2xl border p-2.5 text-center transition-all duration-150 ${cardStyle} ${
+        className={`group relative w-full h-full flex flex-col items-center justify-center gap-1.5 rounded-2xl border p-2.5 text-center transition-all duration-150 ${cardStyle} ${
           finished ? 'cursor-default' : 'cursor-pointer active:scale-95'
         }`}
       >
@@ -397,7 +397,7 @@ export function WhoIsImposterGameView({ onSelectGame }) {
   };
 
   const renderCenterMovie = () => (
-    <div className="relative flex flex-col items-center justify-center rounded-2xl border border-rose-400/35 bg-gradient-to-b from-rose-950/35 via-cinema-card to-cinema-surface p-3.5 sm:p-4 text-center shadow-[0_0_32px_rgba(244,63,94,0.14)]">
+    <div className="relative w-full h-full flex flex-col items-center justify-center rounded-2xl border border-rose-400/35 bg-gradient-to-b from-rose-950/35 via-cinema-card to-cinema-surface p-3.5 sm:p-4 text-center shadow-[0_0_32px_rgba(244,63,94,0.14)]">
       <div className="flex items-center gap-3 w-full justify-center">
         {puzzle.posterPath ? (
           <img
@@ -529,9 +529,9 @@ export function WhoIsImposterGameView({ onSelectGame }) {
           </div>
 
           <div className="grid grid-cols-4 gap-3 items-stretch">
-            <div>{leftActor && renderActorNode(leftActor)}</div>
-            <div className="col-span-2">{renderCenterMovie()}</div>
-            <div>{rightActor && renderActorNode(rightActor)}</div>
+            <div className="flex">{leftActor && renderActorNode(leftActor)}</div>
+            <div className="col-span-2 flex">{renderCenterMovie()}</div>
+            <div className="flex">{rightActor && renderActorNode(rightActor)}</div>
           </div>
 
           <div className="grid grid-cols-4 gap-3">
