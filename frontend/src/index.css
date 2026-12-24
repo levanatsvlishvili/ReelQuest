@@ -138,12 +138,12 @@
 
 @keyframes holidayTwinkle {
   0%, 100% {
-    opacity: 0.38;
-    transform: scale(0.92);
+    opacity: 0.45;
+    transform: scale(0.88);
   }
   50% {
     opacity: 1;
-    transform: scale(1.15);
+    transform: scale(1.06);
   }
 }
 

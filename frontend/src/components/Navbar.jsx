@@ -10,8 +10,7 @@ import {
   CreditCard,
   ChevronDown,
   LayoutGrid,
-  Snowflake,
-  Sparkles
+  Snowflake
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { isSoundMuted, toggleSound, subscribeSoundMuted } from '../utils/soundEffects';
@@ -113,42 +112,51 @@ export function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-sky-300/15 bg-cinema-black/90 backdrop-blur-md">
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between px-3 overflow-hidden opacity-85" aria-hidden="true">
-        {Array.from({ length: 24 }).map((_, idx) => (
-          <span
-            key={idx}
-            className={`holiday-bulb h-1.5 w-1.5 rounded-full ${holidayBulbs[idx % holidayBulbs.length]}`}
-            style={{ animationDelay: `${(idx % 6) * 0.35}s` }}
-          />
+    <header className="sticky top-0 z-40 w-full border-b border-sky-300/15 bg-cinema-black/95 backdrop-blur-md">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-white/15" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 top-[2px] flex items-center justify-between px-4 sm:px-8 opacity-95" aria-hidden="true">
+        {Array.from({ length: 22 }).map((_, idx) => (
+          <span key={idx} className="relative flex flex-col items-center">
+            <span className="h-[2px] w-[3px] rounded-t-sm bg-slate-400/70" />
+            <span
+              className={`holiday-bulb h-2 w-2 rounded-full ${holidayBulbs[idx % holidayBulbs.length]}`}
+              style={{ animationDelay: `${(idx % 6) * 0.35}s` }}
+            />
+          </span>
         ))}
       </div>
-      <div className="mx-auto flex h-14 sm:h-[60px] max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-2 shrink-0">
-          <a
-            href="/"
-            onClick={(e) => {
-              if (isModifiedClick(e)) return;
-              e.preventDefault();
-              handleLogoClick();
-            }}
-            className="flex items-center gap-2.5 cursor-pointer select-none text-left focus:outline-none group shrink-0"
-            title="Today's Cinema Reel"
-          >
+      <div className="mx-auto flex h-14 sm:h-[62px] pt-1.5 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+        <a
+          href="/"
+          onClick={(e) => {
+            if (isModifiedClick(e)) return;
+            e.preventDefault();
+            handleLogoClick();
+          }}
+          className="flex items-center gap-2.5 cursor-pointer select-none text-left focus:outline-none group shrink-0"
+          title="Today's Cinema Reel"
+        >
+          <div className="relative shrink-0">
             <img
               src="/favicon.svg"
               alt="ReelQuest Logo"
               className="h-8 w-8 rounded-lg transition-transform duration-200 group-hover:scale-105"
             />
-            <span className="font-marquee text-2xl tracking-wider text-white leading-none pt-0.5">
-              Reel<span className="text-gold">Quest</span>
-            </span>
-          </a>
-          <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-sky-300/25 bg-sky-400/10 px-2 py-0.5 text-[10px] font-bold text-sky-200">
-            <Sparkles className="h-2.5 w-2.5 text-amber-300" />
-            <span>2027</span>
+            <svg
+              viewBox="0 0 36 28"
+              className="pointer-events-none absolute -top-3 -left-2 h-6 w-7 -rotate-12 drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)] transition-transform duration-200 group-hover:rotate-[-6deg] group-hover:scale-105"
+              aria-hidden="true"
+            >
+              <path d="M6 19 C8 7, 18 3, 28 9 L24 19 Z" fill="#dc2626" />
+              <path d="M18 4 C23 5, 27 8, 29 12" stroke="#fca5a5" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+              <rect x="3" y="17" width="24" height="5.5" rx="2.75" fill="#f8fafc" />
+              <circle cx="29.5" cy="10.5" r="3.4" fill="#ffffff" />
+            </svg>
+          </div>
+          <span className="font-marquee text-2xl tracking-wider text-white leading-none pt-0.5">
+            Reel<span className="text-gold">Quest</span>
           </span>
-        </div>
+        </a>
 
         <nav className="hidden lg:flex items-center gap-1.5" aria-label="Daily Games">
           <a
