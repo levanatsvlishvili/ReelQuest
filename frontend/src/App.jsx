@@ -25,6 +25,7 @@ import { CinemojiGameView } from './components/CinemojiGameView';
 import { TopTenGameView } from './components/TopTenGameView';
 import { CinegridGameView } from './components/CinegridGameView';
 import { ConnectionsGameView } from './components/ConnectionsGameView';
+import { WhoIsImposterGameView } from './components/WhoIsImposterGameView';
 import { BoxOfficeClashView } from './components/BoxOfficeClashView';
 import { CheckoutSuccessModal } from './components/CheckoutSuccessModal';
 import { SnowfallOverlay } from './components/SnowfallOverlay';
@@ -75,6 +76,9 @@ function parseRouteFromLocation() {
   }
   if (path === '/connections') {
     return { view: 'game', mode: 'connections', duel: false, profileTab: 'overview', targetUserId: null };
+  }
+  if (path === '/impostor') {
+    return { view: 'game', mode: 'impostor', duel: false, profileTab: 'overview', targetUserId: null };
   }
   if (path === '/box-office') {
     return { view: 'game', mode: 'box-office', duel: false, profileTab: 'overview', targetUserId: null };
@@ -212,6 +216,8 @@ export default function App() {
       targetPath = '/cinegrid';
     } else if (activeMode === 'connections') {
       targetPath = '/connections';
+    } else if (activeMode === 'impostor') {
+      targetPath = '/impostor';
     } else if (activeMode === 'box-office') {
       targetPath = '/box-office';
     } else if (activeMode === 'custom-path') {
@@ -433,6 +439,10 @@ export default function App() {
           />
         ) : activeMode === 'connections' ? (
           <ConnectionsGameView
+            onSelectGame={navigateToGame}
+          />
+        ) : activeMode === 'impostor' ? (
+          <WhoIsImposterGameView
             onSelectGame={navigateToGame}
           />
         ) : activeMode === 'box-office' ? (

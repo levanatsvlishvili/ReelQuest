@@ -24,6 +24,7 @@ import {
   Star,
   Grid3X3,
   Layers,
+  UserX,
   Shield,
   ShieldCheck,
   Save,
@@ -83,6 +84,7 @@ const ICON_COMPONENTS = {
   Star,
   Grid3X3,
   Layers,
+  UserX,
   ShieldCheck
 };
 
@@ -265,6 +267,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
       { id: 'top10-year', label: 'Year Top 10', streak: calculateGameStreak('top10-year', profileUser.id, todayStr, historyArg), accent: 'text-sky-300 border-sky-500/30 bg-sky-500/10' },
       { id: 'cinegrid', label: 'CineGrid', streak: calculateGameStreak('cinegrid', profileUser.id, todayStr, historyArg), accent: 'text-indigo-300 border-indigo-500/30 bg-indigo-500/10' },
       { id: 'connections', label: 'Connections', streak: calculateGameStreak('connections', profileUser.id, todayStr, historyArg), accent: 'text-purple-300 border-purple-500/30 bg-purple-500/10' },
+      { id: 'impostor', label: 'Imposter', streak: calculateGameStreak('impostor', profileUser.id, todayStr, historyArg), accent: 'text-rose-300 border-rose-500/30 bg-rose-500/10' },
       { id: 'spotle', label: 'Spotle', streak: calculateGameStreak('spotle', profileUser.id, todayStr, historyArg), accent: 'text-cyan-300 border-cyan-500/30 bg-cyan-500/10' },
       { id: 'box-office', label: 'Box Office', streak: calculateGameStreak('box-office', profileUser.id, todayStr, historyArg), accent: 'text-emerald-300 border-emerald-500/30 bg-emerald-500/10' }
     ];
@@ -313,6 +316,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
       if (historyFilter === 'top10-year') return m.gameMode === 'top10-year';
       if (historyFilter === 'cinegrid') return m.gameMode === 'cinegrid';
       if (historyFilter === 'connections') return m.gameMode === 'connections';
+      if (historyFilter === 'impostor') return m.gameMode === 'impostor';
       if (historyFilter === 'box-office') return m.gameMode === 'box-office';
       if (historyFilter === 'archive') return m.subMode === 'archive' || m.subMode === 'custom';
       if (historyFilter === 'duels') return m.gameMode === 'duels';
@@ -836,6 +840,8 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                               <Grid3X3 className="h-4 w-4 text-indigo-300" />
                             ) : m.gameMode === 'connections' ? (
                               <Layers className="h-4 w-4 text-purple-300" />
+                            ) : m.gameMode === 'impostor' ? (
+                              <UserX className="h-4 w-4 text-rose-300" />
                             ) : m.gameMode === 'box-office' ? (
                               <TrendingUp className="h-4 w-4 text-emerald-400" />
                             ) : (
@@ -860,6 +866,8 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                                 ? `CineGrid 3×3 (${m.hops || 9}/11 guesses)`
                                 : m.gameMode === 'connections'
                                 ? `Reel Connections (${Math.max(0, (m.hops || 1) - 1)}/4 mistakes)`
+                                : m.gameMode === 'impostor'
+                                ? `Who Is Imposter? (${Math.max(0, 11 - (m.hops || 1))}/10 cast)`
                                 : m.gameMode === 'box-office'
                                 ? `Box Office Clash (${m.boxOfficeScore ?? m.hops ?? 0}/5)`
                                 : (m.startActor?.name && m.targetActor?.name
@@ -1036,6 +1044,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                 { id: 'top10-year', label: 'Year Top 10' },
                 { id: 'cinegrid', label: 'CineGrid' },
                 { id: 'connections', label: 'Connections' },
+                { id: 'impostor', label: 'Who Is Imposter?' },
                 { id: 'spotle', label: 'Spotle' },
                 { id: 'box-office', label: 'Box Office Clash' },
                 { id: 'duels', label: '1v1 Duels' },
@@ -1072,6 +1081,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                 const isTop10Year = m.gameMode === 'top10-year';
                 const isCinegrid = m.gameMode === 'cinegrid';
             const isConnections = m.gameMode === 'connections';
+            const isImpostor = m.gameMode === 'impostor';
                 const isBoxOffice = m.gameMode === 'box-office';
                 const isDuel = m.gameMode === 'duels';
                 const isArchive = m.subMode === 'archive' || m.subMode === 'custom';
@@ -1126,6 +1136,11 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                           <span className="flex items-center gap-1 rounded-full bg-purple-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-purple-300 border border-purple-500/30">
                             <Layers className="h-3 w-3 text-purple-300" />
                             CONNECTIONS {m.subMode === 'archive' ? 'ARCHIVE' : 'DAILY'}
+                          </span>
+                        ) : isImpostor ? (
+                          <span className="flex items-center gap-1 rounded-full bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-rose-300 border border-rose-500/30">
+                            <UserX className="h-3 w-3 text-rose-300" />
+                            IMPOSTER {m.subMode === 'archive' ? 'ARCHIVE' : 'DAILY'}
                           </span>
                         ) : isSpotle ? (
                           <span className="flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-300 border border-amber-500/30">
@@ -1184,7 +1199,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                           </span>
                         </div>
                       </div>
-                    ) : (isSpotle || isFrameSleuth || isTimecode || isCinemoji || isTop10Rating || isTop10Year || isCinegrid || isConnections) ? (
+                    ) : (isSpotle || isFrameSleuth || isTimecode || isCinemoji || isTop10Rating || isTop10Year || isCinegrid || isConnections || isImpostor) ? (
                       <div className="mt-3 flex items-center justify-between gap-3 bg-cinema-black/40 rounded-xl p-3 border border-cinema-border/30">
                         <div className="flex items-center gap-3 min-w-0">
                           {m.targetMovie?.posterPath ? (
@@ -1205,16 +1220,18 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                                       ? 'bg-indigo-500/20 border-indigo-500/30 text-indigo-300'
                                       : isConnections
                                         ? 'bg-purple-500/20 border-purple-500/30 text-purple-300'
-                                        : 'bg-amber-500/20 border-amber-500/30 text-gold'
+                                        : isImpostor
+                                          ? 'bg-rose-500/20 border-rose-500/30 text-rose-300'
+                                          : 'bg-amber-500/20 border-amber-500/30 text-gold'
                             }`}>
-                              {isFrameSleuth ? <Camera className="h-5 w-5" /> : isTimecode ? <Clock className="h-5 w-5" /> : isCinemoji ? <Smile className="h-5 w-5" /> : isTop10Rating ? <Star className="h-5 w-5" /> : isTop10Year ? <Calendar className="h-5 w-5" /> : isCinegrid ? <Grid3X3 className="h-5 w-5" /> : isConnections ? <Layers className="h-5 w-5" /> : <Film className="h-5 w-5" />}
+                              {isFrameSleuth ? <Camera className="h-5 w-5" /> : isTimecode ? <Clock className="h-5 w-5" /> : isCinemoji ? <Smile className="h-5 w-5" /> : isTop10Rating ? <Star className="h-5 w-5" /> : isTop10Year ? <Calendar className="h-5 w-5" /> : isCinegrid ? <Grid3X3 className="h-5 w-5" /> : isConnections ? <Layers className="h-5 w-5" /> : isImpostor ? <UserX className="h-5 w-5" /> : <Film className="h-5 w-5" />}
                             </div>
                           )}
                           <div className="min-w-0">
                             <h4 className="text-xs font-bold text-white truncate">
                               {m.targetMovie?.title
                                 ? `${m.targetMovie.title} ${m.targetMovie.year ? `(${m.targetMovie.year})` : ''}`
-                                : (isFrameSleuth ? 'Daily 6-Frame Mystery' : isTimecode ? 'Daily Timecode Script' : isCinemoji ? 'Daily Emoji Storyboard' : isTop10Rating ? 'IMDb Top 10' : isTop10Year ? 'Release Year Top 10' : isCinegrid ? 'CineGrid 3×3 Matrix' : isConnections ? 'Reel Connections 4×4' : 'Daily Mystery Film')}
+                                : (isFrameSleuth ? 'Daily 6-Frame Mystery' : isTimecode ? 'Daily Timecode Script' : isCinemoji ? 'Daily Emoji Storyboard' : isTop10Rating ? 'IMDb Top 10' : isTop10Year ? 'Release Year Top 10' : isCinegrid ? 'CineGrid 3×3 Matrix' : isConnections ? 'Reel Connections 4×4' : isImpostor ? 'Who Is Imposter?' : 'Daily Mystery Film')}
                             </h4>
                             {m.targetMovie?.director ? (
                               <span className="text-[11px] text-cinema-muted truncate block">
@@ -1230,7 +1247,7 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
 
                         <div className="text-right shrink-0">
                           <span className="text-[11px] uppercase font-bold text-cinema-muted block">
-                            {isFrameSleuth ? 'Frames' : isTimecode ? 'Probes' : isConnections ? 'Mistakes' : (isCinemoji || isTop10Rating || isTop10Year) ? 'Attempts' : 'Guesses'}
+                            {isFrameSleuth ? 'Frames' : isTimecode ? 'Probes' : isConnections ? 'Mistakes' : isImpostor ? 'Cast' : (isCinemoji || isTop10Rating || isTop10Year) ? 'Attempts' : 'Guesses'}
                           </span>
                           <span className="text-xs font-black text-gold">
                             {isFrameSleuth
@@ -1243,7 +1260,9 @@ export function UserProfileView({ onBack, targetUser = null, onOpenPro, initialT
                                     ? `${m.hops || 9}/11`
                                     : isConnections
                                       ? `${Math.max(0, (m.hops || 1) - 1)}/4`
-                                      : `${m.hops || 1}/10`}
+                                      : isImpostor
+                                        ? `${Math.max(0, 11 - (m.hops || 1))}/10`
+                                        : `${m.hops || 1}/10`}
                           </span>
                         </div>
                       </div>

@@ -71,6 +71,13 @@ export const DAILY_GAMES = [
     name: 'Reel Connections',
     shortName: 'Connections',
     tagline: 'Group 16 movie cards into 4 hidden sets before running out of lives.'
+  },
+  {
+    id: 'impostor',
+    path: '/impostor',
+    name: 'Who Is Imposter?',
+    shortName: 'Imposter',
+    tagline: 'Spot the real cast & cameos around the featured film and avoid imposters.'
   }
 ];
 
@@ -113,7 +120,8 @@ export function getDailyGamesStatus(userId = null, todayStr = new Date().toISOSt
     'top10-rating': { done: false, won: false, started: false, summary: null },
     'top10-year': { done: false, won: false, started: false, summary: null },
     cinegrid: { done: false, won: false, started: false, summary: null },
-    connections: { done: false, won: false, started: false, summary: null }
+    connections: { done: false, won: false, started: false, summary: null },
+    impostor: { done: false, won: false, started: false, summary: null }
   };
 
   if (typeof window === 'undefined') return status;
@@ -243,6 +251,17 @@ export function getDailyGamesStatus(userId = null, todayStr = new Date().toISOSt
     };
   }
 
+  const impSession = safeParse(getScopedGameKey('reelquest_impostor', todayStr, userId));
+  if (impSession && (impSession.status === 'WON' || impSession.status === 'LOST')) {
+    const won = impSession.status === 'WON';
+    status.impostor = {
+      done: true,
+      won,
+      started: true,
+      summary: won ? 'Exposed' : 'Completed'
+    };
+  }
+
   if (userId && !String(userId).startsWith('guest')) {
     const history = getStoredMatchHistory(userId);
     for (const m of history) {
@@ -269,7 +288,9 @@ export function getDailyGamesStatus(userId = null, todayStr = new Date().toISOSt
                       ? (m.won ? `9/9 (${m.hops || 9}g)` : 'Completed')
                       : mode === 'connections'
                         ? (m.won ? `${Math.max(0, (m.hops || 1) - 1)} mistakes` : 'Completed')
-                        : (m.won ? `Solved in ${m.hops || 2} hops` : 'Completed')
+                        : mode === 'impostor'
+                          ? (m.won ? `${Math.max(0, 11 - (m.hops || 1))}/10 Cast` : 'Completed')
+                          : (m.won ? `Solved in ${m.hops || 2} hops` : 'Completed')
         };
       }
     }
@@ -312,6 +333,17 @@ export function getNextUnplayedDailyGame(currentMode, userId = null, todayStr = 
       won,
       started: true,
       summary: won ? `${connSession.mistakes || 0} mistakes` : `${solved}/4 groups`
+    };
+  }
+
+  const impSession = safeParse(getScopedGameKey('reelquest_impostor', todayStr, userId));
+  if (impSession && (impSession.status === 'WON' || impSession.status === 'LOST')) {
+    const won = impSession.status === 'WON';
+    status.impostor = {
+      done: true,
+      won,
+      started: true,
+      summary: won ? 'Exposed' : 'Completed'
     };
   }
   return null;

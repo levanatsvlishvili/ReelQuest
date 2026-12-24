@@ -52,6 +52,7 @@ export const GAME_MODE_FILTERS = [
   { id: 'top10-year', label: 'Year Top 10' },
   { id: 'cinegrid', label: 'CineGrid' },
   { id: 'connections', label: 'Connections' },
+  { id: 'impostor', label: 'Imposter' },
   { id: 'spotle', label: 'Spotle' },
   { id: 'box-office', label: 'Box Office' },
   { id: 'duels', label: '1v1 Duels' },
@@ -679,6 +680,36 @@ export const ACHIEVEMENTS = [
     maxProgress: 5,
     checkProgress: (stats, history) => Math.min(5, history.filter((m) => m.gameMode === 'connections' && m.won).length)
   },
+  {
+    id: 'imp_first_solve',
+    gameMode: 'impostor',
+    title: 'Casting Director',
+    description: 'Win your first Who Is Imposter? cast challenge (8/10+ accurate).',
+    tier: 'bronze',
+    icon: 'UserX',
+    maxProgress: 1,
+    checkProgress: (stats, history) => (history.some((m) => m.gameMode === 'impostor' && m.won) ? 1 : 0)
+  },
+  {
+    id: 'imp_flawless',
+    gameMode: 'impostor',
+    title: '10/10 Cast Radar',
+    description: 'Identify all 10 actors and imposters with 100% accuracy.',
+    tier: 'diamond',
+    icon: 'Sparkles',
+    maxProgress: 1,
+    checkProgress: (stats, history) => (history.some((m) => m.gameMode === 'impostor' && m.won && (m.hops || 1) === 1) ? 1 : 0)
+  },
+  {
+    id: 'imp_master_5',
+    gameMode: 'impostor',
+    title: 'Imposter Hunter',
+    description: 'Win 5 Who Is Imposter? daily or archive challenges.',
+    tier: 'gold',
+    icon: 'Trophy',
+    maxProgress: 5,
+    checkProgress: (stats, history) => Math.min(5, history.filter((m) => m.gameMode === 'impostor' && m.won).length)
+  },
 
   // UPCOMING GAMES (Extensible Stubs)
   {
@@ -779,7 +810,7 @@ export function evaluateAchievements(userId, user, stats = {}, matchHistory = []
       }
     }
 
-    const requiresGames = ach.gameMode === 'six-degrees' || ach.gameMode === 'duels' || ach.gameMode === 'spotle' || ach.gameMode === 'frame-sleuth' || ach.gameMode === 'timecode' || ach.gameMode === 'cinemoji' || ach.gameMode === 'top10-rating' || ach.gameMode === 'top10-year' || ach.gameMode === 'cinegrid' || ach.gameMode === 'connections' || ach.gameMode === 'box-office' || ach.id.includes('streak') || ach.id.includes('veteran');
+    const requiresGames = ach.gameMode === 'six-degrees' || ach.gameMode === 'duels' || ach.gameMode === 'spotle' || ach.gameMode === 'frame-sleuth' || ach.gameMode === 'timecode' || ach.gameMode === 'cinemoji' || ach.gameMode === 'top10-rating' || ach.gameMode === 'top10-year' || ach.gameMode === 'cinegrid' || ach.gameMode === 'connections' || ach.gameMode === 'impostor' || ach.gameMode === 'box-office' || ach.id.includes('streak') || ach.id.includes('veteran');
     let isNowUnlocked = false;
 
     if (ach.isComingSoon) {
