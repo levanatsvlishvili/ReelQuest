@@ -17,7 +17,8 @@ import {
   Star,
   Calendar,
   Grid3X3,
-  Layers
+  Layers,
+  UserX
 } from 'lucide-react';
 import { fetchMultiGameLeaderboard } from '../api/leaderboardService';
 import { useAuth } from '../context/AuthContext';
@@ -34,6 +35,7 @@ const GAME_MODES = [
   { id: 'top10-year', name: 'Year Top 10', icon: Calendar },
   { id: 'cinegrid', name: 'CineGrid', icon: Grid3X3 },
   { id: 'connections', name: 'Connections', icon: Layers },
+  { id: 'impostor', name: 'Who Is Imposter?', icon: UserX },
   { id: 'global-xp', name: 'Global XP', icon: Crown }
 ];
 
@@ -176,6 +178,16 @@ export function LeaderboardView({
         return (
           <div className="flex items-center gap-3 text-xs">
             <span className="font-bold text-white">{`${Math.max(0, (entry.hops || 1) - 1)} mistakes`}</span>
+            <span className="flex items-center gap-1 text-cinema-muted font-mono">
+              <Clock className="h-3 w-3" />
+              {formatTime(entry.durationSeconds)}
+            </span>
+          </div>
+        );
+      case 'impostor':
+        return (
+          <div className="flex items-center gap-3 text-xs">
+            <span className="font-bold text-white">{entry.metricValue || `${Math.max(0, 11 - (entry.hops || 1))}/10 Cast`}</span>
             <span className="flex items-center gap-1 text-cinema-muted font-mono">
               <Clock className="h-3 w-3" />
               {formatTime(entry.durationSeconds)}

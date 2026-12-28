@@ -22,7 +22,8 @@ import {
   Smile,
   Star,
   Grid3X3,
-  Layers
+  Layers,
+  UserX
 } from 'lucide-react';
 import { fetchGameHistory, fetchUsersList, getTmdbImageUrl } from '../api/adminClient';
 
@@ -101,7 +102,7 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
             </h2>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Real-time verified match logs across all 10 daily cinema games and 1v1 Live Duels.
+            Real-time verified match logs across all 11 daily cinema games and 1v1 Live Duels.
           </p>
         </div>
 
@@ -160,6 +161,7 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
             <option value="top10-year">Top 10: Release Year</option>
             <option value="cinegrid">CineGrid (3×3 Matrix)</option>
             <option value="connections">Reel Connections (4×4)</option>
+            <option value="impostor">Who Is Imposter?</option>
             <option value="spotle">Spotle (Movie Mystery)</option>
             <option value="box-office">Box Office Clash</option>
             <option value="duel">1v1 Live Duel</option>
@@ -322,6 +324,11 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
                             <Layers className="h-3 w-3" />
                             <span>Connections</span>
                           </span>
+                        ) : s.gameMode === 'impostor' ? (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-rose-500/15 border border-rose-500/35 text-rose-300">
+                            <UserX className="h-3 w-3" />
+                            <span>Imposter</span>
+                          </span>
                         ) : s.gameMode === 'spotle' ? (
                           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-500/15 border border-amber-500/30 text-amber-300">
                             <Film className="h-3 w-3" />
@@ -408,6 +415,15 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
                             </span>
                             <span className="text-[10px] text-slate-400">
                               ({Math.max(0, (s.hops || s.moves || 1) - 1)}/4 mistakes)
+                            </span>
+                          </div>
+                        ) : s.gameMode === 'impostor' ? (
+                          <div className="flex items-center gap-2">
+                            <span className="font-extrabold text-white text-xs">
+                              🕵️ {s.targetMovie?.title || s.targetMovieTitle || 'Who Is Imposter?'}
+                            </span>
+                            <span className="text-[10px] text-slate-400">
+                              ({Math.max(0, 11 - (s.hops || s.moves || 1))}/10 cast)
                             </span>
                           </div>
                         ) : s.gameMode === 'spotle' ? (
@@ -591,7 +607,9 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
                                 ? 'CineGrid (3×3 Matrix)'
                                 : selectedMatch.gameMode === 'connections'
                                   ? 'Reel Connections (4×4 Groups)'
-                                  : selectedMatch.gameMode === 'spotle'
+                                  : selectedMatch.gameMode === 'impostor'
+                                    ? 'Who Is Imposter? (10 Suspects)'
+                                    : selectedMatch.gameMode === 'spotle'
                         ? 'Spotle (Movie Mystery)'
                         : selectedMatch.gameMode === 'duel'
                           ? '1v1 Live Duel'
@@ -604,6 +622,7 @@ export function GameHistory({ initialUserId = 'ALL', onInspectUser }) {
                 selectedMatch.gameMode === 'top10-year' ||
                 selectedMatch.gameMode === 'cinegrid' ||
                 selectedMatch.gameMode === 'connections' ||
+                selectedMatch.gameMode === 'impostor' ||
                 selectedMatch.gameMode === 'spotle' ||
                 selectedMatch.gameMode === 'frame-sleuth' ||
                 selectedMatch.gameMode === 'timecode' ||

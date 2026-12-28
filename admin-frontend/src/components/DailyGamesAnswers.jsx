@@ -19,7 +19,8 @@ import {
   Sparkles,
   Smile,
   Grid3X3,
-  Layers
+  Layers,
+  UserX
 } from 'lucide-react';
 import { fetchAdminDailyOtara, getTmdbImageUrl } from '../api/adminClient';
 import { getSpotleMovieForDate } from '../../../frontend/src/data/spotleCuratedDaily';
@@ -29,6 +30,7 @@ import { getCinemojiMovieForDate } from '../../../frontend/src/data/cinemojiMovi
 import { getTopTenPuzzleForDate } from '../../../frontend/src/data/topTenMovies';
 import { getCinegridPuzzleForDate } from '../../../frontend/src/data/cinegridPuzzles';
 import { getConnectionsPuzzleForDate } from '../../../frontend/src/data/connectionsPuzzles';
+import { getImpostorPuzzleForDate } from '../../../frontend/src/data/impostorPuzzles';
 import {
   getDailyBoxOfficeMatchups,
   formatFullRevenue,
@@ -85,6 +87,7 @@ export function DailyGamesAnswers() {
   const top10Year = useMemo(() => getTopTenPuzzleForDate(selectedDate, 'top10-year'), [selectedDate]);
   const cinegridPuzzle = useMemo(() => getCinegridPuzzleForDate(selectedDate), [selectedDate]);
   const connectionsPuzzle = useMemo(() => getConnectionsPuzzleForDate(selectedDate), [selectedDate]);
+  const impostorPuzzle = useMemo(() => getImpostorPuzzleForDate(selectedDate), [selectedDate]);
   const boxOfficeRounds = useMemo(() => getDailyBoxOfficeMatchups(selectedDate), [selectedDate]);
 
   const quickDates = useMemo(() => {
@@ -115,6 +118,7 @@ export function DailyGamesAnswers() {
       const t10y = getTopTenPuzzleForDate(dStr, 'top10-year');
       const cg = getCinegridPuzzleForDate(dStr);
       const conn = getConnectionsPuzzleForDate(dStr);
+      const imp = getImpostorPuzzleForDate(dStr);
       const bo = getDailyBoxOfficeMatchups(dStr).map((r) =>
         r.movieB.revenue >= r.movieA.revenue ? 'H' : 'L'
       );
@@ -131,6 +135,7 @@ export function DailyGamesAnswers() {
         top10YearTitle: `#1 ${t10y.correctOrder[0].title} (${t10y.correctOrder[0].year})`,
         cinegridSummary: `${cg.rows.map((r) => r.label).join('/')} × ${cg.cols.map((c) => c.label).join('/')}`,
         connectionsSummary: conn.groups.map((g) => g.category).join(' · '),
+        impostorSummary: `${imp.title} (${imp.imposterCount} imp)`,
         boPattern: bo.join(' • ')
       });
     }
@@ -174,7 +179,7 @@ export function DailyGamesAnswers() {
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-1">
-              {formattedHeadlineDate} &bull; Inspect exact answers and puzzle details across all 10 daily games for any past, current, or future date.
+              {formattedHeadlineDate} &bull; Inspect exact answers and puzzle details across all 11 daily games for any past, current, or future date.
             </p>
           </div>
 
@@ -796,6 +801,52 @@ export function DailyGamesAnswers() {
         </div>
       </div>
 
+      <div className="rounded-2xl border border-rose-500/30 bg-cinema-card p-5 shadow-xl space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300">
+              <UserX className="h-4 w-4" />
+            </div>
+            <div>
+              <h3 className="text-sm font-extrabold text-white">11. Who Is Imposter? ({impostorPuzzle.title} • {impostorPuzzle.year})</h3>
+              <span className="text-[11px] text-slate-400">
+                {impostorPuzzle.realCount} Real Cast &amp; Cameos • {impostorPuzzle.imposterCount} {impostorPuzzle.imposterCount === 1 ? 'Imposter' : 'Imposters'}
+              </span>
+            </div>
+          </div>
+          <button
+            onClick={() =>
+              handleCopy(
+                'impostor',
+                `${impostorPuzzle.title} (${impostorPuzzle.year})\nREAL: ${impostorPuzzle.actors.filter((a) => a.inMovie).map((a) => a.name).join(', ')}\nIMPOSTERS: ${impostorPuzzle.actors.filter((a) => !a.inMovie).map((a) => a.name).join(', ') || 'None'}`
+              )
+            }
+            className="inline-flex items-center gap-1.5 rounded-lg border border-cinema-border bg-cinema-surface px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:border-rose-400"
+          >
+            {copiedKey === 'impostor' ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+            <span>{copiedKey === 'impostor' ? 'Copied' : 'Copy Cast'}</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+          {impostorPuzzle.actors.map((actor) => (
+            <div
+              key={actor.name}
+              className={`rounded-xl border p-2.5 text-xs ${
+                actor.inMovie
+                  ? 'border-emerald-500/35 bg-emerald-500/10'
+                  : 'border-rose-500/35 bg-rose-500/10'
+              }`}
+            >
+              <p className="font-bold text-white truncate">{actor.name}</p>
+              <p className={`text-[10px] font-extrabold uppercase mt-0.5 ${actor.inMovie ? 'text-emerald-300' : 'text-rose-300'}`}>
+                {actor.inMovie ? `${actor.roleType} • ${actor.role}` : 'IMPOSTER'}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div className="rounded-2xl border border-cinema-border/80 bg-cinema-card overflow-hidden shadow-xl">
         <div className="px-5 py-4 border-b border-cinema-border/70 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -820,6 +871,7 @@ export function DailyGamesAnswers() {
                 <th className="py-3 px-4">Year Top 10</th>
                 <th className="py-3 px-4">CineGrid</th>
                 <th className="py-3 px-4">Connections</th>
+                <th className="py-3 px-4">Who Is Imposter?</th>
                 <th className="py-3 px-4">Box Office (R1–R5)</th>
               </tr>
             </thead>
@@ -853,6 +905,9 @@ export function DailyGamesAnswers() {
                   <td className="py-3 px-4 font-semibold text-indigo-200">{row.cinegridSummary}</td>
                   <td className="py-3 px-4 font-semibold text-purple-200 max-w-[260px] truncate" title={row.connectionsSummary}>
                     {row.connectionsSummary}
+                  </td>
+                  <td className="py-3 px-4 font-semibold text-rose-200 whitespace-nowrap">
+                    {row.impostorSummary}
                   </td>
                   <td className="py-3 px-4 font-mono text-[11px] font-bold text-emerald-300 whitespace-nowrap">
                     {row.boPattern}

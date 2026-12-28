@@ -20,6 +20,8 @@ function getMetricLabel(gameMode) {
       return 'Guesses';
     case 'connections':
       return 'Mistakes';
+    case 'impostor':
+      return 'Accuracy';
     case 'box-office':
       return 'Score / Streak';
     case 'global-xp':
@@ -59,6 +61,9 @@ function formatMetricValue(item, gameMode, scope) {
   }
   if (gameMode === 'connections') {
     return `${Math.max(0, hops - 1)} mistakes`;
+  }
+  if (gameMode === 'impostor') {
+    return `${Math.max(0, 11 - hops)}/10 Cast`;
   }
   if (gameMode === 'box-office') {
     return `${hops}/5 Correct`;
@@ -164,7 +169,9 @@ export async function syncLocalScoresToBackend(currentUser) {
                   ? Math.max(700, 1000 - Math.max(0, hops - 9) * 150)
                   : mode === 'connections'
                     ? Math.max(400, 1000 - Math.max(0, hops - 1) * 150)
-                    : mode === 'box-office'
+                    : mode === 'impostor'
+                      ? Math.max(800, (11 - hops) * 100)
+                      : mode === 'box-office'
                       ? (m.boxOfficeScore ?? hops) * 200
                       : Math.max(100, 10000 - Math.max(0, hops - 1) * 1200 - Math.min(dur * 20, 4000));
       const score = (typeof m.score === 'number' && m.score > 0) ? m.score : computedByMode;
@@ -191,6 +198,7 @@ export async function syncLocalScoresToBackend(currentUser) {
     const topYearPrefix = `reelquest_top10_year_user_${uid}_`;
     const cinegridPrefix = `reelquest_cinegrid_user_${uid}_`;
     const connectionsPrefix = `reelquest_connections_user_${uid}_`;
+    const impostorPrefix = `reelquest_impostor_user_${uid}_`;
     const boPrefix = `reelquest_bo_daily_user_${uid}_`;
 
     for (let i = 0; i < localStorage.length; i++) {
@@ -268,6 +276,13 @@ export async function syncLocalScoresToBackend(currentUser) {
           const dur = parsed.timerSeconds || 40;
           const score = Math.max(400, 1000 - mistakes * 150);
           addCandidate('connections', dateStr, hops, score, dur);
+        }
+      } else if (k.startsWith(impostorPrefix)) {
+        const dateStr = k.slice(impostorPrefix.length);
+        const parsed = JSON.parse(localStorage.getItem(k) || 'null');
+        if (parsed && parsed.status === 'WON') {
+          const dur = parsed.timerSeconds || 30;
+          addCandidate('impostor', dateStr, 1, 1000, dur);
         }
       } else if (k.startsWith(boPrefix)) {
         const dateStr = k.slice(boPrefix.length);

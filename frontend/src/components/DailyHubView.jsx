@@ -15,7 +15,8 @@ import {
   Star,
   Calendar,
   Grid3X3,
-  Layers
+  Layers,
+  UserX
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { calculateGameStreak } from '../api/auth';
@@ -40,7 +41,8 @@ const MODE_ICONS = {
   'top10-rating': Star,
   'top10-year': Calendar,
   cinegrid: Grid3X3,
-  connections: Layers
+  connections: Layers,
+  impostor: UserX
 };
 
 const CARD_THEMES = {
@@ -93,6 +95,11 @@ const CARD_THEMES = {
     card: 'border-purple-500/30 bg-gradient-to-br from-purple-500/[0.11] via-[#121622] to-[#0d1018] hover:border-purple-400/60',
     icon: 'border-purple-400/35 bg-purple-500/15 text-purple-300',
     sketch: 'text-purple-400'
+  },
+  impostor: {
+    card: 'border-rose-500/35 bg-gradient-to-br from-rose-500/[0.11] via-[#121622] to-[#0d1018] hover:border-rose-400/65',
+    icon: 'border-rose-400/35 bg-rose-500/15 text-rose-300',
+    sketch: 'text-rose-400'
   }
 };
 
@@ -165,6 +172,17 @@ function CardCinemaSketch({ gameId, className }) {
           <rect x="13" y="13" width="8" height="8" rx="1.5" />
         </svg>
       );
+    case 'impostor':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
+          <circle cx="12" cy="12" r="3.5" />
+          <circle cx="12" cy="4" r="1.5" />
+          <circle cx="19" cy="9" r="1.5" />
+          <circle cx="16.5" cy="18" r="1.5" />
+          <circle cx="7.5" cy="18" r="1.5" />
+          <circle cx="5" cy="9" r="1.5" />
+        </svg>
+      );
     case 'top10-year':
     default:
       return (
@@ -219,7 +237,8 @@ export function DailyHubView({
     calculateGameStreak('top10-rating', user?.id, todayStr),
     calculateGameStreak('top10-year', user?.id, todayStr),
     calculateGameStreak('cinegrid', user?.id, todayStr),
-    calculateGameStreak('connections', user?.id, todayStr)
+    calculateGameStreak('connections', user?.id, todayStr),
+    calculateGameStreak('impostor', user?.id, todayStr)
   );
 
   const renderTeaser = (gameId) => {
@@ -282,6 +301,12 @@ export function DailyHubView({
             <span className="h-2.5 w-2.5 rounded-sm bg-sky-400" />
             <span className="h-2.5 w-2.5 rounded-sm bg-purple-400" />
           </div>
+        );
+      case 'impostor':
+        return (
+          <span className="rounded-md border border-rose-400/25 bg-rose-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-rose-300">
+            10 SUSPECTS
+          </span>
         );
       default:
         return null;
@@ -358,7 +383,7 @@ export function DailyHubView({
                     <h2 className="font-marquee text-xl tracking-wide text-white leading-none pt-0.5 truncate">
                       {game.name}
                     </h2>
-                    {(game.id === 'cinegrid' || game.id === 'connections') && (
+                    {(game.id === 'cinegrid' || game.id === 'connections' || game.id === 'impostor') && (
                       <span className="rounded-full bg-gold/15 border border-gold/30 px-1.5 py-0.5 text-[9px] font-extrabold text-gold uppercase tracking-wider shrink-0">
                         New
                       </span>

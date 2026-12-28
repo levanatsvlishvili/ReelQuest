@@ -20,7 +20,8 @@ import {
   Star,
   Calendar,
   Grid3X3,
-  Layers
+  Layers,
+  UserX
 } from 'lucide-react';
 
 export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
@@ -38,6 +39,7 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
     { id: 'top10-year', label: 'Year Top 10', icon: Calendar },
     { id: 'cinegrid', label: 'CineGrid', icon: Grid3X3 },
     { id: 'connections', label: 'Connections', icon: Layers },
+    { id: 'impostor', label: 'Who Is Imposter?', icon: UserX },
     { id: 'spotle', label: 'Spotle', icon: Search },
     { id: 'box-office', label: 'Box Office Clash', icon: TrendingUp },
     { id: 'progression', label: 'XP & Streaks', icon: Award }
@@ -350,6 +352,30 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
                     Group 16 cinema tiles into 4 hidden quartets from Yellow (Easy) to Purple (Tricky) within 4 mistakes.
                   </p>
                   <span className="text-[10px] font-bold text-purple-300 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                    <span>Read detailed rules</span>
+                    <ChevronRight className="h-3 w-3" />
+                  </span>
+                </div>
+
+                <div
+                  onClick={() => setActiveTab('impostor')}
+                  className="rounded-xl border border-cinema-border bg-cinema-surface/60 p-3.5 space-y-2 cursor-pointer hover:border-gold/50 transition group"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                        <UserX className="h-4 w-4" />
+                      </div>
+                      <span className="font-bold text-white group-hover:text-rose-300 transition">Who Is Imposter?</span>
+                    </div>
+                    <span className="rounded bg-cinema-card px-2 py-0.5 text-[10px] text-cinema-muted font-mono">
+                      10 Suspects
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-cinema-muted leading-relaxed">
+                    Select every actor (leads &amp; cameos) who appeared in the center movie and leave imposters unselected.
+                  </p>
+                  <span className="text-[10px] font-bold text-rose-300 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                     <span>Read detailed rules</span>
                     <ChevronRight className="h-3 w-3" />
                   </span>
@@ -674,6 +700,22 @@ export function HowToPlayModal({ isOpen, onClose, initialTab = 'overview' }) {
               </div>
               <p className="text-[11px] text-cinema-muted leading-relaxed">
                 Guessing 3 of 4 matching tiles triggers a <strong className="text-amber-300">One away!</strong> warning without repeating identical guesses.
+              </p>
+            </div>
+          )}
+
+          {activeTab === 'impostor' && (
+            <div className="space-y-4">
+              <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4">
+                <strong className="text-rose-300 font-bold uppercase tracking-wider block mb-1">
+                  🕵️ Objective: Expose the Cast Imposters
+                </strong>
+                <p className="text-xs text-slate-200 leading-relaxed">
+                  10 actors surround the target movie. Select <strong className="text-white">every actor</strong> who actually appeared in the film (including leads and cameos) and leave the imposters unselected.
+                </p>
+              </div>
+              <p className="text-[11px] text-cinema-muted leading-relaxed">
+                Watch out: a board can have several imposters—or <strong className="text-white">zero imposters</strong>! Score 8/10 or higher to win; 10/10 earns a Flawless rating.
               </p>
             </div>
           )}

@@ -154,6 +154,10 @@ export function calculateCinemaLevel(stats = {}, matchHistory = []) {
         xp += 100;
         if ((m.hops || 1) === 1) xp += 115;
         else if ((m.hops || 1) <= 2) xp += 55;
+      } else if (m.gameMode === 'impostor') {
+        xp += 100;
+        if ((m.hops || 1) === 1) xp += 120;
+        else if ((m.hops || 1) <= 2) xp += 60;
       } else if (m.gameMode === 'box-office') {
         xp += 25 * Math.min(10, m.hops || 1);
         if (m.subMode === 'daily' && m.hops === 5) xp += 100;
